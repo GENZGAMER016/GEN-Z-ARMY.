@@ -4125,6 +4125,8 @@ html.castle-off body{
 
             function start() {
               if (running) return;
+              /* the cinematic intro owns the camera until its handoff */
+              if (window.__GZG_FILM__) return;
               running = true;
               last = performance.now();
               rafId = raf(draw);
@@ -4473,6 +4475,7 @@ html.castle-off body{
     document.body.classList.remove('intro-on');
     var gateOpen = document.body.classList.contains('auth-gate');
     if (!gateOpen) document.body.classList.remove('is-locked');
+    window.__GZG_FILM__ = false;
     releaseCastle();
     stopAudio();
     window.setTimeout(function () {
@@ -4496,6 +4499,7 @@ html.castle-off body{
     if (!built) buildFilm();
     buildDust();
     lockPage();
+    window.__GZG_FILM__ = true;
     stopCastle();
     DUR = reduce ? 3.4 : 12.0;
     filmT = 0;
@@ -4538,6 +4542,8 @@ html.castle-off body{
     reduce = true;
     buildDust();
     lockPage();
+    window.__GZG_FILM__ = true;
+    stopCastle();
     el.classList.add('is-live');
     filmT = 0;
     t0 = 0;
@@ -4554,6 +4560,10 @@ html.castle-off body{
     if (document.documentElement.classList.contains('castle-off') || waited > 12000) { domOnly(); return; }
     window.setTimeout(poll, 200);
   }
+
+  /* the castle's bootstrap hands the loop over instead of starting its own */
+  window.GZG_INTRO_TAKEOVER = function () { poll(); };
+  window.__GZG_INTRO_TAKEOVER__ = window.GZG_INTRO_TAKEOVER;
 
   /* a hidden tab does not advance the film, and does not lose its place */
   document.addEventListener('visibilitychange', function () {
