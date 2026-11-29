@@ -1070,6 +1070,10 @@ body.intro-on #castleStage{opacity:0!important}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L4 21l1.4-4.6A8.5 8.5 0 1 1 21 12Z"/></svg>
       Feedback
     </button>
+    <button type="button" role="menuitem" data-pfl="admin" id="pflAdmin" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+      Admin panel
+    </button>
     <hr />
     <button type="button" role="menuitem" class="is-danger" data-pfl="logout">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 8l-4 4 4 4M6 12h9"/></svg>
@@ -1519,8 +1523,8 @@ body.intro-on #castleStage{opacity:0!important}
         <h2 class="sect__title" data-split>LEAVE A <em>MESSAGE</em></h2>
       </div>
       <p class="sect__aside">
-        Say hi, drop a rating, or tell us what to stream next. Feedback is tied to your account, saved in
-        Supabase and read by the court. <strong>Only you and the site owner can see it.</strong>
+        Say hi, drop a rating, or tell us what to stream next. Every message is published to the wall below
+        with your display name and avatar — <strong>your email is never shown.</strong>
       </p>
     </div>
 
@@ -1528,7 +1532,7 @@ body.intro-on #castleStage{opacity:0!important}
       <div class="fb__panel">
         <div class="fb__panelhead">
           <h3>SEND FEEDBACK</h3>
-          <span>PRIVATE · SAVED TO SUPABASE</span>
+          <span>PUBLIC WALL · SAVED TO SUPABASE</span>
         </div>
 
         <form id="fbForm" novalidate>
@@ -1570,15 +1574,15 @@ body.intro-on #castleStage{opacity:0!important}
           </span></button>
 
           <p class="fb__note">
-            Messages are stored in Supabase against your account and confirmed by the database before this
-            form reports success. Nothing here is faked or kept only on your device.
+            Messages are stored in Supabase against your account, confirmed by the database before this form
+            reports success, and then shown to everyone on the wall. Nothing here is faked or kept only on your device.
           </p>
         </form>
       </div>
 
       <div>
         <div class="fb__wallhead">
-          <h3>YOUR TRANSMISSIONS</h3>
+          <h3>PUBLIC TRANSMISSIONS</h3>
           <span class="fb__status fb__status--loading" id="fbStatus"><i aria-hidden="true"></i><span id="fbStatusText">SYNCING</span></span>
         </div>
         <div class="fb__score" id="fbScoreWrap"><b id="fbScore">—</b><small>AVG RATING · <span id="fbTotal">0</span> MESSAGES</small></div>
@@ -1596,7 +1600,7 @@ body.intro-on #castleStage{opacity:0!important}
           <button class="btn btn--ghost" id="fbRetry" type="button"><span>RETRY CONNECTION</span></button>
         </div>
 
-        <div class="fb__empty" id="fbEmpty" hidden><p>No transmissions yet. Send your first message above and it will appear here.</p></div>
+        <div class="fb__empty" id="fbEmpty" hidden><p>No transmissions yet. Be the first to leave one — it appears here for everyone.</p></div>
 
         <div class="fb__list" id="fbList"></div>
         <button class="btn btn--ghost fb__more" id="fbMore" type="button" hidden><span>LOAD MORE TRANSMISSIONS</span></button>
@@ -4031,6 +4035,8 @@ html.castle-off body{
             var running = false;
             var rafId = 0;
             var last = 0;
+            var lastPaint = 0;
+            var quietGate = false;
 
             function draw(now) {
               rafId = raf(draw);
@@ -4038,6 +4044,11 @@ html.castle-off body{
               var dt = Math.min(0.05, raw);
               last = now;
               elapsed += dt;
+
+              /* behind the login gate the castle is a dim backdrop: half the
+                 frame budget keeps every mist, dust and light animation alive */
+              if (quietGate && now - lastPaint < 29) return;
+              lastPaint = now;
 
               readScroll();
               /* time-based easing: identical feel at 30fps or 120fps */
@@ -4147,6 +4158,7 @@ html.castle-off body{
             placeCamera(u, 0);
             renderer.render(scene, camera);
             docEl.classList.add('castle-ready');
+            if (renderer.shadowMap.enabled) renderer.shadowMap.autoUpdate = false;
             report(100, 'THE GATES ARE OPEN');
 
             window.setTimeout(function () {
@@ -4171,7 +4183,14 @@ html.castle-off body{
                 world.doorL.rotation.y = -1.85 * a;
                 world.doorR.rotation.y = 1.85 * a;
               },
-              start: start
+              start: start,
+              stop: stop,
+              setQuiet: function (on) {
+                quietGate = !!on;
+                lastPaint = 0;
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, on ? 1.15 : pixelCap));
+                renderer.setSize(window.innerWidth, window.innerHeight);
+              }
             };
 
             window.__GZG_CASTLE__ = {
@@ -4192,9 +4211,14 @@ html.castle-off body{
 
 <script>
 /* =========================================================================
-   GEN Z GAMER — CINEMATIC INTRO CONTROLLER
+   GEN Z GAMER — CINEMATIC INTRO CONTROLLER (v5)
    Drives the existing castle scene/camera for a 12s opening film, then hands
    the identical camera pose back to the scroll experience.
+
+   v5 adds a real controller: play() / reset() / replay() / finish().
+   Only one playback can exist at a time, only one requestAnimationFrame loop
+   runs while the film plays, and the castle's own loop is stopped for the
+   duration so the two never fight over the camera or double-render.
    ========================================================================= */
 (function () {
   'use strict';
@@ -4221,34 +4245,22 @@ html.castle-off body{
   try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
   var DUR = reduce ? 3.4 : 12.0;
-  var ctx = null, rafId = 0, t0 = 0, filmT = 0, started = false, done = false, waited = 0;
+  var ctx = null, rafId = 0, t0 = 0, filmT = 0, waited = 0;
+  var phase = 'idle'; /* idle | playing | done */
+  var built = false, dustBuilt = false;
+  var doneQueue = [];
   var posCurve = null, lookCurve = null, param = null, tmpP = null, tmpL = null;
   var lastDoors = -1, lastLine = -1;
   var LINES = ['THE BLOODLINE STIRS', 'THE GATES REMEMBER YOU', 'THE CRYPT IS OPEN', 'THE THRONE AWAITS'];
 
-  /* the page stays still and hidden while the film plays */
-  document.body.classList.add('is-locked');
-  document.body.classList.add('intro-on');
   try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
-  try { window.scrollTo(0, 0); } catch (e) {}
-
-  if (dustEl && !reduce) {
-    var dn = window.innerWidth < 720 ? 12 : 26;
-    for (var di = 0; di < dn; di++) {
-      var dot = document.createElement('i');
-      dot.style.left = (5 + Math.random() * 90).toFixed(1) + '%';
-      dot.style.top = (28 + Math.random() * 66).toFixed(1) + '%';
-      dot.style.animationDuration = (7 + Math.random() * 9).toFixed(1) + 's';
-      dot.style.animationDelay = (-Math.random() * 12).toFixed(1) + 's';
-      dustEl.appendChild(dot);
-    }
-  }
 
   /* ---------- helpers ---------- */
   function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function ramp(t, a, b) { return b <= a ? (t >= b ? 1 : 0) : clamp01((t - a) / (b - a)); }
   function ease(x) { return x * x * (3 - 2 * x); }
   function smooth(a, b, t) { return ease(ramp(t, a, b)); }
+  function log(msg) { if (window.console && console.info) console.info('[intro] ' + msg); }
 
   function monotone(ts, ys) {
     var n = ts.length, d = [], m = [], i;
@@ -4279,18 +4291,19 @@ html.castle-off body{
     [1.1,   0, 30, 150,    0, 33, -16],
     [2.4,   0, 22, 106,    0, 30, -34],
     [3.6,   0, 12,  58,    0, 12, -40],
-    [4.5,   0, 8.6, 34,    0, 15, -10],
-    [5.5,   0, 7.2, 11,    0, 9, -40],
-    [6.4,   0, 6.4, -26,   0, 6.4, -96],
-    [7.2,   0, 6.2, -74,   0, 6.0, -128],
-    [7.9,   1.4, 4.9, -138, 2.2, 4.2, -206],
-    [8.5,   0.9, 4.4, -184, 7.6, 3.4, -238],
-    [9.0,   0, 6.2, -286,   0, 10, -412],
-    [9.45,  0, 9.5, -330,   0, 11, -412],
-    [10.4,  0, 8.4, -332,   0, 10.6, -412]
+    [4.65,  0, 7.4, 16,    0, 7.2, -34],
+    [5.6,   0, 6.5, -22,   0, 6.4, -92],
+    [6.6,   0, 6.2, -74,   0, 6.0, -128],
+    [7.5,   1.4, 4.9, -138, 2.2, 4.2, -206],
+    [8.35,  0.9, 4.4, -184, 7.6, 3.4, -238],
+    [9.1,   0, 5.4, -226,   0, 9.0, -410],
+    [9.7,   0, 26, -206,    0, 14, -400],
+    [10.3,  8, 62, -128,    0, 32, -30],
+    [11.05, 5, 52, 66,      0, 36, -14]
   ];
 
   function buildFilm() {
+    if (built || !ctx) return;
     var T = ctx.THREE;
     var keys = KEYS.slice();
     var pos = null, look = null;
@@ -4317,26 +4330,11 @@ html.castle-off body{
     param = monotone(ts, ps);
     tmpP = new T.Vector3();
     tmpL = new T.Vector3();
+    built = true;
   }
-
-  var SNAP_AT = 10.5;
-  var snapped = false;
 
   function renderAt(t) {
     if (!ctx) return;
-    if (!reduce && snapped) {
-      ctx.renderer.render(ctx.scene, ctx.camera);
-      return;
-    }
-    if (!reduce && t >= SNAP_AT) {
-      snapped = true;
-      try {
-        if (ctx.setDoors) ctx.setDoors(0);
-        ctx.seek(0);
-      } catch (e) {}
-      ctx.renderer.render(ctx.scene, ctx.camera);
-      return;
-    }
     if (!reduce && posCurve) {
       var s = clamp01(param(t));
       posCurve.getPoint(s, tmpP);
@@ -4350,7 +4348,7 @@ html.castle-off body{
       ctx.renderer.toneMappingExposure = 1.36 - 0.08 * inside;
 
       /* gates swing open as we reach them, then shut behind us as we leave */
-      var d = smooth(3.8, 5.5, t) * (1 - smooth(10.0, 11.2, t));
+      var d = smooth(4.3, 6.1, t) * (1 - smooth(10.0, 11.2, t));
       if (Math.abs(d - lastDoors) > 0.003) {
         lastDoors = d;
         if (ctx.setDoors) ctx.setDoors(d);
@@ -4362,9 +4360,8 @@ html.castle-off body{
   /* ---------- overlay animation (all driven by the film clock) ---------- */
   function paint(t) {
     if (blackEl) {
-      var blackOut = (1 - ease(ramp(t, 0.15, 1.7))) * (1 - ramp(t, 2.3, 2.9));
-      var wipe = ease(ramp(t, 10.15, 10.5)) * (1 - ease(ramp(t, 10.6, 11.15)));
-      blackEl.style.opacity = String(Math.max(blackOut, wipe * 0.96));
+      var blackOut = 1 - ease(ramp(t, 0.15, 1.7));
+      blackEl.style.opacity = String(blackOut * (1 - ramp(t, 2.3, 2.9)));
     }
     if (crestEl) {
       crestEl.style.opacity = String(ramp(t, 0.6, 1.5) * (1 - ramp(t, 2.15, 2.85)));
@@ -4375,22 +4372,23 @@ html.castle-off body{
       var line = t < 3.4 ? 0 : t < 5.5 ? 1 : t < 7.5 ? 2 : 3;
       if (line !== lastLine) { lastLine = line; wordsEl.textContent = LINES[line]; }
     }
-    if (middleEl) middleEl.style.opacity = String(ramp(t, 10.6, 11.05));
+    if (middleEl) middleEl.style.opacity = String(ramp(t, 9.95, 10.45));
     for (var i = 0; i < titleSpans.length; i++) {
-      var a = 10.75 + i * 0.15;
+      var a = 10.1 + i * 0.16;
       var f = ease(ramp(t, a, a + 0.75));
       titleSpans[i].style.opacity = String(f);
       titleSpans[i].style.transform = 'translateY(' + (46 * (1 - f)).toFixed(1) + 'px)';
       titleSpans[i].style.filter = 'blur(' + (7 * (1 - f)).toFixed(2) + 'px)';
     }
-    if (subEl) subEl.style.opacity = String(ramp(t, 11.2, 11.6));
-    if (barWrap) barWrap.style.opacity = String(ramp(t, 10.7, 11.1));
-    if (barEl) barEl.style.width = (100 * ease(ramp(t, 10.7, 11.9))).toFixed(1) + '%';
-    if (tagEl) tagEl.style.opacity = String(Math.min(1, ramp(t, 1.0, 1.8) * (1 - ramp(t, 8.4, 8.9)) + ramp(t, 11.0, 11.45)));
-    if (bloodEl) bloodEl.style.opacity = String(0.9 * ramp(t, 9.95, 10.35) * (1 - ramp(t, 10.5, 10.95)));
+    if (subEl) subEl.style.opacity = String(ramp(t, 10.85, 11.4));
+    if (barWrap) barWrap.style.opacity = String(ramp(t, 10.2, 10.7));
+    if (barEl) barEl.style.width = (100 * ease(ramp(t, 10.2, 11.9))).toFixed(1) + '%';
+    if (tagEl) tagEl.style.opacity = String(Math.min(1, ramp(t, 1.0, 1.8) * (1 - ramp(t, 8.4, 8.9)) + ramp(t, 10.6, 11.2)));
+    if (bloodEl) bloodEl.style.opacity = String(0.85 * ramp(t, 9.85, 10.35) * (1 - ramp(t, 10.5, 11.0)));
   }
 
   function frame(now) {
+    if (phase !== 'playing') return;
     rafId = requestAnimationFrame(frame);
     if (!t0) t0 = now;
     var t = (now - t0) / 1000;
@@ -4401,27 +4399,173 @@ html.castle-off body{
     if (t >= DUR) finish(false);
   }
 
-  function finish(skipped) {
-    if (done) return;
-    done = true;
-    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-    el.classList.remove('is-live');
-    el.classList.add('is-out');
-    document.body.classList.remove('is-locked');
-    document.body.classList.remove('intro-on');
+  /* ---------- lifecycle ---------- */
+  function emitDone() {
+    var queue = doneQueue.slice();
+    doneQueue.length = 0;
+    for (var i = 0; i < queue.length; i++) {
+      try { queue[i](); } catch (e) { if (window.console) console.error('[intro] onDone failed', e); }
+    }
+    try { window.dispatchEvent(new CustomEvent('gzg:intro-done')); } catch (e) {}
+  }
+
+  function buildDust() {
+    if (dustBuilt || !dustEl) return;
+    dustBuilt = true;
+    if (reduce) return;
+    var dn = window.innerWidth < 720 ? 12 : 26;
+    for (var di = 0; di < dn; di++) {
+      var dot = document.createElement('i');
+      dot.style.left = (5 + Math.random() * 90).toFixed(1) + '%';
+      dot.style.top = (28 + Math.random() * 66).toFixed(1) + '%';
+      dot.style.animationDuration = (7 + Math.random() * 9).toFixed(1) + 's';
+      dot.style.animationDelay = (-Math.random() * 12).toFixed(1) + 's';
+      dustEl.appendChild(dot);
+    }
+  }
+
+  /* every visual is driven from t=0 again on a replay */
+  function resetFilm() {
+    lastDoors = -1;
+    lastLine = -1;
     if (ctx) {
       try {
         if (ctx.setDoors) ctx.setDoors(0);
         ctx.seek(0);
-        ctx.start();
-      } catch (e) {
-        if (window.console && console.warn) console.warn('[intro] handoff failed', e);
-      }
+      } catch (e) {}
     }
-    stopAudio();
-    window.setTimeout(function () { el.style.display = 'none'; }, 1100);
-    if (skipped && window.console && console.info) console.info('[intro] skipped at ' + filmT.toFixed(2) + 's');
+    paint(0);
+    renderAt(0);
   }
+
+  function lockPage() {
+    document.body.classList.add('is-locked');
+    document.body.classList.add('intro-on');
+    el.style.display = 'block';
+    el.classList.remove('is-out');
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function stopCastle() {
+    if (ctx && typeof ctx.stop === 'function') {
+      try { ctx.stop(); } catch (e) {}
+    }
+  }
+
+  function releaseCastle() {
+    if (!ctx) return;
+    try {
+      if (ctx.setDoors) ctx.setDoors(0);
+      ctx.seek(0);
+      /* the gate keeps the castle alive behind the login screen */
+      if (typeof ctx.start === 'function') ctx.start();
+    } catch (e) {
+      if (window.console && console.warn) console.warn('[intro] handoff failed', e);
+    }
+  }
+
+  function finish(skipped) {
+    if (phase !== 'playing') return;
+    phase = 'done';
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    el.classList.remove('is-live');
+    el.classList.add('is-out');
+    document.body.classList.remove('intro-on');
+    var gateOpen = document.body.classList.contains('auth-gate');
+    if (!gateOpen) document.body.classList.remove('is-locked');
+    releaseCastle();
+    stopAudio();
+    window.setTimeout(function () {
+      if (phase !== 'playing') el.style.display = 'none';
+    }, 1100);
+    if (skipped) log('skipped at ' + filmT.toFixed(2) + 's');
+    emitDone();
+  }
+
+  /* play()          first play (auto on load)
+     replay()        reset to frame 0 and play the whole film again
+     reset()         back to frame 0, overlay visible-but-black, no loop
+     both refuse to start while another playback is running            */
+  function play(onDone) {
+    if (typeof onDone === 'function') doneQueue.push(onDone);
+    if (phase === 'playing') return false;
+
+    ctx = window.__GZG_CTX__ || null;
+    if (!ctx) { domOnly(); return false; }
+
+    if (!built) buildFilm();
+    buildDust();
+    lockPage();
+    stopCastle();
+    DUR = reduce ? 3.4 : 12.0;
+    filmT = 0;
+    t0 = 0;
+    phase = 'playing';
+    resetFilm();
+    el.classList.add('is-live');
+    rafId = requestAnimationFrame(frame);
+    log('playback started, ' + (reduce ? 'reduced-motion variant' : DUR.toFixed(1) + 's'));
+    return true;
+  }
+
+  function replay(onDone) {
+    if (typeof onDone === 'function') doneQueue.push(onDone);
+    if (phase === 'playing') return false;
+    phase = 'idle';
+    return play();
+  }
+
+  function reset() {
+    if (phase === 'playing') return false;
+    phase = 'idle';
+    filmT = 0;
+    t0 = 0;
+    ctx = ctx || window.__GZG_CTX__ || null;
+    if (ctx) {
+      if (!built) buildFilm();
+      resetFilm();
+    } else {
+      paint(0);
+    }
+    el.style.display = 'block';
+    el.classList.remove('is-out');
+    return true;
+  }
+
+  function domOnly() {
+    if (phase === 'playing') return;
+    DUR = 3.4;
+    reduce = true;
+    buildDust();
+    lockPage();
+    el.classList.add('is-live');
+    filmT = 0;
+    t0 = 0;
+    phase = 'playing';
+    paint(0);
+    rafId = requestAnimationFrame(frame);
+    log('3D unavailable — brand card only');
+  }
+
+  function poll() {
+    if (phase !== 'idle') return;
+    if (window.__GZG_CTX__) { play(); return; }
+    waited += 200;
+    if (document.documentElement.classList.contains('castle-off') || waited > 12000) { domOnly(); return; }
+    window.setTimeout(poll, 200);
+  }
+
+  /* a hidden tab does not advance the film, and does not lose its place */
+  document.addEventListener('visibilitychange', function () {
+    if (phase !== 'playing') return;
+    if (document.hidden) {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    } else {
+      t0 = performance.now() - filmT * 1000;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(frame);
+    }
+  });
 
   /* ---------- audio (opt-in, synthesised, nothing external) ---------- */
   var AC = null, master = null, audioOn = false, audioTimers = [];
@@ -4542,58 +4686,29 @@ html.castle-off body{
     });
   }
 
-  /* ---------- lifecycle ---------- */
-  function begin() {
-    if (started || done) return;
-    started = true;
-    ctx = window.__GZG_CTX__ || null;
-    if (!ctx) { domOnly(); return; }
-    buildFilm();
-    el.style.display = 'block';
-    el.classList.add('is-live');
-    paint(0);
-    renderAt(0);
-    rafId = requestAnimationFrame(frame);
-    if (window.console && console.info) {
-      console.info('[intro] cinematic intro started, ' + (reduce ? 'reduced-motion variant' : DUR.toFixed(1) + 's'));
-    }
-  }
-
-  function domOnly() {
-    if (started || done) return;
-    started = true;
-    DUR = 3.4;
-    reduce = true;
-    el.style.display = 'block';
-    el.classList.add('is-live');
-    paint(0);
-    rafId = requestAnimationFrame(frame);
-    if (window.console && console.info) console.info('[intro] 3D unavailable — brand card only');
-  }
-
-  function poll() {
-    if (started || done) return;
-    if (window.__GZG_CTX__) { begin(); return; }
-    waited += 200;
-    if (document.documentElement.classList.contains('castle-off') || waited > 12000) { domOnly(); return; }
-    window.setTimeout(poll, 200);
-  }
-
-  window.GZG_INTRO_TAKEOVER = function () { poll(); };
-
   if (skipBtn) skipBtn.addEventListener('click', function () { finish(true); });
   document.addEventListener('keydown', function (e) {
-    if (!done && (e.key === 'Escape' || e.key === 'Esc')) finish(true);
+    if (phase === 'playing' && (e.key === 'Escape' || e.key === 'Esc')) finish(true);
   });
 
+  /* ---------- public controller ---------- */
   window.__GZG_INTRO__ = {
     get elapsed() { return filmT; },
     get duration() { return DUR; },
-    get done() { return done; },
+    get done() { return phase === 'done'; },
+    get playing() { return phase === 'playing'; },
     skip: function () { finish(true); },
+    play: play,
+    replay: replay,
+    reset: reset,
+    onDone: function (fn) {
+      if (typeof fn !== 'function') return;
+      if (phase === 'done') { window.setTimeout(fn, 0); return; }
+      doneQueue.push(fn);
+    },
     /* inspection only: freeze the film on a given second */
     hold: function (t) {
-      if (!ctx || done) return false;
+      if (!ctx || phase !== 'playing') return false;
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       filmT = t;
       t0 = performance.now() - t * 1000;
@@ -4602,6 +4717,7 @@ html.castle-off body{
       return true;
     }
   };
+  window.GZG_INTRO = window.__GZG_INTRO__;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', poll);
@@ -4645,6 +4761,7 @@ html.castle-off body{
   transition:opacity .22s var(--ease),transform .22s var(--ease),visibility 0s .22s;
 }
 .pfl__menu.is-open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.pfl__menu button[hidden],.pfl__menu a[hidden]{display:none!important}
 .pfl__menuhead{padding:10px 12px 12px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:6px}
 .pfl__menuhead b{display:block;font-family:var(--label);font-size:13px;letter-spacing:.14em;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pfl__menuhead small{display:block;margin-top:3px;font-size:10.5px;letter-spacing:.08em;color:rgba(255,255,255,.4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -4669,8 +4786,20 @@ html.castle-off body{
     radial-gradient(120% 78% at 50% 118%,rgba(120,4,2,.52),transparent 62%),
     radial-gradient(62% 54% at 10% 4%,rgba(150,158,172,.10),transparent 64%),
     radial-gradient(80% 80% at 88% 12%,rgba(225,6,0,.10),transparent 70%),
-    #040404;
+    rgba(4,4,4,.78);
   transition:opacity .55s var(--ease),visibility 0s 0s;
+}
+/* the castle keeps rendering behind the gate: a translucent wash, no filter */
+.ag__brand,.ag__panel{position:relative;z-index:2}
+.ag__panel{
+  background:linear-gradient(180deg,rgba(10,7,7,.86),rgba(5,4,4,.93));
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 0 1px rgba(225,6,0,.06) inset;
+  padding:clamp(20px,3vw,34px);
+  backdrop-filter:none;
+}
+@media (max-width:900px){
+  .ag{background:rgba(4,4,4,.74)}
 }
 .ag::after{
   content:'';position:absolute;inset:0;pointer-events:none;
@@ -4922,6 +5051,68 @@ html.castle-off body{
 #gzFbFile::file-selector-button{font:inherit;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-right:12px;padding:7px 12px;color:#f4f4f5;background:#17171a;border:1px solid rgba(255,255,255,.16);border-radius:2px;cursor:pointer;transition:background .2s,border-color .2s}
 #gzFbFile::file-selector-button:hover{background:#232327;border-color:rgba(224,17,17,.6)}
 #gzFbFile:focus-visible{outline:2px solid rgba(224,17,17,.55);outline-offset:2px}
+
+/* ---------- public wall card ---------- */
+.fb-card__avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.fb-card__subject{
+  margin:14px 0 6px;font-family:var(--label);font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:#fff;
+}
+.fb-card__msg{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ---------- admin panel ---------- */
+.gzadmin__bar{display:flex;align-items:center;gap:12px;margin:16px 0 12px}
+.gzadmin__search{
+  flex:1;min-width:0;padding:11px 12px;background:#0e0e10;color:#fff;
+  border:1px solid rgba(255,255,255,.12);border-radius:2px;font:inherit;font-size:12.5px;
+}
+.gzadmin__search:focus{outline:none;border-color:rgba(225,6,0,.6)}
+.gzadmin__count{
+  font-family:var(--label);font-size:9.5px;letter-spacing:.18em;
+  color:rgba(255,255,255,.42);white-space:nowrap;
+}
+.gzadmin{display:grid;gap:10px;max-height:46vh;overflow-y:auto;padding-right:4px;overscroll-behavior:contain}
+.gzadmin__row{padding:13px 14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02)}
+.gzadmin__top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gzadmin__name{font-family:var(--label);font-size:11px;letter-spacing:.12em;color:#fff}
+.gzadmin__cat{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.gzadmin__status{
+  margin-left:auto;padding:3px 7px;border:1px solid rgba(255,255,255,.16);
+  font-family:var(--label);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.55);
+}
+.gzadmin__status[data-s="new"]{border-color:rgba(225,6,0,.55);color:#ff8f86}
+.gzadmin__sub{margin:9px 0 5px;font-size:12.5px;color:#fff}
+.gzadmin__msg{font-size:12px;line-height:1.6;color:rgba(255,255,255,.6);white-space:pre-wrap;overflow-wrap:anywhere}
+.gzadmin__foot{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:11px;
+  font-family:var(--label);font-size:9.5px;letter-spacing:.14em;color:rgba(255,255,255,.35);
+}
+.gzadmin__del{
+  padding:7px 13px;border:1px solid rgba(255,60,40,.42);background:rgba(225,6,0,.1);
+  color:#ff8f86;font-family:var(--label);font-size:9.5px;letter-spacing:.16em;
+  text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s;
+}
+.gzadmin__del:hover,.gzadmin__del:focus-visible{background:rgba(225,6,0,.28);color:#fff;border-color:rgba(255,60,40,.9);outline:none}
+.gzadmin__del.is-busy{opacity:.5;pointer-events:none}
+
+/* while the gate is up the castle stays on screen and the page UI steps aside */
+body.auth-gate main,
+body.auth-gate .topbar,
+body.auth-gate .tick,
+body.auth-gate .footer,
+body.auth-gate .progress,
+body.auth-gate .cur,
+body.auth-gate .cur-ring,
+body.auth-gate #castleStage{opacity:0!important;pointer-events:none!important}
+
+/* guest browsing link on the gate */
+.ag__guest{
+  display:block;margin:16px auto 0;font-family:var(--label);font-size:10px;
+  letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.4);
+  transition:color .25s var(--ease);
+}
+.ag__guest:hover,.ag__guest:focus-visible{color:var(--red-hot);outline:none}
 </style>
 <!-- ===================== v4 · AUTH GATE ===================== -->
 <div class="ag" id="ag" role="dialog" aria-modal="true" aria-labelledby="agTitle">
@@ -5043,6 +5234,7 @@ html.castle-off body{
     </div>
 
     <p class="ag__legal">Secured by Supabase Auth. Passwords are never stored by this site, and your profile data is protected by database row-level security.</p>
+    <button class="ag__link ag__guest" id="agGuest" type="button">Just here for the wall? Browse as a guest &rarr;</button>
   </div>
 </div>
 
@@ -5170,7 +5362,7 @@ html.castle-off body{
       <div class="gzmodal__head">
         <p class="gzmodal__eyebrow">TRANSMIT TO THE COURT</p>
         <h3 class="gzmodal__title">Send feedback</h3>
-        <p class="gzmodal__sub">Saved to your account. Only you and the site owner can read it, and you can follow its status under “My feedback”.</p>
+        <p class="gzmodal__sub">Saved to your account. Your message appears on the public wall with your display name and avatar — never your email.</p>
       </div>
       <div class="agmsg" id="gzFbAlert" role="alert" aria-live="polite" hidden></div>
       <form id="gzFeedbackForm" novalidate>
@@ -5208,6 +5400,22 @@ html.castle-off body{
         </label>
         <button class="agbtn" id="gzFbBtn" type="submit"><span class="agbtn__spin" aria-hidden="true"></span><span>Submit feedback</span></button>
       </form>
+    </section>
+
+    <!-- admin · feedback moderation (visible only to server-verified admins) -->
+    <section data-gzpane="admin" hidden>
+      <div class="gzmodal__head">
+        <p class="gzmodal__eyebrow">KEEPER OF THE GATE</p>
+        <h3 class="gzmodal__title">Admin panel</h3>
+        <p class="gzmodal__sub">Every transmission, newest first. Deleting removes it from the public wall for good.</p>
+      </div>
+      <div class="agmsg" id="gzAdminAlert" role="alert" aria-live="polite" hidden></div>
+      <div class="gzadmin__bar">
+        <input class="gzadmin__search" id="gzAdminSearch" type="search" placeholder="Search name, subject or message…" autocomplete="off" aria-label="Search feedback" />
+        <span class="gzadmin__count" id="gzAdminCount">0</span>
+      </div>
+      <div class="gzadmin" id="gzAdminList"></div>
+      <button class="agbtn agbtn--ghost agbtn--sm" id="gzAdminMore" type="button" hidden><span class="agbtn__spin" aria-hidden="true"></span><span>Load more</span></button>
     </section>
 
     <!-- feedback history -->
@@ -5265,6 +5473,8 @@ html.castle-off body{
     avatarPreview: '',
     fbPending: false,
     pendingEmail: '',
+    isAdmin: false,
+    adminChecked: false,
     configured: false
   };
 
@@ -5340,7 +5550,7 @@ html.castle-off body{
     if (/Failed to fetch|NetworkError|network error|Load failed/i.test(m)) return 'Network unavailable. Check your connection and try again.';
     if (/aborted|AbortError|signal is aborted|The user aborted/i.test(m)) return 'The request timed out. Check your connection and try again.';
     if (/relation .* does not exist|Could not find the table|schema cache/i.test(m)) return 'Database not ready: the SQL migration has not been applied to this Supabase project yet.';
-    if (/row-level security|permission denied|insufficient privilege/i.test(m)) return 'The database refused that action. Check the RLS policies from the migration.';
+    if (/row-level security|permission denied|insufficient privilege/i.test(m)) return 'The database refused that action. Apply migration 0002_public_wall_and_admin.sql in Supabase to allow public reading and admin moderation.';
     if (/Bucket not found|bucket does not exist/i.test(m)) return 'Storage bucket missing — run the storage section of the SQL migration.';
     if (/duplicate key|profiles_username/i.test(m)) return 'That username is already taken.';
     return m || 'Something went wrong. Please try again.';
@@ -5388,6 +5598,49 @@ html.castle-off body{
     safeToast.timer = setTimeout(function () { node.classList.remove('is-on'); }, 3400);
   }
 
+  /* ---------- intro coordination ----------
+     The castle film owns the screen until it ends: the gate waits for it, and
+     only a confirmed sign-in replays it. Nothing here starts a second loop. */
+  function introCtl() { return window.GZG_INTRO || window.__GZG_INTRO__ || null; }
+
+  function introDone() {
+    var api = introCtl();
+    return !!api && !!api.done;
+  }
+
+  function afterIntro(fn) {
+    var api = introCtl();
+    if (api && typeof api.onDone === 'function') api.onDone(fn);
+    else setTimeout(fn, 0);
+  }
+
+  function gateWhenIntroDone() {
+    var gate = el('ag');
+    if (introDone()) { openGate('login'); return; }
+    /* the film owns the screen: keep the gate out from under it */
+    if (gate) gate.classList.add('is-off');
+    document.body.classList.remove('auth-gate');
+    afterIntro(function () { openGate('login'); });
+  }
+
+  /* called only after Supabase confirmed the credentials */
+  function replayIntroAfterAuth() {
+    var api = introCtl();
+    closeGate();
+    closeModal();
+    closeMenu();
+    if (!api || typeof api.replay !== 'function') {
+      document.body.classList.remove('is-locked');
+      safeToast('WELCOME TO THE COURT');
+      return;
+    }
+    document.body.classList.remove('is-locked');
+    api.replay(function () {
+      document.body.classList.remove('is-locked');
+      safeToast('WELCOME TO THE COURT');
+    });
+  }
+
   /* ---------- gate ---------- */
   function gateOpen() {
     var gate = el('ag');
@@ -5406,6 +5659,9 @@ html.castle-off body{
     closeModal();
     window.scrollTo(0, 0);
     if (view) showView(view);
+    /* the castle keeps animating: half the frame budget, still one loop */
+    var ctx = window.__GZG_CTX__;
+    if (ctx && typeof ctx.setQuiet === 'function') { try { ctx.setQuiet(true); } catch (e) {} }
     var first = el('agLoginEmail');
     if (first && view !== 'signup') { try { first.focus({ preventScroll: true }); } catch (e) {} }
   }
@@ -5415,6 +5671,8 @@ html.castle-off body{
     if (!gate) return;
     gate.classList.add('is-off');
     document.body.classList.remove('auth-gate');
+    var ctx = window.__GZG_CTX__;
+    if (ctx && typeof ctx.setQuiet === 'function') { try { ctx.setQuiet(false); } catch (e) {} }
     var modal = el('gzModal');
     var modalOpen = modal && !modal.hidden;
     if (!document.body.classList.contains('intro-on') && !modalOpen) {
@@ -5516,6 +5774,12 @@ html.castle-off body{
     if (name === 'edit') fillEditForm();
     if (name === 'settings') renderSettings();
     if (name === 'history') loadHistory();
+    if (name === 'admin') {
+      if (el('gzAdminSearch')) el('gzAdminSearch').value = '';
+      admin.query = '';
+      alertIn(el('gzAdminAlert'), '', '');
+      (state.adminChecked ? Promise.resolve() : detectAdmin()).then(function () { loadAdmin(true); });
+    }
     if (name === 'feedback') {
       var count = el('gzFbCount');
       if (count && el('gzFbMessage')) count.textContent = String(el('gzFbMessage').value.length);
@@ -5696,22 +5960,32 @@ html.castle-off body{
       });
   }
 
-  function feedbackCard(item) {
-    var stars = '';
-    if (item.rating) {
-      for (var i = 1; i <= 5; i++) {
-        stars += '<svg viewBox="0 0 24 24" class="' + (i <= item.rating ? 'is-on' : '') + '" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.8L12 2Z"/></svg>';
-      }
+  function starRow(rating) {
+    if (!rating) return '';
+    var out = '';
+    for (var i = 1; i <= 5; i++) {
+      out += '<svg viewBox="0 0 24 24" class="' + (i <= rating ? 'is-on' : '') + '" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.8L12 2Z"/></svg>';
     }
+    return out;
+  }
+
+  /* one public card: author display name + avatar, never an email or user id */
+  function feedbackCard(item) {
+    var author = wall.authors[item.user_id] || null;
+    var name = (author && (author.display_name || author.username)) || 'A NAMELESS VISITOR';
+    var face = author && author.avatar_url
+      ? '<img alt="" loading="lazy" src="' + esc(author.avatar_url) + '" />'
+      : esc(name === 'A NAMELESS VISITOR' ? '?' : initials(name));
     return '<article class="fb-card">' +
       '<div class="fb-card__head">' +
-        '<span class="fb-card__avatar" aria-hidden="true">' + esc((item.subject || '?').charAt(0).toUpperCase()) + '</span>' +
-        '<div><p class="fb-card__name">' + esc(item.subject) + '</p>' +
-        '<p class="fb-card__time">' + esc(CAT_LABEL[item.category] || item.category) + ' · ' + timeAgo(item.created_at) + '</p></div>' +
-        '<span class="fb-card__stars" aria-label="' + (item.rating ? item.rating + ' out of 5' : 'No rating') + '">' + stars + '</span>' +
+        '<span class="fb-card__avatar" aria-hidden="true">' + face + '</span>' +
+        '<div><p class="fb-card__name">' + esc(name) + '</p>' +
+        '<p class="fb-card__time">' + esc(CAT_LABEL[item.category] || 'Feedback') + ' · ' + timeAgo(item.created_at) + '</p></div>' +
+        '<span class="fb-card__stars" aria-label="' + (item.rating ? item.rating + ' out of 5' : 'No rating') + '">' + starRow(item.rating) + '</span>' +
       '</div>' +
+      '<p class="fb-card__subject">' + esc(item.subject) + '</p>' +
       '<p class="fb-card__msg">' + esc(item.message) + '</p>' +
-      '<p class="fb-card__time" style="margin-top:10px">STATUS · ' + esc(String(item.status || 'new').toUpperCase()) + '</p>' +
+      '<p class="fb-card__time" style="margin-top:10px">' + esc(fmtDate(item.created_at)) + '</p>' +
       '</article>';
   }
 
@@ -5746,8 +6020,11 @@ html.castle-off body{
     });
   }
 
-  /* ---------- feedback wall in the #feedback section ---------- */
-  var wall = { items: [], pending: false, rating: 0, visible: 9, mounted: false };
+  /* ---------- public feedback wall in the #feedback section ----------
+     Readable by anyone, signed in or not: the database hands out published
+     rows to anon, and only display name + avatar come from the profile card. */
+  var WALL_PAGE = 9;
+  var wall = { items: [], page: 0, hasMore: false, pending: false, rating: 0, mounted: false, authors: {} };
 
   function mountWall() {
     var form = el('fbForm');
@@ -5781,7 +6058,11 @@ html.castle-off body{
       var err = el('fbError');
       var submit = el('fbSubmit');
       if (wall.pending) return;
-      if (!state.user) { alertIn(err, 'err', 'Log in to send feedback.'); return; }
+      if (!state.user) {
+        alertIn(err, 'err', 'Log in to send feedback. The wall below is open to everyone.');
+        openGate('login');
+        return;
+      }
 
       var category = (el('fbCat') && el('fbCat').value) || 'general';
       var subject = (el('fbSubject') ? el('fbSubject').value : '').trim();
@@ -5815,9 +6096,20 @@ html.castle-off body{
     });
 
     var retry = el('fbRetry');
-    if (retry) retry.addEventListener('click', function () { loadWall(false); });
+    if (retry) retry.addEventListener('click', function () { loadWall(true); });
 
-    loadWall(false);
+    var more = el('fbMore');
+    if (more) more.addEventListener('click', function () {
+      if (wall.pending) return;
+      wall.pending = true;
+      busy(more, true, 'LOADING…');
+      loadWall(false).then(function () {
+        wall.pending = false;
+        busy(more, false);
+      });
+    });
+
+    loadWall(true);
   }
 
   function wallStatus(stateName, message) {
@@ -5838,36 +6130,208 @@ html.castle-off body{
   function renderWall() {
     var list = el('fbList');
     if (!list) return;
-    var shown = wall.items.slice(0, wall.visible);
-    list.innerHTML = shown.map(feedbackCard).join('');
+    list.innerHTML = wall.items.map(feedbackCard).join('');
     var more = el('fbMore');
-    if (more) more.hidden = wall.items.length <= wall.visible;
+    if (more) more.hidden = !wall.hasMore;
   }
 
-  function loadWall(silent) {
-    if (!state.user || !state.sb) {
+  /* display names + avatars for the authors on this page (one extra request) */
+  function fetchAuthors(rows) {
+    var ids = [];
+    rows.forEach(function (r) { if (r.user_id && ids.indexOf(r.user_id) === -1) ids.push(r.user_id); });
+    if (!ids.length || !state.sb) return Promise.resolve({});
+    return state.sb.from('profiles')
+      .select('id,username,display_name,avatar_url')
+      .in('id', ids)
+      .then(function (res) {
+        var map = {};
+        if (!res.error && res.data) res.data.forEach(function (p) { map[p.id] = p; });
+        return map;
+      })
+      .catch(function () { return {}; });
+  }
+
+  function fetchWallPage(page) {
+    var from = page * WALL_PAGE;
+    return state.sb.from('feedback')
+      .select('id,user_id,category,subject,message,rating,created_at')
+      .neq('status', 'archived')
+      .order('created_at', { ascending: false })
+      .range(from, from + WALL_PAGE - 1)
+      .then(function (res) {
+        if (res.error) throw res.error;
+        return res.data || [];
+      });
+  }
+
+  function loadWall(reset) {
+    if (!state.sb) {
       wall.items = [];
+      wall.hasMore = false;
       wallStatus('ready');
       renderWall();
       return Promise.resolve();
     }
-    if (!silent) wallStatus('loading');
-    return fetchMyFeedback(50).then(function (items) {
-      wall.items = items;
-      wallStatus('ready');
-      var rated = items.filter(function (i) { return i.rating > 0; });
-      var score = el('fbScore');
-      if (score) {
-        score.textContent = rated.length
-          ? (rated.reduce(function (sum, i) { return sum + i.rating; }, 0) / rated.length).toFixed(1)
-          : '—';
-      }
-      var total = el('fbTotal');
-      if (total) total.textContent = String(items.length);
-      renderWall();
+    var page = reset ? 0 : wall.page;
+    if (reset) wall.items = [];
+    wallStatus('loading');
+    return fetchWallPage(page).then(function (rows) {
+      return fetchAuthors(rows).then(function (map) {
+        for (var k in map) if (Object.prototype.hasOwnProperty.call(map, k)) wall.authors[k] = map[k];
+        wall.items = reset ? rows : wall.items.concat(rows);
+        wall.page = page + 1;
+        wall.hasMore = rows.length === WALL_PAGE;
+        wallStatus('ready');
+        var rated = wall.items.filter(function (i) { return i.rating > 0; });
+        var score = el('fbScore');
+        if (score) {
+          score.textContent = rated.length
+            ? (rated.reduce(function (sum, i) { return sum + i.rating; }, 0) / rated.length).toFixed(1)
+            : '—';
+        }
+        var total = el('fbTotal');
+        if (total) total.textContent = String(wall.items.length);
+        renderWall();
+      });
     }).catch(function (err) {
       wallStatus('offline', authError(err));
     });
+  }
+
+  /* ---------- admin panel (server-verified) ----------
+     The menu entry only renders when public.is_admin() says so, but that is
+     cosmetics: the DELETE itself is refused by row-level security for anyone
+     who is not in public.admins, whatever the browser sends. */
+  var ADMIN_PAGE = 50;
+  var admin = { items: [], page: 0, hasMore: false, loading: false, query: '', authors: {} };
+
+  function paintAdminEntry() {
+    var item = el('pflAdmin');
+    if (item) item.hidden = !state.isAdmin;
+  }
+
+  function detectAdmin() {
+    if (!state.sb || !state.user) {
+      state.isAdmin = false;
+      state.adminChecked = true;
+      paintAdminEntry();
+      return Promise.resolve(false);
+    }
+    return state.sb.rpc('is_admin').then(function (res) {
+      state.isAdmin = !res.error && res.data === true;
+      state.adminChecked = true;
+      paintAdminEntry();
+      return state.isAdmin;
+    }).catch(function () {
+      state.isAdmin = false;
+      state.adminChecked = true;
+      paintAdminEntry();
+      return false;
+    });
+  }
+
+  function fetchAdminPage(page) {
+    var from = page * ADMIN_PAGE;
+    return state.sb.from('feedback')
+      .select('id,user_id,category,subject,message,rating,status,created_at')
+      .order('created_at', { ascending: false })
+      .range(from, from + ADMIN_PAGE - 1)
+      .then(function (res) {
+        if (res.error) throw res.error;
+        return res.data || [];
+      });
+  }
+
+  function adminMatches(item) {
+    if (!admin.query) return true;
+    var a = admin.authors[item.user_id];
+    var hay = [item.subject, item.message, item.category, a && a.display_name, a && a.username].join(' ').toLowerCase();
+    return hay.indexOf(admin.query) !== -1;
+  }
+
+  function adminRow(item) {
+    var a = admin.authors[item.user_id];
+    var name = (a && (a.display_name || a.username)) || 'deleted member';
+    return '<div class="gzadmin__row">' +
+      '<div class="gzadmin__top">' +
+        '<span class="gzadmin__name">' + esc(name) + '</span>' +
+        '<span class="gzadmin__cat">' + esc(CAT_LABEL[item.category] || item.category) + '</span>' +
+        '<span class="gzadmin__status" data-s="' + esc(item.status) + '">' + esc(item.status) + '</span>' +
+      '</div>' +
+      '<p class="gzadmin__sub">' + esc(item.subject) + '</p>' +
+      '<p class="gzadmin__msg">' + esc(item.message) + '</p>' +
+      '<div class="gzadmin__foot">' +
+        '<span>' + esc(fmtDate(item.created_at)) + (item.rating ? ' · ' + item.rating + '/5' : '') + '</span>' +
+        '<button class="gzadmin__del" type="button" data-del="' + esc(item.id) + '">Delete</button>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function renderAdmin() {
+    var list = el('gzAdminList');
+    if (!list) return;
+    var rows = admin.items.filter(adminMatches);
+    var count = el('gzAdminCount');
+    if (count) count.textContent = rows.length + (admin.hasMore && !admin.query ? '+' : '') + ' SHOWN';
+    list.innerHTML = rows.length
+      ? rows.map(adminRow).join('')
+      : '<p class="gzempty">' + (admin.loading ? 'Loading…' : 'No feedback matches that search.') + '</p>';
+    var more = el('gzAdminMore');
+    if (more) more.hidden = !admin.hasMore || !!admin.query;
+  }
+
+  function loadAdmin(reset) {
+    var box = el('gzAdminAlert');
+    if (!state.sb) return Promise.resolve();
+    if (!state.isAdmin) {
+      alertIn(box, 'err', 'Admins only: this account is not on the administrator list, so the database will not hand over the feedback list.');
+      var empty = el('gzAdminList');
+      if (empty) empty.innerHTML = '';
+      var m = el('gzAdminMore');
+      if (m) m.hidden = true;
+      return Promise.resolve();
+    }
+    var page = reset ? 0 : admin.page;
+    if (reset) { admin.items = []; admin.page = 0; }
+    admin.loading = true;
+    if (!admin.items.length) renderAdmin();
+    return fetchAdminPage(page).then(function (rows) {
+      return fetchAuthors(rows).then(function (map) {
+        for (var k in map) if (Object.prototype.hasOwnProperty.call(map, k)) admin.authors[k] = map[k];
+        admin.items = reset ? rows : admin.items.concat(rows);
+        admin.page = page + 1;
+        admin.hasMore = rows.length === ADMIN_PAGE;
+        admin.loading = false;
+        alertIn(box, '', '');
+        renderAdmin();
+      });
+    }).catch(function (err) {
+      admin.loading = false;
+      alertIn(box, 'err', authError(err));
+      renderAdmin();
+    });
+  }
+
+  function deleteAdminItem(id, btn) {
+    var box = el('gzAdminAlert');
+    var ok = window.confirm('Delete this feedback permanently?\n\nIt disappears from the public wall straight away and cannot be restored.');
+    if (!ok) return;
+    busy(btn, true, 'DELETING…');
+    state.sb.from('feedback').delete().eq('id', id).select('id').then(function (res) {
+      if (res.error) throw res.error;
+      if (!res.data || !res.data.length) throw new Error('permission denied');
+      admin.items = admin.items.filter(function (i) { return i.id !== id; });
+      renderAdmin();
+      loadWall(true);
+      alertIn(box, 'ok', 'Deleted. The entry is gone from the public wall.');
+      safeToast('FEEDBACK DELETED');
+    }).catch(function (err) {
+      var message = authError(err);
+      if (/permission denied|row-level security|insufficient privilege|refused that action/i.test(message)) {
+        message = 'The database refused the delete. Only administrators can remove feedback.';
+      }
+      alertIn(box, 'err', message);
+    }).then(function () { busy(btn, false); });
   }
 
   /* ---------- auth wiring ---------- */
@@ -5879,10 +6343,13 @@ html.castle-off body{
     if (!state.user) {
       state.profile = null;
       state.profileError = '';
-      wall.items = [];
-      if (wall.mounted) { wallStatus('ready'); renderWall(); }
+      state.isAdmin = false;
+      state.adminChecked = false;
+      paintAdminEntry();
       paintProfileButton();
-      openGate('login');
+      /* the wall stays public: no account needed to read it */
+      if (wall.mounted) { loadWall(true); }
+      gateWhenIntroDone();
       return;
     }
 
@@ -5891,6 +6358,7 @@ html.castle-off body{
     if (previous !== state.user.id) {
       state.profile = null;
       loadProfile();
+      detectAdmin();
     }
     if (wall.mounted) loadWall(true);
   }
@@ -5927,6 +6395,17 @@ html.castle-off body{
       });
     });
 
+    /* read-only browsing: the public wall needs no account */
+    var guest = el('agGuest');
+    if (guest) guest.addEventListener('click', function () {
+      closeGate();
+      document.body.classList.remove('is-locked');
+      safeToast('BROWSING AS A GUEST // READ ONLY');
+      loadWall(true);
+      var target = document.getElementById('feedback');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
     el('agForgotLink') && el('agForgotLink').addEventListener('click', function () {
       var email = el('agLoginEmail') && el('agLoginEmail').value.trim();
       if (email && el('agForgotEmail')) el('agForgotEmail').value = email;
@@ -5948,8 +6427,10 @@ html.castle-off body{
       busy(btn, true, 'ENTERING…');
       state.sb.auth.signInWithPassword({ email: email, password: pass }).then(function (res) {
         if (res.error) throw res.error;
+        if (!res.data || !res.data.session) throw new Error('Email not confirmed');
         if (el('agLoginPass')) el('agLoginPass').value = '';
         setSession(res.data.session);
+        replayIntroAfterAuth();
       }).catch(function (err) {
         alertIn(alertBox, 'err', authError(err));
       }).then(function () { busy(btn, false); });
@@ -5986,7 +6467,7 @@ html.castle-off body{
         var user = res.data && res.data.user;
         if (res.data && res.data.session) {
           setSession(res.data.session);
-          safeToast('WELCOME TO THE COURT');
+          replayIntroAfterAuth();
           return;
         }
         if (user && user.identities && user.identities.length === 0) {
@@ -6286,6 +6767,26 @@ html.castle-off body{
     if (logout2) logout2.addEventListener('click', doLogout);
 
     /* delete account */
+    /* admin panel controls */
+    var adminList = el('gzAdminList');
+    if (adminList) adminList.addEventListener('click', function (e) {
+      var target = e.target && e.target.closest ? e.target.closest('[data-del]') : null;
+      if (target) deleteAdminItem(target.getAttribute('data-del'), target);
+    });
+
+    var adminSearch = el('gzAdminSearch');
+    if (adminSearch) adminSearch.addEventListener('input', function () {
+      admin.query = adminSearch.value.trim().toLowerCase();
+      renderAdmin();
+    });
+
+    var adminMore = el('gzAdminMore');
+    if (adminMore) adminMore.addEventListener('click', function () {
+      if (admin.loading) return;
+      busy(adminMore, true, 'LOADING…');
+      loadAdmin(false).then(function () { busy(adminMore, false); });
+    });
+
     var del = el('gzDeleteBtn');
     if (del) del.addEventListener('click', function () {
       var alertBox = el('gzSetAlert');
@@ -6407,11 +6908,15 @@ html.castle-off body{
     });
 
     mountWall();
+    /* first public wall load once the client exists */
+    if (wall.mounted) loadWall(true);
     window.GZG_APP = {
       state: state,
       cfg: CFG,
       openGate: openGate,
       openPane: openPane,
+      replayIntro: replayIntroAfterAuth,
+      isAdmin: function () { return state.isAdmin; },
       setSession: setSession,
       signOut: doLogout,
       loadWall: loadWall,
