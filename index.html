@@ -1140,7 +1140,7 @@ body.intro-on #castleStage{opacity:0!important}
     </figure>
 
     <ul class="hero__meta">
-      <li><small>Subscribers</small><b>10.5K</b></li>
+      <li><small>Subscribers</small><b>12.6K</b></li>
       <li><small>Age</small><b>5000<em>+</em></b></li>
       <li><small>Fanbase</small><b>GEN Z ARMY</b></li>
       <li><small>Signature</small><b class="red">#WBOSS</b></li>
@@ -1279,7 +1279,7 @@ body.intro-on #castleStage{opacity:0!important}
     </div>
 
     <ul class="stats">
-      <li><b>10.5K</b><span>YouTube subscribers</span></li>
+      <li><b>12.6K</b><span>YouTube subscribers</span></li>
       <li><b>5000+</b><span>Years of existence</span></li>
       <li><b>05</b><span>Stream nights a week</span></li>
       <li><b>#WBOSS</b><span>The rally cry</span></li>
@@ -1503,7 +1503,7 @@ body.intro-on #castleStage{opacity:0!important}
     <div class="hq">
       <div class="hq__txt">
         <strong>HEADQUARTERS IS ON YOUTUBE</strong>
-        <span>10.5K already enlisted. Subscriptions are free, chaos is included.</span>
+        <span>12.6K already enlisted. Subscriptions are free, chaos is included.</span>
       </div>
       <a class="btn" href="https://youtube.com/@gen-zgamer_016" target="_blank" rel="noopener noreferrer" data-magnetic><span>SUBSCRIBE NOW
         <svg class="btn__arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
@@ -2534,6 +2534,15 @@ html.castle-off body{
         box(46, 30, 152, MAT.wall, 0, 61, -92);
         box(38, 16, 42, MAT.wall, 0, 80, -58);
 
+        /* return walls: without them the curtain wall and the wings left an open
+           canyon either side of the gate that the sky showed straight through */
+        box(22.3, WALL_H, 13.5, MAT.wall, -32.75, WALL_H / 2, -20.05);
+        box(22.3, WALL_H, 13.5, MAT.wall, 32.75, WALL_H / 2, -20.05);
+
+        /* roof deck over the grand hall: closes the trench between the vault and
+           the underside of the upper mass, so the castle reads solid from above */
+        box(45.8, 12.4, 114.7, MAT.wall, 0, 40.2, -70.72);
+
         /* battlements */
         function merlons(x0, x1, y, z, count) {
           var geo = new THREE.BoxGeometry(1.7, 2.2, 1.7);
@@ -2958,6 +2967,102 @@ html.castle-off body{
         carpet.rotation.x = -Math.PI / 2;
         carpet.position.set(0, 0.03, -345);
         root.add(carpet);
+      }
+
+      /* ---------------- 07b · structural seals ----------------
+         The halls are separate shells that meet end to end. At every change of
+         width or vault height the ring left between the two cross-sections was
+         open to the sky, and the throne hall had no end wall behind the rose
+         window. Each seal below is a solid wall with a hole cut to the exact
+         profile of the passage it has to carry, extruded 1.4 deep so it has
+         real thickness, correct normals and reads the same from both sides.
+         Everything reuses the existing wall material, so the batching pass
+         folds it into the draw calls that already exist. */
+      function gableHole(hw, wallH, apex) {
+        var p = new THREE.Path();
+        p.moveTo(-hw, 0);
+        p.lineTo(-hw, wallH);
+        p.lineTo(0, apex);
+        p.lineTo(hw, wallH);
+        p.lineTo(hw, 0);
+        p.lineTo(-hw, 0);
+        return p;
+      }
+
+      function archHole(w, h, y) {
+        var p = new THREE.Path();
+        p.moveTo(-w / 2, y);
+        p.lineTo(-w / 2, y + h * 0.6);
+        p.quadraticCurveTo(-w / 2 * 0.86, y + h * 0.92, 0, y + h);
+        p.quadraticCurveTo(w / 2 * 0.86, y + h * 0.92, w / 2, y + h * 0.6);
+        p.lineTo(w / 2, y);
+        p.lineTo(-w / 2, y);
+        return p;
+      }
+
+      function sealWall(z, hw, top, hole) {
+        var depth = 1.4;
+        var s = new THREE.Shape();
+        s.moveTo(-hw, -1);
+        s.lineTo(-hw, top);
+        s.lineTo(hw, top);
+        s.lineTo(hw, -1);
+        s.lineTo(-hw, -1);
+        if (hole) s.holes.push(hole);
+        var geo = new THREE.ExtrudeGeometry(s, { depth: depth, bevelEnabled: false, curveSegments: 10 });
+        /* the extrude emits world-unit UVs; rescale them to 0..1 so the shared
+           wall material keeps the same course height as the box masonry */
+        var uv = geo.attributes.uv;
+        for (var i = 0; i < uv.count; i++) {
+          uv.setXY(i, (uv.getX(i) + hw) / (hw * 2), (uv.getY(i) + 1) / (top + 1));
+        }
+        uv.needsUpdate = true;
+        var m = new THREE.Mesh(geo, MAT.wall);
+        m.position.z = z - depth / 2;
+        m.receiveShadow = tier !== 'low';
+        root.add(m);
+      }
+
+      /* stone architrave around a gabled opening — the same vocabulary as the
+         gate surround, so the new walls read as architecture, not as patches */
+      function gableFrame(z, hw, wallH, apex) {
+        var rise = apex - wallH;
+        var ang = Math.atan2(rise, hw + 0.55);
+        var len = Math.hypot(hw + 0.55, rise);
+        [-1, 1].forEach(function (side) {
+          box(0.55, wallH, 1.9, MAT.trim, side * (hw + 0.28), wallH / 2, z);
+          var band = box(len, 0.55, 1.9, MAT.trim, side * (hw + 0.55) / 2, wallH + rise / 2, z);
+          band.rotation.z = -side * ang;
+        });
+      }
+
+      function sealStructure() {
+        /* grand hall -> stairwell */
+        sealWall(-128, 16.6, 35, gableHole(13, 16, 26));
+        gableFrame(-128, 13, 16, 26);
+
+        /* stairwell -> dark corridor */
+        sealWall(-170, 13.6, 26.8, gableHole(9, 14, 22));
+        gableFrame(-170, 9, 14, 22);
+
+        /* corridor -> throne room: the wide room needed its own front wall */
+        sealWall(-286, 22.6, 40.8, gableHole(9, 14, 22));
+        gableFrame(-286, 9, 14, 22);
+
+        /* throne room end wall behind the rose window */
+        sealWall(-424, 22.6, 40.8, archHole(22, 28, 8));
+
+        /* gatehouse inner face: closes the last slit between the curtain wall
+           and the first hall, leaving the gate passage untouched */
+        sealWall(-14, 16.6, 34.8, (function () {
+          var p = new THREE.Path();
+          p.moveTo(-6, 0);
+          p.lineTo(-6, 24);
+          p.lineTo(6, 24);
+          p.lineTo(6, 0);
+          p.lineTo(-6, 0);
+          return p;
+        })());
       }
 
       /* ================= v2 · materials, detail, batching ================= */
@@ -3835,6 +3940,7 @@ html.castle-off body{
 
           frame().then(function () {
             buildThrone();
+            sealStructure();
 
             decorateThrone();
             decorateCorridor();
