@@ -848,6 +848,261 @@ body.intro-on #castleStage{opacity:0!important}
 .footer__bar .credit b{color:var(--red-hot);font-weight:400}
 .footer__legal{max-width:60ch;font-family:var(--body);font-size:11px;letter-spacing:0;line-height:1.7;color:#777777;text-transform:none}
 
+
+/* ---------- 13 · partnerships (page + admin) ---------- */
+.pz{
+  position:fixed;inset:0;z-index:9680;background:var(--ink);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .45s var(--ease),visibility .45s;
+}
+.pz.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.pz__scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--red) var(--ink-3)}
+.pz__scroll::-webkit-scrollbar{width:5px}
+.pz__scroll::-webkit-scrollbar-track{background:var(--ink-3)}
+.pz__scroll::-webkit-scrollbar-thumb{background:var(--red)}
+.pz::before{
+  content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);
+  z-index:2;pointer-events:none;
+}
+.pz__bar{
+  position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:16px var(--pad);border-bottom:1px solid var(--line-soft);
+  background:rgba(5,5,5,.9);backdrop-filter:blur(14px);
+}
+.pz__brand{display:flex;align-items:center;gap:12px;flex:none}
+.pz__brand svg{width:26px;height:26px}
+.pz__brand b{font-family:var(--display);font-size:17px;letter-spacing:.04em;line-height:1;display:block}
+.pz__brand small{display:block;font-family:var(--label);font-size:9.5px;letter-spacing:.3em;color:var(--red-hot);margin-top:5px}
+.pz__barright{display:flex;align-items:center;gap:12px;min-width:0}
+.pz__mail{
+  font-family:var(--label);font-size:11px;letter-spacing:.18em;color:var(--grey-2);
+  border-bottom:1px solid transparent;transition:color .3s,border-color .3s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pz__mail:hover{color:#fff;border-bottom-color:var(--red)}
+.pz__close{
+  display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);padding:10px 15px;
+  font-family:var(--label);font-size:11px;letter-spacing:.2em;color:var(--white-soft);
+  transition:border-color .3s,color .3s,background .3s;flex:none;
+}
+.pz__close svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+.pz__close:hover{border-color:var(--red);color:#fff;background:rgba(225,6,0,.14)}
+
+.pz__hero{position:relative;padding:clamp(52px,8vw,110px) var(--pad) clamp(40px,5vw,70px);overflow:hidden;border-bottom:1px solid var(--line-soft)}
+.pz__hero::before{
+  content:"";position:absolute;right:-10%;top:-30%;width:70vw;height:70vw;max-width:900px;max-height:900px;
+  background:radial-gradient(circle at 50% 50%,rgba(225,6,0,.22),transparent 66%);pointer-events:none;
+}
+.pz__heroinner{position:relative;max-width:1560px;margin:0 auto}
+.pz__title{
+  margin:clamp(18px,2.6vw,30px) 0 0;font-family:var(--display);text-transform:uppercase;
+  font-size:clamp(38px,8.6vw,140px);line-height:.84;letter-spacing:-.025em;max-width:16ch;
+}
+.pz__title em{font-style:normal;color:var(--red-hot)}
+.pz__sub{margin-top:clamp(18px,2.4vw,28px);max-width:62ch;font-size:clamp(14px,1.35vw,18px);line-height:1.8;color:var(--grey-2)}
+.pz__sub b{color:var(--white-soft);font-weight:500}
+.pz__meta{
+  display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:clamp(24px,3vw,38px);
+  border-top:1px solid var(--line);padding-top:18px;
+}
+.pz__meta li{display:flex;align-items:center;gap:9px;font-family:var(--label);font-size:11px;letter-spacing:.2em;color:var(--grey-2);text-transform:uppercase}
+.pz__meta li i{width:5px;height:5px;background:var(--red-hot);transform:rotate(45deg);flex:none}
+
+.pz__cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.pzcat{
+  position:relative;isolation:isolate;background:var(--ink-2);padding:clamp(24px,2.6vw,36px);
+  min-height:clamp(190px,20vw,240px);display:flex;flex-direction:column;gap:14px;overflow:hidden;
+  transition:background .45s var(--ease),transform .45s var(--ease);
+}
+.pzcat::before{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.pzcat::after{content:"";position:absolute;inset:auto -30% -40% auto;width:70%;aspect-ratio:1;background:radial-gradient(circle,rgba(225,6,0,.2),transparent 68%);opacity:0;transition:opacity .5s;pointer-events:none}
+.pzcat:hover{background:#0d0a0a}
+.pzcat:hover::before{transform:scaleX(1)}
+.pzcat:hover::after{opacity:1}
+.pzcat__n{font-family:var(--label);font-size:11px;letter-spacing:.24em;color:var(--red-hot)}
+.pzcat__t{font-family:var(--display);text-transform:uppercase;font-size:clamp(20px,1.9vw,27px);line-height:1.02;letter-spacing:-.01em;margin-top:auto}
+.pzcat__d{font-size:13px;line-height:1.7;color:var(--grey-2)}
+
+.pz__apply{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4.4vw,68px);padding:clamp(46px,6.5vw,92px) var(--pad)}
+.pz__apply > *{max-width:1560px}
+.pz__applycol{display:grid;gap:26px;align-content:start}
+.pz__h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(30px,4.4vw,58px);line-height:.9;letter-spacing:-.02em}
+.pz__h2 em{font-style:normal;color:var(--red-hot)}
+.pz__lead{font-size:14.5px;line-height:1.85;color:var(--grey-2);max-width:48ch}
+.pz__list{display:grid;gap:0;border-top:1px solid var(--line)}
+.pz__list li{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px;color:var(--white-soft);line-height:1.6}
+.pz__list li i{font-family:var(--label);font-size:10px;letter-spacing:.18em;color:var(--red-hot);font-style:normal;padding-top:2px;flex:none}
+.pzmail{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--red);
+  padding:clamp(18px,2.4vw,26px);background:linear-gradient(110deg,rgba(225,6,0,.12),transparent 60%);
+  transition:background .35s,border-color .35s;
+}
+.pzmail:hover{background:linear-gradient(110deg,rgba(225,6,0,.2),transparent 60%)}
+.pzmail small{display:block;font-family:var(--label);font-size:9.5px;letter-spacing:.26em;color:var(--grey-2)}
+.pzmail b{display:block;font-family:var(--body);font-size:clamp(14px,1.6vw,19px);font-weight:500;color:#fff;margin-top:6px;overflow-wrap:anywhere}
+.pzmail span{font-family:var(--label);font-size:16px;color:var(--red-hot);flex:none}
+
+.pz__formwrap{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,#0c0909,#070606);padding:clamp(22px,2.8vw,38px);align-self:start}
+.pz__formhead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.pz__formhead h3{font-family:var(--label);font-size:14px;letter-spacing:.24em;text-transform:uppercase;font-weight:400}
+.pz__formhead span{font-family:var(--label);font-size:9.5px;letter-spacing:.2em;color:var(--grey)}
+.pz__form .agf{margin-bottom:16px}
+.pz__form select,.pz__form input,.pz__form textarea{
+  width:100%;background:#0b0b0d;border:1px solid rgba(255,255,255,.13);border-radius:2px;
+  color:var(--white);font-family:var(--body);font-size:14px;padding:12px 13px;transition:border-color .25s,background .25s;
+}
+.pz__form textarea{resize:vertical;min-height:132px;line-height:1.65}
+.pz__form select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--red-hot) 50%),linear-gradient(135deg,var(--red-hot) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:38px}
+.pz__form input:focus,.pz__form select:focus,.pz__form textarea:focus{outline:none;border-color:var(--red);background:#0f0d0d}
+.pz__form .agf > span:first-child{display:block;font-family:var(--label);font-size:10px;letter-spacing:.24em;color:var(--grey-2);text-transform:uppercase;margin-bottom:7px}
+.pz__hintline{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.pz__hintline span{font-size:11px;color:var(--grey)}
+.pz__err{display:block;margin-top:6px;font-size:11.5px;color:#ff8f86;min-height:0}
+.pz__form .agbtn{margin-top:6px}
+.pz__fineprint{margin-top:14px;font-size:11px;line-height:1.7;color:var(--grey)}
+.pz__fineprint a{color:var(--grey-2);border-bottom:1px solid var(--line)}
+.pz__fineprint a:hover{color:#fff;border-bottom-color:var(--red)}
+.pz__done{text-align:left;padding:6px 0}
+.pz__done-glyph{width:54px;height:54px;display:grid;place-items:center;border:1px solid var(--red);color:var(--red-hot);margin-bottom:20px}
+.pz__done-glyph svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6}
+.pz__done h3{font-family:var(--display);text-transform:uppercase;font-size:clamp(24px,3.4vw,40px);line-height:.94;letter-spacing:-.01em;color:#fff}
+.pz__done h3 em{font-style:normal;color:var(--red-hot);display:block}
+.pz__done p{margin-top:16px;font-size:14px;line-height:1.8;color:var(--grey-2);max-width:52ch}
+.pz__done .pzmail{margin-top:22px}
+.pz__done .gzrow{margin-top:20px}
+.pz__foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;
+  padding:26px var(--pad) 34px;border-top:1px solid var(--line);
+  font-family:var(--label);font-size:10.5px;letter-spacing:.2em;color:var(--grey);text-transform:uppercase;
+}
+.pz__foot b{color:var(--white-soft);font-weight:400}
+.pz__foot a{border-bottom:1px solid transparent}
+.pz__foot a:hover{color:#fff;border-bottom-color:var(--red)}
+body.pz-locked{overflow:hidden}
+
+/* admin · partnerships */
+.gzadm__tabs{display:flex;gap:6px;border-bottom:1px solid rgba(255,255,255,.1);margin:4px 0 16px}
+.gzadm__tab{
+  position:relative;padding:9px 12px 10px;font-family:var(--label);font-size:10.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:rgba(255,255,255,.42);border-bottom:2px solid transparent;margin-bottom:-1px;
+  display:inline-flex;align-items:center;gap:7px;transition:color .25s,border-color .25s;
+}
+.gzadm__tab:hover{color:#fff}
+.gzadm__tab.is-on{color:#fff;border-bottom-color:var(--red)}
+.gzadm__dot{width:6px;height:6px;border-radius:50%;background:var(--red-hot);box-shadow:0 0 8px rgba(255,32,32,.9);flex:none}
+.gzadm__stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.gzadm__stat{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.02);padding:11px 12px}
+.gzadm__stat small{display:block;font-family:var(--label);font-size:8.5px;letter-spacing:.16em;color:rgba(255,255,255,.4);text-transform:uppercase}
+.gzadm__stat b{display:block;font-family:var(--display);font-size:26px;line-height:1;margin-top:6px;font-weight:400;color:#fff}
+.gzadm__stat[data-k="pending"] b{color:#ffd166}
+.gzadm__stat[data-k="approved"] b{color:#6ee7a8}
+.gzadm__stat[data-k="rejected"] b{color:#ff8f86}
+.gzadm__tools{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.gzadm__tools input,.gzadm__tools select{
+  background:#0e0e10;color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:2px;
+  font:inherit;font-size:11.5px;padding:8px 9px;min-width:0;
+}
+.gzadm__tools input{flex:1 1 150px}
+.gzadm__tools select{flex:0 1 auto}
+.gzadm__tools input:focus,.gzadm__tools select:focus{outline:none;border-color:rgba(225,6,0,.6)}
+.gzadm__tool{
+  padding:8px 11px;border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.7);
+  font-family:var(--label);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  transition:color .2s,border-color .2s,background .2s;
+}
+.gzadm__tool:hover{color:#fff;border-color:rgba(225,6,0,.6);background:rgba(225,6,0,.12)}
+.gzadm__table{display:grid;gap:6px;max-height:40vh;overflow-y:auto;padding-right:3px;overscroll-behavior:contain}
+.gzadm__thead{
+  display:grid;grid-template-columns:1.4fr 1.3fr .8fr .9fr 66px;gap:10px;padding:0 10px 4px;
+  font-family:var(--label);font-size:8.5px;letter-spacing:.16em;color:rgba(255,255,255,.32);text-transform:uppercase;
+}
+.gzadm__row{
+  border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);padding:10px 10px 11px;
+  transition:border-color .2s,background .2s;
+}
+.gzadm__row:hover{border-color:rgba(225,6,0,.35);background:rgba(225,6,0,.05)}
+.gzadm__grid{display:grid;grid-template-columns:1.4fr 1.3fr .8fr .9fr 66px;gap:10px;align-items:center}
+.gzadm__who b{display:block;font-family:var(--label);font-size:12px;letter-spacing:.08em;color:#fff;font-weight:400}
+.gzadm__who span{display:block;font-size:10.5px;color:rgba(255,255,255,.45);margin-top:2px;overflow-wrap:anywhere}
+.gzadm__mail{font-size:10.5px;color:rgba(255,255,255,.6);overflow-wrap:anywhere}
+.gzadm__cat{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.gzadm__date{font-family:var(--label);font-size:9.5px;letter-spacing:.08em;color:rgba(255,255,255,.45)}
+.gzadm__badge{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border:1px solid rgba(255,255,255,.16);
+  font-family:var(--label);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.6);
+}
+.gzadm__badge[data-s="pending"]{border-color:rgba(255,209,102,.5);color:#ffd166}
+.gzadm__badge[data-s="approved"]{border-color:rgba(110,231,168,.5);color:#6ee7a8}
+.gzadm__badge[data-s="rejected"]{border-color:rgba(255,60,40,.55);color:#ff8f86}
+.gzadm__new{display:inline-block;margin-left:5px;width:5px;height:5px;border-radius:50%;background:var(--red-hot);vertical-align:middle}
+.gzadm__acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,.06)}
+.gzadm__act{
+  padding:5px 8px;border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.62);
+  font-family:var(--label);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;transition:.2s;
+}
+.gzadm__act:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+.gzadm__act[data-act="approved"]:hover{color:#6ee7a8;border-color:rgba(110,231,168,.6);background:rgba(110,231,168,.1)}
+.gzadm__act[data-act="rejected"]:hover,.gzadm__act[data-act="delete"]:hover{color:#ff8f86;border-color:rgba(255,60,40,.6);background:rgba(225,6,0,.14)}
+.gzadm__pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}
+.gzadm__pager span{font-family:var(--label);font-size:9.5px;letter-spacing:.16em;color:rgba(255,255,255,.4)}
+.gzadm__pager button{padding:6px 11px;border:1px solid rgba(255,255,255,.14);font-family:var(--label);font-size:9.5px;letter-spacing:.14em;color:rgba(255,255,255,.65);text-transform:uppercase}
+.gzadm__pager button:disabled{opacity:.3;pointer-events:none}
+.gzadm__pager button:hover{color:#fff;border-color:rgba(225,6,0,.6)}
+
+/* admin · application detail dialog */
+.pzdlg{position:fixed;inset:0;z-index:9760;display:grid;place-items:center;padding:clamp(10px,4vw,36px)}
+.pzdlg__veil{position:absolute;inset:0;background:rgba(3,3,3,.82);backdrop-filter:blur(6px)}
+.pzdlg__box{
+  position:relative;width:100%;max-width:min(680px,100%);max-height:86vh;overflow-y:auto;
+  background:linear-gradient(180deg,#0d0a0a,#070606);border:1px solid rgba(255,255,255,.12);
+  padding:clamp(20px,3vw,32px);box-shadow:0 50px 120px rgba(0,0,0,.8);overscroll-behavior:contain;
+}
+.pzdlg__x{
+  position:absolute;top:12px;right:12px;width:34px;height:34px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.16);color:#fff;
+}
+.pzdlg__x svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+.pzdlg__x:hover{border-color:var(--red);background:rgba(225,6,0,.18)}
+.pzdlg__eyebrow{font-family:var(--label);font-size:9.5px;letter-spacing:.24em;color:var(--red-hot);text-transform:uppercase}
+.pzdlg__title{font-family:var(--display);text-transform:uppercase;font-size:clamp(24px,3.4vw,38px);line-height:.95;margin-top:8px;letter-spacing:-.01em;padding-right:40px}
+.pzdlg__meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;align-items:center}
+.pzdlg__dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin-top:20px;border-top:1px solid rgba(255,255,255,.1);padding-top:16px}
+.pzdlg__dl dt{font-family:var(--label);font-size:9.5px;letter-spacing:.18em;color:rgba(255,255,255,.4);text-transform:uppercase;padding-top:2px}
+.pzdlg__dl dd{font-size:13px;color:#fff;overflow-wrap:anywhere;word-break:break-word}
+.pzdlg__dl dd a{color:#ff8f86;border-bottom:1px solid rgba(255,60,40,.35)}
+.pzdlg__dl dd a:hover{color:#fff}
+.pzdlg__prop{
+  margin-top:18px;border-left:2px solid var(--red);background:rgba(255,255,255,.03);padding:14px 16px;
+  font-size:13px;line-height:1.8;color:rgba(255,255,255,.78);white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.pzdlg__acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
+.pzdlg__acts .gzadm__act{padding:8px 12px;font-size:9.5px}
+
+@media (max-width:1100px){
+  .pz__cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .pz__apply{grid-template-columns:1fr}
+  .gzadm__stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gzadm__thead{display:none}
+  .gzadm__grid{grid-template-columns:1fr 1fr;row-gap:8px}
+  .gzadm__who{grid-column:1/-1}
+  .gzadm__mail{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .pz__cats{grid-template-columns:1fr}
+  .pzcat{min-height:0}
+  .pz__bar{padding:12px 16px}
+  .pz__mail{display:none}
+  .pz__title{font-size:clamp(34px,10vw,54px)}
+  .pz__hero{padding:40px 18px 34px}
+  .pz__apply{padding:36px 18px}
+  .pz__foot{padding:22px 18px 28px}
+  .gzadm__tools input{flex:1 1 100%}
+  .gzadm__table{max-height:none}
+  .pzdlg__dl{grid-template-columns:1fr;gap:2px}
+  .pzdlg__dl dt{margin-top:10px}
+}
+
 /* ---------- 12 · responsive ---------- */
 @media (max-width:1240px){
   .hero__art{width:min(50vw,540px);right:-4%}
@@ -1040,6 +1295,7 @@ body.intro-on #castleStage{opacity:0!important}
     <button type="button" class="lunav" data-lu-open aria-haspopup="dialog">Latest Uploads</button>
     <a href="#army" data-nav="army">Army</a>
     <a href="#feedback" data-nav="feedback">Feedback</a>
+    <a href="#partnership" data-pz-open>Partnership</a>
   </nav>
 
   <div class="topbar__meta">
@@ -1101,6 +1357,7 @@ body.intro-on #castleStage{opacity:0!important}
     <a href="#army"><i>06</i>Army</a>
     <a href="#feedback"><i>07</i>Feedback</a>
     <button type="button" class="ludrawer" data-lu-open aria-haspopup="dialog"><i>08</i>Latest Uploads</button>
+    <a href="#partnership" data-pz-open><i>09</i>Partnership</a>
   </nav>
   <div class="drawer__foot">
     <a href="https://youtube.com/@gen-zgamer_016" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a>
@@ -5808,12 +6065,57 @@ body.auth-gate #castleStage{opacity:0!important;pointer-events:none!important}
         <p class="gzmodal__sub">Every transmission, newest first. Deleting removes it from the public wall for good.</p>
       </div>
       <div class="agmsg" id="gzAdminAlert" role="alert" aria-live="polite" hidden></div>
+      <div class="gzadm__tabs" role="tablist" aria-label="Admin sections">
+        <button class="gzadm__tab is-on" type="button" role="tab" aria-selected="true" data-admtab="feedback">Feedback wall</button>
+        <button class="gzadm__tab" type="button" role="tab" aria-selected="false" data-admtab="partners">Partnerships <span class="gzadm__dot" id="gzPartnerDot" hidden></span></button>
+      </div>
+      <div id="gzAdmFeedback" role="tabpanel">
       <div class="gzadmin__bar">
         <input class="gzadmin__search" id="gzAdminSearch" type="search" placeholder="Search name, subject or message…" autocomplete="off" aria-label="Search feedback" />
         <span class="gzadmin__count" id="gzAdminCount">0</span>
       </div>
       <div class="gzadmin" id="gzAdminList"></div>
       <button class="agbtn agbtn--ghost agbtn--sm" id="gzAdminMore" type="button" hidden><span class="agbtn__spin" aria-hidden="true"></span><span>Load more</span></button>
+      </div>
+
+      <div id="gzAdmPartners" role="tabpanel" hidden>
+        <div class="agmsg" id="gzPartnerAlert" role="alert" aria-live="polite" hidden></div>
+        <div class="gzadm__stats" id="gzPartnerStats">
+          <div class="gzadm__stat" data-k="total"><small>Total applications</small><b id="pzStatTotal">0</b></div>
+          <div class="gzadm__stat" data-k="pending"><small>Pending</small><b id="pzStatPending">0</b></div>
+          <div class="gzadm__stat" data-k="approved"><small>Approved</small><b id="pzStatApproved">0</b></div>
+          <div class="gzadm__stat" data-k="rejected"><small>Rejected</small><b id="pzStatRejected">0</b></div>
+        </div>
+        <div class="gzadm__tools">
+          <input id="gzPartnerSearch" type="search" placeholder="Search applicant or company…" autocomplete="off" aria-label="Search applications" />
+          <select id="gzPartnerStatus" aria-label="Filter by status">
+            <option value="all">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <select id="gzPartnerCat" aria-label="Filter by category">
+            <option value="all">All categories</option>
+            <option value="brand">Brand sponsorship</option>
+            <option value="creator">Creator collaboration</option>
+            <option value="promotion">Promotional partnership</option>
+            <option value="business">Business partnership</option>
+          </select>
+          <select id="gzPartnerSort" aria-label="Sort applications">
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+          </select>
+          <button class="gzadm__tool" id="gzPartnerRefresh" type="button">Refresh</button>
+          <button class="gzadm__tool" id="gzPartnerExport" type="button">Export CSV</button>
+        </div>
+        <div class="gzadm__count" id="gzPartnerCount">0 SHOWN</div>
+        <div class="gzadm__table" id="gzPartnerList"></div>
+        <div class="gzadm__pager">
+          <button id="gzPartnerPrev" type="button">Prev</button>
+          <span id="gzPartnerPage">Page 1</span>
+          <button id="gzPartnerNext" type="button">Next</button>
+        </div>
+      </div>
     </section>
 
     <!-- feedback history -->
@@ -5830,6 +6132,168 @@ body.auth-gate #castleStage{opacity:0!important;pointer-events:none!important}
         <button class="agbtn agbtn--ghost" type="button" data-gzpane-open="settings">Back to settings</button>
       </div>
     </section>
+  </div>
+</div>
+
+
+<!-- ===================== PARTNERSHIPS · page ===================== -->
+<div class="pz" id="pz" role="dialog" aria-modal="true" aria-labelledby="pzTitle" aria-hidden="true" hidden>
+  <div class="pz__scroll" id="pzScroll">
+    <div class="pz__bar">
+      <a class="pz__brand" href="#hero" data-pz-close aria-label="Close partnerships and return to GEN Z GAMER">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2 22 21H2L12 2Z" stroke="#E10600" stroke-width="1.4"/>
+          <path d="M12 8v6M9 11l-2 3M15 11l2 3" stroke="#E10600" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span><b>GEN Z GAMER</b><small>PARTNERSHIPS</small></span>
+      </a>
+      <div class="pz__barright">
+        <a class="pz__mail" href="mailto:genzgamer016@gmail.com">GENZGAMER016@GMAIL.COM</a>
+        <button class="pz__close" id="pzClose" type="button" data-pz-close aria-label="Close partnerships">
+          CLOSE
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <header class="pz__hero">
+      <div class="pz__heroinner">
+        <p class="eyebrow"><b>09</b> / PARTNERSHIPS &amp; BUSINESS ENQUIRIES</p>
+        <h2 class="pz__title" id="pzTitle">LET'S BUILD<br /><em>SOMETHING TOGETHER</em></h2>
+        <p class="pz__sub">We're always open to exciting partnerships, creative collaborations and new opportunities. <b>Let's work together and create something amazing.</b></p>
+        <ul class="pz__meta">
+          <li><i aria-hidden="true"></i>BRANDS &amp; COMPANIES</li>
+          <li><i aria-hidden="true"></i>CREATORS &amp; VTUBERS</li>
+          <li><i aria-hidden="true"></i>REPLY IN 3&ndash;5 WORKING DAYS</li>
+          <li><i aria-hidden="true"></i>INDIA &middot; WORLDWIDE</li>
+        </ul>
+      </div>
+    </header>
+
+    <section class="pz__cats" aria-label="Partnership categories">
+      <article class="pzcat" data-reveal>
+        <p class="pzcat__n">01 / SPONSORSHIP</p>
+        <h3 class="pzcat__t">Brand<br />Sponsorships</h3>
+        <p class="pzcat__d">Sponsored streams, dedicated videos and product features built around your brand, integrated honestly into the content.</p>
+      </article>
+      <article class="pzcat" data-reveal>
+        <p class="pzcat__n">02 / COLLAB</p>
+        <h3 class="pzcat__t">Creator<br />Collaborations</h3>
+        <p class="pzcat__d">Co-streams, guest appearances, shared videos and events with other creators, VTubers and gaming channels.</p>
+      </article>
+      <article class="pzcat" data-reveal>
+        <p class="pzcat__n">03 / PROMOTION</p>
+        <h3 class="pzcat__t">Promotional<br />Partnerships</h3>
+        <p class="pzcat__d">Launch campaigns, giveaway pushes and short-form promotion across YouTube, Instagram, Threads and the army.</p>
+      </article>
+      <article class="pzcat" data-reveal>
+        <p class="pzcat__n">04 / BUSINESS</p>
+        <h3 class="pzcat__t">Business<br />Partnerships</h3>
+        <p class="pzcat__d">Longer-term work with studios, esports organisations, apps and platforms: ambassadorships, events and content deals.</p>
+      </article>
+    </section>
+
+    <section class="pz__apply" id="pzApply">
+      <div class="pz__applycol">
+        <div>
+          <p class="eyebrow"><b>APPLICATION</b> / TELL US THE PLAN</p>
+          <h3 class="pz__h2" style="margin-top:16px">MAKE THE<br /><em>FIRST MOVE</em></h3>
+          <p class="pz__lead" style="margin-top:16px">One short form is all it takes. Applications go straight to the GEN Z GAMER desk and are reviewed by the channel owner &mdash; never posted publicly.</p>
+        </div>
+        <ul class="pz__list">
+          <li><i>01</i><span>Send your proposal, timeline and budget range.</span></li>
+          <li><i>02</i><span>We review it and reply from the official business inbox.</span></li>
+          <li><i>03</i><span>If it fits, we lock the concept, dates and deliverables.</span></li>
+        </ul>
+        <a class="pzmail" href="mailto:genzgamer016@gmail.com">
+          <span>
+            <small>OFFICIAL BUSINESS EMAIL</small>
+            <b>genzgamer016@gmail.com</b>
+          </span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+        <p class="pz__fineprint">For brand sponsorships, business collaborations, creator partnerships and general business enquiries. Please use this address only &mdash; it is the single official partnership inbox.</p>
+      </div>
+
+      <div class="pz__formwrap">
+        <div class="pz__formhead">
+          <h3>Partnership application</h3>
+          <span id="pzFormStep">01 / 01</span>
+        </div>
+        <div class="agmsg" id="pzAlert" role="alert" aria-live="polite" hidden></div>
+
+        <form class="pz__form" id="pzForm" novalidate>
+          <div class="gzgrid">
+            <label class="agf"><span>Full name *</span>
+              <input id="pzName" name="full_name" type="text" maxlength="80" autocomplete="name" placeholder="Your name" required />
+              <em class="pz__err" id="pzErrName"></em>
+            </label>
+            <label class="agf"><span>Company / brand name *</span>
+              <input id="pzCompany" name="company_name" type="text" maxlength="120" autocomplete="organization" placeholder="Brand or channel" required />
+              <em class="pz__err" id="pzErrCompany"></em>
+            </label>
+          </div>
+          <label class="agf"><span>Email address *</span>
+            <input id="pzEmail" name="email" type="email" maxlength="160" autocomplete="email" placeholder="you@company.com" required />
+            <em class="pz__err" id="pzErrEmail"></em>
+          </label>
+          <label class="agf"><span>Partnership category *</span>
+            <select id="pzCategory" name="category" required>
+              <option value="">Select a category</option>
+              <option value="brand">Brand Sponsorship</option>
+              <option value="creator">Creator Collaboration</option>
+              <option value="promotion">Promotional Partnership</option>
+              <option value="business">Business Partnership</option>
+            </select>
+            <em class="pz__err" id="pzErrCategory"></em>
+          </label>
+          <label class="agf"><span>Website / social media link</span>
+            <input id="pzLink" name="profile_link" type="text" maxlength="300" inputmode="url" placeholder="https://yourbrand.com or @yourhandle" />
+            <em class="pz__err" id="pzErrLink"></em>
+          </label>
+          <label class="agf"><span>Collaboration proposal *</span>
+            <textarea id="pzProposal" name="proposal" maxlength="4000" rows="6" placeholder="What would you like to build together? Include the idea, timing and what you need from GEN Z GAMER." required></textarea>
+            <span class="pz__hintline"><span>Minimum 20 characters</span><span><span id="pzCount">0</span>/4000</span></span>
+            <em class="pz__err" id="pzErrProposal"></em>
+          </label>
+          <button class="agbtn" id="pzSubmit" type="submit"><span class="agbtn__spin" aria-hidden="true"></span><span>SUBMIT APPLICATION</span></button>
+          <p class="pz__fineprint">Your details are stored privately and used only to review this enquiry. Read the <a href="#feedback" data-pz-close>community wall</a> for how the site handles member data.</p>
+        </form>
+
+        <div class="pz__done" id="pzDone" hidden>
+          <div class="pz__done-glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+          </div>
+          <h3>Application submitted <em>successfully!</em></h3>
+          <p>Thank you for your interest in partnering with GEN Z GAMER. Our team will review your application and contact you if there is a suitable opportunity.</p>
+          <a class="pzmail" href="mailto:genzgamer016@gmail.com">
+            <span><small>QUESTIONS IN THE MEANTIME</small><b>genzgamer016@gmail.com</b></span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <div class="gzrow">
+            <button class="agbtn agbtn--ghost" id="pzAnother" type="button">Submit another application</button>
+            <button class="agbtn agbtn--ghost" type="button" data-pz-close>Back to the site</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pz__foot">
+      <span><b>GEN Z GAMER</b> &middot; PARTNERSHIPS &amp; BUSINESS</span>
+      <a href="mailto:genzgamer016@gmail.com">genzgamer016@gmail.com</a>
+      <span>YOSUKE VISCOUNT &middot; EST. 5000+ YEARS</span>
+    </footer>
+  </div>
+</div>
+
+<!-- ===================== PARTNERSHIPS · admin detail dialog ===================== -->
+<div class="pzdlg" id="pzDetail" role="dialog" aria-modal="true" aria-labelledby="pzDetailTitle" aria-hidden="true" hidden>
+  <div class="pzdlg__veil" data-pzdlg-close></div>
+  <div class="pzdlg__box" role="document">
+    <button class="pzdlg__x" type="button" data-pzdlg-close aria-label="Close application">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div id="pzDetailBody"></div>
   </div>
 </div>
 
@@ -6258,6 +6722,7 @@ body.auth-gate #castleStage{opacity:0!important;pointer-events:none!important}
       admin.query = '';
       alertIn(el('gzAdminAlert'), '', '');
       (state.adminChecked ? Promise.resolve() : detectAdmin()).then(function () { loadAdmin(true); });
+      if (window.GZG_PARTNERS) window.GZG_PARTNERS.onAdminOpen();
     }
     if (name === 'feedback') {
       var count = el('gzFbCount');
@@ -8009,5 +8474,741 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
   paint();
 })();
 </script>
+<script>
+/* =========================================================================
+   GEN Z GAMER · PARTNERSHIPS
+   - the Partnership page opens only when someone clicks PARTNERSHIP (nav,
+     drawer or a #partnership link). Nothing here is triggered by scrolling.
+   - applications go to public.partnership_applications through the anon key;
+     row level security lets anyone INSERT a pending row and lets only an
+     administrator READ / UPDATE / DELETE. No service key lives in this file.
+   - the admin section reuses the existing admin panel and public.is_admin();
+     it does not create a second login.
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  var TABLE = 'partnership_applications';
+  var DUP_KEY = 'gzg.partner.last';
+  var CAT = {
+    brand: 'Brand Sponsorship',
+    creator: 'Creator Collaboration',
+    promotion: 'Promotional Partnership',
+    business: 'Business Partnership'
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function appState() { return (window.GZG_APP && window.GZG_APP.state) || null; }
+  function client() { var st = appState(); return st && st.sb ? st.sb : null; }
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function alertIn(node, kind, text) {
+    if (!node) return;
+    if (!text) { node.hidden = true; node.textContent = ''; return; }
+    node.hidden = false;
+    node.textContent = text;
+    node.style.borderLeftColor = kind === 'ok' ? '#6ee7a8' : (kind === 'warn' ? '#ffd166' : '');
+  }
+  function when(iso) {
+    var t = Date.parse(iso || '');
+    if (!t) return '—';
+    try {
+      return new Intl.DateTimeFormat('en-GB', {
+        day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata'
+      }).format(new Date(t)) + ' IST';
+    } catch (e) {
+      return new Date(t).toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+    }
+  }
+  function hostOf(link) {
+    try { return new URL(link).hostname.replace(/^www\./, ''); } catch (e) { return link; }
+  }
+  function safeHref(link) {
+    var v = String(link || '').trim();
+    if (!v) return '';
+    if (!/^https?:\/\//i.test(v)) v = 'https://' + v.replace(/^@/, '');
+    return /^https?:\/\/[^\s]+$/i.test(v) ? v : '';
+  }
+
+  /* ---------------------------------------------------------------- page -- */
+  var pzOpen = false;
+  var lastFocus = null;
+
+  function setBodyLock(on) {
+    document.body.classList.toggle('pz-locked', !!on);
+  }
+
+  function openPage(push) {
+    var pz = $('pz');
+    if (!pz || pzOpen) return;
+    pzOpen = true;
+    lastFocus = document.activeElement;
+    pz.hidden = false;
+    setBodyLock(true);
+    requestAnimationFrame(function () {
+      pz.classList.add('is-open');
+      pz.setAttribute('aria-hidden', 'false');
+    });
+    var scroll = $('pzScroll');
+    if (scroll) scroll.scrollTop = 0;
+    var close = $('pzClose');
+    if (close) setTimeout(function () { try { close.focus({ preventScroll: true }); } catch (e) { close.focus(); } }, 140);
+    if (push !== false) {
+      try { history.replaceState(null, '', '#partnership'); } catch (e) {}
+    }
+  }
+
+  function closePage() {
+    var pz = $('pz');
+    if (!pz || !pzOpen) return;
+    pzOpen = false;
+    pz.classList.remove('is-open');
+    pz.setAttribute('aria-hidden', 'true');
+    setBodyLock(false);
+    setTimeout(function () { if (!pzOpen) pz.hidden = true; }, 460);
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+
+  /* ------------------------------------------------------------- the form -- */
+  var sending = false;
+
+  function setErr(id, text) {
+    var node = $(id);
+    if (node) node.textContent = text || '';
+  }
+
+  function clearErrors() {
+    ['pzErrName', 'pzErrCompany', 'pzErrEmail', 'pzErrCategory', 'pzErrLink', 'pzErrProposal'].forEach(function (id) {
+      setErr(id, '');
+    });
+    alertIn($('pzAlert'), '', '');
+  }
+
+  function readForm() {
+    return {
+      full_name: ($('pzName') && $('pzName').value || '').trim(),
+      company_name: ($('pzCompany') && $('pzCompany').value || '').trim(),
+      email: ($('pzEmail') && $('pzEmail').value || '').trim(),
+      category: ($('pzCategory') && $('pzCategory').value || ''),
+      profile_link: ($('pzLink') && $('pzLink').value || '').trim(),
+      proposal: ($('pzProposal') && $('pzProposal').value || '').trim()
+    };
+  }
+
+  function validate(data) {
+    var bad = false;
+    clearErrors();
+    if (data.full_name.length < 2) { setErr('pzErrName', 'Please enter your full name.'); bad = true; }
+    else if (data.full_name.length > 80) { setErr('pzErrName', 'Keep your name under 80 characters.'); bad = true; }
+
+    if (data.company_name.length < 2) { setErr('pzErrCompany', 'Please enter the company or brand name.'); bad = true; }
+    else if (data.company_name.length > 120) { setErr('pzErrCompany', 'Keep the brand name under 120 characters.'); bad = true; }
+
+    if (!data.email) { setErr('pzErrEmail', 'Please enter your email address.'); bad = true; }
+    else if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(data.email)) { setErr('pzErrEmail', 'That email address does not look right.'); bad = true; }
+    else if (data.email.length > 160) { setErr('pzErrEmail', 'That email address is too long.'); bad = true; }
+
+    if (!CAT[data.category]) { setErr('pzErrCategory', 'Choose the type of partnership.'); bad = true; }
+
+    if (data.profile_link) {
+      if (data.profile_link.length > 300) { setErr('pzErrLink', 'Keep the link under 300 characters.'); bad = true; }
+      else if (/\s/.test(data.profile_link)) { setErr('pzErrLink', 'Links cannot contain spaces.'); bad = true; }
+    }
+
+    if (data.proposal.length < 20) { setErr('pzErrProposal', 'Please describe the collaboration in at least 20 characters.'); bad = true; }
+    else if (data.proposal.length > 4000) { setErr('pzErrProposal', 'Keep the proposal under 4000 characters.'); bad = true; }
+
+    if (bad) {
+      alertIn($('pzAlert'), 'err', 'Please fix the highlighted fields and submit again.');
+      var first = document.querySelector('.pz__err:not(:empty)');
+      if (first) { try { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
+      return false;
+    }
+    return true;
+  }
+
+  function duplicateGuard(data) {
+    var key = data.email.toLowerCase() + '|' + data.company_name.toLowerCase();
+    try {
+      var saved = JSON.parse(localStorage.getItem(DUP_KEY) || 'null');
+      if (saved && saved.k === key && Date.now() - saved.t < 5 * 60 * 1000) {
+        alertIn($('pzAlert'), 'warn', 'This application was already sent from this device a moment ago. Give the team a little time to review it.');
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function rememberSubmit(data) {
+    try {
+      localStorage.setItem(DUP_KEY, JSON.stringify({
+        k: data.email.toLowerCase() + '|' + data.company_name.toLowerCase(),
+        t: Date.now()
+      }));
+    } catch (e) {}
+  }
+
+  function friendlyError(err) {
+    var msg = String((err && (err.message || err.error_description)) || err || '');
+    var code = String((err && err.code) || '');
+    if (code === '23505' || /duplicate key/i.test(msg)) {
+      return 'An application from this email address and brand is already waiting for review. We will reply to it soon.';
+    }
+    if (/pa_email_format|pa_email_len/i.test(msg)) return 'That email address was rejected by the database. Please check it.';
+    if (/pa_(full_name|company|proposal|link|category)/i.test(msg)) return 'Some of those details did not pass the database checks. Please review the form and try again.';
+    if (/relation .* does not exist|Could not find the table|schema cache|PGRST205/i.test(msg)) {
+      return 'The partnership table is not on the database yet. The site owner needs to run supabase/migrations/0003_partnerships.sql once in Supabase.';
+    }
+    if (/row-level security|permission denied|insufficient privilege|42501/i.test(msg)) {
+      return 'The database refused this submission. Check that migration 0003 has been applied, then try again.';
+    }
+    if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) return 'The connection dropped before the application was saved. Please try again.';
+    return msg || 'The application could not be sent. Please try again.';
+  }
+
+  function showDone() {
+    var form = $('pzForm');
+    var done = $('pzDone');
+    if (form) form.hidden = true;
+    if (done) done.hidden = false;
+    var wrap = document.querySelector('.pz__formwrap');
+    if (wrap) { try { wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+  }
+
+  function resetForm() {
+    var form = $('pzForm');
+    if (form) { form.reset(); form.hidden = false; }
+    var done = $('pzDone');
+    if (done) done.hidden = true;
+    clearErrors();
+    var count = $('pzCount');
+    if (count) count.textContent = '0';
+    var name = $('pzName');
+    if (name) name.focus();
+  }
+
+  function wireForm() {
+    var proposal = $('pzProposal');
+    if (proposal) proposal.addEventListener('input', function () {
+      var count = $('pzCount');
+      if (count) count.textContent = String(proposal.value.length);
+      setErr('pzErrProposal', '');
+    });
+    ['pzName', 'pzCompany', 'pzEmail', 'pzCategory', 'pzLink'].forEach(function (id) {
+      var node = $(id);
+      var errId = 'pzErr' + id.slice(2);
+      if (node) node.addEventListener('input', function () { setErr(errId, ''); });
+      if (node) node.addEventListener('change', function () { setErr(errId, ''); });
+    });
+
+    var form = $('pzForm');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (sending) return;
+      var data = readForm();
+      if (!validate(data)) return;
+      if (duplicateGuard(data)) return;
+
+      var sb = client();
+      if (!sb) {
+        alertIn($('pzAlert'), 'err', 'The site is still connecting to the database. Give it a second and submit again.');
+        return;
+      }
+
+      sending = true;
+      var btn = $('pzSubmit');
+      if (btn) { btn.disabled = true; btn.classList.add('is-busy'); }
+      alertIn($('pzAlert'), '', '');
+
+      var payload = {
+        full_name: data.full_name,
+        company_name: data.company_name,
+        email: data.email,
+        category: data.category,
+        proposal: data.proposal,
+        profile_link: data.profile_link || null
+      };
+
+      /* no .select(): a submitter has no read permission on the table */
+      sb.from(TABLE).insert(payload).then(function (res) {
+        if (res && res.error) throw res.error;
+        rememberSubmit(data);
+        var count = $('pzCount');
+        if (count) count.textContent = '0';
+        showDone();
+      }).catch(function (err) {
+        alertIn($('pzAlert'), 'err', friendlyError(err));
+      }).then(function () {
+        sending = false;
+        if (btn) { btn.disabled = false; btn.classList.remove('is-busy'); }
+      });
+    });
+
+    var another = $('pzAnother');
+    if (another) another.addEventListener('click', resetForm);
+  }
+
+  /* ------------------------------------------------------------ admin ---- */
+  var P = {
+    rows: [], page: 0, size: 8, stats: null, loading: false,
+    loaded: false, tab: 'partners', timer: null, detail: null, busy: false
+  };
+
+  function adminPaneOpen() {
+    var modal = $('gzModal');
+    var pane = document.querySelector('[data-gzpane="admin"]');
+    return !!(modal && !modal.hidden && pane && !pane.hidden);
+  }
+  function partnersVisible() {
+    var box = $('gzAdmPartners');
+    return !!box && !box.hidden && adminPaneOpen();
+  }
+
+  function switchAdminTab(which) {
+    P.tab = which;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-admtab]'), function (btn) {
+      var on = btn.getAttribute('data-admtab') === which;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var fb = $('gzAdmFeedback');
+    var pt = $('gzAdmPartners');
+    if (fb) fb.hidden = which !== 'feedback';
+    if (pt) pt.hidden = which !== 'partners';
+    if (which === 'partners') loadAll(true);
+  }
+
+  function countQuery(status, unreadOnly) {
+    var q = client().from(TABLE).select('id', { count: 'exact', head: true });
+    if (status) q = q.eq('status', status);
+    if (unreadOnly) q = q.is('reviewed_at', null);
+    return q.then(function (res) {
+      if (res && res.error) throw res.error;
+      return (res && res.count) || 0;
+    });
+  }
+
+  function loadStats() {
+    if (!client()) return Promise.resolve();
+    return Promise.all([
+      countQuery(),
+      countQuery('pending'),
+      countQuery('approved'),
+      countQuery('rejected'),
+      countQuery('pending', true)
+    ]).then(function (n) {
+      P.stats = { total: n[0], pending: n[1], approved: n[2], rejected: n[3], unread: n[4] };
+      paintStats();
+    }).catch(function () {
+      P.stats = null;
+      paintStats();
+    });
+  }
+
+  function paintStats() {
+    var m = P.stats || { total: 0, pending: 0, approved: 0, rejected: 0, unread: 0 };
+    var map = { pzStatTotal: m.total, pzStatPending: m.pending, pzStatApproved: m.approved, pzStatRejected: m.rejected };
+    for (var id in map) { if ($(id)) $(id).textContent = String(map[id]); }
+    var dot = $('gzPartnerDot');
+    if (dot) dot.hidden = !m.unread;
+  }
+
+  function loadList() {
+    if (!client()) return Promise.resolve();
+    P.loading = true;
+    renderList('Loading applications…');
+    return client().from(TABLE)
+      .select('id,full_name,company_name,email,category,profile_link,proposal,status,created_at,reviewed_at')
+      .order('created_at', { ascending: false })
+      .limit(500)
+      .then(function (res) {
+        if (res && res.error) throw res.error;
+        P.rows = (res && res.data) || [];
+        P.loaded = true;
+        P.loading = false;
+        P.page = 0;
+        renderList();
+      }).catch(function (err) {
+        P.loading = false;
+        P.rows = [];
+        renderList();
+        alertIn($('gzPartnerAlert'), 'err', friendlyAdminError(err));
+      });
+  }
+
+  function friendlyAdminError(err) {
+    var msg = String((err && err.message) || err || '');
+    if (/relation .* does not exist|Could not find the table|schema cache|PGRST205/i.test(msg)) {
+      return 'The partnership table is not on the database yet. Run supabase/migrations/0003_partnerships.sql in Supabase, then refresh.';
+    }
+    if (/row-level security|permission denied|insufficient privilege|42501/i.test(msg)) {
+      return 'Access denied: only an administrator account can read partnership applications.';
+    }
+    return msg || 'Applications could not be loaded.';
+  }
+
+  function filtered() {
+    var q = ($('gzPartnerSearch') && $('gzPartnerSearch').value || '').trim().toLowerCase();
+    var st = ($('gzPartnerStatus') && $('gzPartnerStatus').value) || 'all';
+    var cat = ($('gzPartnerCat') && $('gzPartnerCat').value) || 'all';
+    var sort = ($('gzPartnerSort') && $('gzPartnerSort').value) || 'new';
+    var rows = P.rows.filter(function (r) {
+      if (st !== 'all' && r.status !== st) return false;
+      if (cat !== 'all' && r.category !== cat) return false;
+      if (!q) return true;
+      return [r.full_name, r.company_name, r.email].join(' ').toLowerCase().indexOf(q) !== -1;
+    });
+    rows.sort(function (a, b) {
+      var d = Date.parse(a.created_at || 0) - Date.parse(b.created_at || 0);
+      return sort === 'old' ? d : -d;
+    });
+    return rows;
+  }
+
+  function badge(status) {
+    var label = String(status || 'pending').toUpperCase();
+    return '<span class="gzadm__badge" data-s="' + esc(status) + '">' + esc(label) + '</span>';
+  }
+
+  function rowHTML(r) {
+    var unread = !r.reviewed_at && r.status === 'pending';
+    return '<div class="gzadm__row" data-id="' + esc(r.id) + '">' +
+      '<div class="gzadm__grid">' +
+        '<div class="gzadm__c gzadm__who"><b>' + esc(r.full_name) + '</b><span>' + esc(r.company_name) + '</span></div>' +
+        '<div class="gzadm__c gzadm__mail">' + esc(r.email) + '</div>' +
+        '<div class="gzadm__c gzadm__cat">' + esc(CAT[r.category] || r.category) + '</div>' +
+        '<div class="gzadm__c gzadm__date">' + esc(when(r.created_at)) + '</div>' +
+        '<div class="gzadm__c">' + badge(r.status) + (unread ? '<span class="gzadm__new" title="Not opened yet"></span>' : '') + '</div>' +
+      '</div>' +
+      '<div class="gzadm__acts">' +
+        '<button class="gzadm__act" type="button" data-act="view">View</button>' +
+        '<button class="gzadm__act" type="button" data-act="approved">Approve</button>' +
+        '<button class="gzadm__act" type="button" data-act="rejected">Reject</button>' +
+        '<button class="gzadm__act" type="button" data-act="pending">Pending</button>' +
+        '<button class="gzadm__act" type="button" data-act="delete">Delete</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderList(message) {
+    var list = $('gzPartnerList');
+    if (!list) return;
+    var rows = filtered();
+    var pages = Math.max(1, Math.ceil(rows.length / P.size));
+    if (P.page >= pages) P.page = pages - 1;
+    var slice = rows.slice(P.page * P.size, P.page * P.size + P.size);
+
+    if (message && !P.loaded) {
+      list.innerHTML = '<p class="gzempty">' + esc(message) + '</p>';
+    } else if (!rows.length) {
+      list.innerHTML = '<p class="gzempty">' +
+        (P.rows.length ? 'No applications match these filters.' : 'No partnership applications yet. New ones appear here automatically.') +
+        '</p>';
+    } else {
+      list.innerHTML = '<div class="gzadm__thead"><span>Applicant / brand</span><span>Email</span><span>Category</span><span>Submitted</span><span>Status</span></div>' +
+        slice.map(rowHTML).join('');
+    }
+
+    var count = $('gzPartnerCount');
+    if (count) count.textContent = rows.length + ' shown · ' + P.rows.length + ' loaded' + (P.stats ? ' · ' + P.stats.total + ' total' : '');
+    var page = $('gzPartnerPage');
+    if (page) page.textContent = 'Page ' + (P.page + 1) + ' / ' + pages;
+    var prev = $('gzPartnerPrev');
+    var next = $('gzPartnerNext');
+    if (prev) prev.disabled = P.page <= 0;
+    if (next) next.disabled = P.page >= pages - 1;
+  }
+
+  function loadAll(resetPage) {
+    loadStats();
+    if (resetPage) P.loaded = false;
+    loadList();
+  }
+
+  function findRow(id) {
+    for (var i = 0; i < P.rows.length; i++) if (P.rows[i].id === id) return P.rows[i];
+    return null;
+  }
+
+  function paintRow(id) {
+    var row = findRow(id);
+    var node = row && document.querySelector('.gzadm__row[data-id="' + id + '"]');
+    if (row && node && node.parentNode) {
+      var temp = document.createElement('div');
+      temp.innerHTML = rowHTML(row);
+      node.parentNode.replaceChild(temp.firstChild, node);
+    }
+    renderList();
+  }
+
+  function markReviewed(row) {
+    if (!row || row.reviewed_at || !client()) return Promise.resolve();
+    var stamp = new Date().toISOString();
+    return client().from(TABLE).update({ reviewed_at: stamp }).eq('id', row.id).then(function (res) {
+      if (!res || !res.error) {
+        row.reviewed_at = stamp;
+        loadStats();
+        paintRow(row.id);
+      }
+    }).catch(function () {});
+  }
+
+  function openDetail(id) {
+    var row = findRow(id);
+    if (!row) return;
+    P.detail = id;
+    var link = safeHref(row.profile_link);
+    var body = $('pzDetailBody');
+    if (!body) return;
+    body.innerHTML =
+      '<p class="pzdlg__eyebrow">PARTNERSHIP APPLICATION</p>' +
+      '<h3 class="pzdlg__title" id="pzDetailTitle">' + esc(row.full_name) + '</h3>' +
+      '<div class="pzdlg__meta">' + badge(row.status) +
+        '<span class="gzadm__cat">' + esc(CAT[row.category] || row.category) + '</span>' +
+        (!row.reviewed_at && row.status === 'pending' ? '<span class="gzadm__cat" style="color:#ff8f86">NEW</span>' : '') +
+      '</div>' +
+      '<dl class="pzdlg__dl">' +
+        '<dt>Company / brand</dt><dd>' + esc(row.company_name) + '</dd>' +
+        '<dt>Email</dt><dd><a href="mailto:' + esc(row.email) + '">' + esc(row.email) + '</a></dd>' +
+        '<dt>Category</dt><dd>' + esc(CAT[row.category] || row.category) + '</dd>' +
+        '<dt>Website / social</dt><dd>' + (link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + esc(hostOf(link)) + ' &#8599;</a>' : '—') + '</dd>' +
+        '<dt>Submitted</dt><dd>' + esc(when(row.created_at)) + '</dd>' +
+        '<dt>Opened</dt><dd>' + (row.reviewed_at ? esc(when(row.reviewed_at)) : 'Not opened before') + '</dd>' +
+      '</dl>' +
+      '<div class="pzdlg__prop">' + esc(row.proposal) + '</div>' +
+      '<div class="pzdlg__acts">' +
+        '<button class="gzadm__act" type="button" data-detail-act="approved">Approve</button>' +
+        '<button class="gzadm__act" type="button" data-detail-act="rejected">Reject</button>' +
+        '<button class="gzadm__act" type="button" data-detail-act="pending">Mark as pending</button>' +
+        '<button class="gzadm__act" type="button" data-detail-act="delete">Delete application</button>' +
+        '<a class="gzadm__act" href="mailto:' + esc(row.email) + '?subject=' + encodeURIComponent('GEN Z GAMER · partnership application') + '">Reply by email</a>' +
+      '</div>';
+
+    var dlg = $('pzDetail');
+    if (dlg) {
+      dlg.hidden = false;
+      dlg.setAttribute('aria-hidden', 'false');
+      var x = dlg.querySelector('.pzdlg__x');
+      if (x) setTimeout(function () { try { x.focus({ preventScroll: true }); } catch (e) {} }, 60);
+    }
+    markReviewed(row);
+  }
+
+  function closeDetail() {
+    var dlg = $('pzDetail');
+    if (dlg) { dlg.hidden = true; dlg.setAttribute('aria-hidden', 'true'); }
+    P.detail = null;
+  }
+
+  function setStatus(id, status, btn) {
+    var row = findRow(id);
+    if (!row || !client() || P.busy) return;
+    if (status !== 'pending') {
+      var verb = status === 'approved' ? 'Approve' : 'Reject';
+      if (!window.confirm(verb + ' this application?\n\n' + row.full_name + ' · ' + row.company_name + '\nThe applicant can be contacted from the details view.')) return;
+    }
+    P.busy = true;
+    if (btn) { btn.classList.add('is-busy'); btn.disabled = true; }
+    var patch = { status: status };
+    if (status !== 'pending') patch.reviewed_at = new Date().toISOString();
+    client().from(TABLE).update(patch).eq('id', id).select('id,status,reviewed_at').then(function (res) {
+      if (res && res.error) throw res.error;
+      if (!res || !res.data || !res.data.length) throw new Error('row-level security');
+      row.status = status;
+      if (patch.reviewed_at) row.reviewed_at = patch.reviewed_at;
+      alertIn($('gzPartnerAlert'), 'ok', 'Application ' + status + '.');
+      paintRow(id);
+      loadStats();
+      if (P.detail === id) openDetail(id);
+    }).catch(function (err) {
+      alertIn($('gzPartnerAlert'), 'err', friendlyAdminError(err));
+    }).then(function () {
+      P.busy = false;
+      if (btn) { btn.classList.remove('is-busy'); btn.disabled = false; }
+    });
+  }
+
+  function deleteRow(id, btn) {
+    var row = findRow(id);
+    if (!row || !client() || P.busy) return;
+    if (!window.confirm('Delete this application permanently?\n\n' + row.full_name + ' · ' + row.company_name + '\n\nThis cannot be undone.')) return;
+    P.busy = true;
+    if (btn) { btn.classList.add('is-busy'); btn.disabled = true; }
+    client().from(TABLE).delete().eq('id', id).select('id').then(function (res) {
+      if (res && res.error) throw res.error;
+      if (!res || !res.data || !res.data.length) throw new Error('row-level security');
+      P.rows = P.rows.filter(function (r) { return r.id !== id; });
+      alertIn($('gzPartnerAlert'), 'ok', 'Application deleted.');
+      if (P.detail === id) closeDetail();
+      renderList();
+      loadStats();
+    }).catch(function (err) {
+      alertIn($('gzPartnerAlert'), 'err', friendlyAdminError(err));
+    }).then(function () {
+      P.busy = false;
+      if (btn) { btn.classList.remove('is-busy'); btn.disabled = false; }
+    });
+  }
+
+  function csvCell(v) {
+    var s = String(v == null ? '' : v).replace(/\r?\n/g, ' ');
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
+  function exportCsv() {
+    var rows = filtered();
+    if (!rows.length) { alertIn($('gzPartnerAlert'), 'warn', 'There is nothing to export with these filters.'); return; }
+    var head = ['Full name', 'Company / brand', 'Email', 'Category', 'Website / social', 'Status', 'Submitted (IST)', 'Proposal'];
+    var lines = [head.map(csvCell).join(',')];
+    rows.forEach(function (r) {
+      lines.push([
+        r.full_name, r.company_name, r.email, CAT[r.category] || r.category,
+        r.profile_link || '', r.status, when(r.created_at), r.proposal
+      ].map(csvCell).join(','));
+    });
+    var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'genz-gamer-partnerships-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    alertIn($('gzPartnerAlert'), 'ok', 'Exported ' + rows.length + ' application' + (rows.length === 1 ? '' : 's') + ' to CSV.');
+  }
+
+  function denied() {
+    var list = $('gzPartnerList');
+    if (list) list.innerHTML = '<p class="gzempty">Access denied. Only the GEN Z GAMER administrator account can open partnership applications.</p>';
+    var count = $('gzPartnerCount');
+    if (count) count.textContent = 'ACCESS DENIED';
+    paintStats();
+  }
+
+  function onAdminOpen() {
+    var st = appState();
+    /* the existing admin panel already verified the role; re-check on the server
+       so the partnership list is never fetched on a guess */
+    if (!st || !st.sb) return;
+    if (!st.isAdmin) { denied(); return; }
+    loadStats();
+    if (partnersVisible() || !P.loaded) loadList();
+  }
+
+  function wireAdmin() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-admtab]'), function (btn) {
+      btn.addEventListener('click', function () { switchAdminTab(btn.getAttribute('data-admtab')); });
+    });
+
+    ['gzPartnerSearch', 'gzPartnerStatus', 'gzPartnerCat', 'gzPartnerSort'].forEach(function (id) {
+      var node = $(id);
+      if (!node) return;
+      node.addEventListener('input', function () { P.page = 0; renderList(); });
+      node.addEventListener('change', function () { P.page = 0; renderList(); });
+    });
+
+    var refresh = $('gzPartnerRefresh');
+    if (refresh) refresh.addEventListener('click', function () {
+      if (P.loading) return;
+      alertIn($('gzPartnerAlert'), '', '');
+      loadAll(false);
+    });
+
+    var exp = $('gzPartnerExport');
+    if (exp) exp.addEventListener('click', exportCsv);
+
+    var prev = $('gzPartnerPrev');
+    if (prev) prev.addEventListener('click', function () { if (P.page > 0) { P.page--; renderList(); } });
+    var next = $('gzPartnerNext');
+    if (next) next.addEventListener('click', function () { P.page++; renderList(); });
+
+    var list = $('gzPartnerList');
+    if (list) list.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!btn) return;
+      var wrap = btn.closest('.gzadm__row');
+      if (!wrap) return;
+      var id = wrap.getAttribute('data-id');
+      var act = btn.getAttribute('data-act');
+      if (act === 'view') openDetail(id);
+      else if (act === 'delete') deleteRow(id, btn);
+      else setStatus(id, act, btn);
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pzdlg-close]'), function (node) {
+      node.addEventListener('click', closeDetail);
+    });
+
+    var detailBody = $('pzDetailBody');
+    if (detailBody) detailBody.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-detail-act]') : null;
+      if (!btn || !P.detail) return;
+      var act = btn.getAttribute('data-detail-act');
+      if (act === 'delete') deleteRow(P.detail, btn);
+      else setStatus(P.detail, act, btn);
+    });
+
+    /* keep the dashboard current while it is on screen */
+    P.timer = setInterval(function () {
+      if (document.visibilityState !== 'visible' || !partnersVisible() || P.loading) return;
+      loadAll(false);
+    }, 45000);
+  }
+
+  /* --------------------------------------------------------------- wiring -- */
+  function wirePage() {
+    document.addEventListener('click', function (e) {
+      var opener = e.target && e.target.closest ? e.target.closest('[data-pz-open]') : null;
+      if (opener) { e.preventDefault(); openPage(); return; }
+      var closer = e.target && e.target.closest ? e.target.closest('[data-pz-close]') : null;
+      if (closer) {
+        var href = closer.getAttribute('href');
+        e.preventDefault();
+        closePage();
+        if (href && href.charAt(0) === '#' && href !== '#partnership') {
+          var target = document.querySelector(href);
+          if (target) setTimeout(function () { target.scrollIntoView({ behavior: 'smooth' }); }, 120);
+        }
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var dlg = $('pzDetail');
+      if (dlg && !dlg.hidden) { closeDetail(); return; }
+      if (pzOpen) closePage();
+    });
+  }
+
+  function init() {
+    wirePage();
+    wireForm();
+    wireAdmin();
+    if (location.hash === '#partnership') setTimeout(function () { openPage(false); }, 600);
+    window.addEventListener('hashchange', function () {
+      if (location.hash === '#partnership' && !pzOpen) openPage(false);
+    });
+  }
+
+  window.GZG_PARTNERS = {
+    open: openPage,
+    close: closePage,
+    onAdminOpen: onAdminOpen,
+    refresh: function () { loadAll(false); },
+    state: P
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
 </body>
 </html>
