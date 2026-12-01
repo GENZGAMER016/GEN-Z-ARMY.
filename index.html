@@ -851,136 +851,365 @@ body.intro-on #castleStage{opacity:0!important}
 
 /* ---------- 13 · partnerships (page + admin) ---------- */
 .pz{
-  position:fixed;inset:0;z-index:9680;background:var(--ink);
+  --pzbg:#070708;--pzc:#0c0c0e;--pzc2:#101013;--pzc3:#15151a;
+  --pzl:rgba(255,255,255,.085);--pzl2:rgba(255,255,255,.16);
+  --pzr:#E10600;--pzrh:#FF2A1A;--pzdim:#8b8b94;--pzsoft:#c8c8d0;
+  position:fixed;inset:0;z-index:9680;background:var(--pzbg);
   opacity:0;visibility:hidden;pointer-events:none;
-  transition:opacity .45s var(--ease),visibility .45s;
+  transition:opacity .5s var(--ease),visibility .5s;
 }
 .pz.is-open{opacity:1;visibility:visible;pointer-events:auto}
-.pz__scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--red) var(--ink-3)}
-.pz__scroll::-webkit-scrollbar{width:5px}
-.pz__scroll::-webkit-scrollbar-track{background:var(--ink-3)}
-.pz__scroll::-webkit-scrollbar-thumb{background:var(--red)}
-.pz::before{
-  content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);
-  z-index:2;pointer-events:none;
-}
-.pz__bar{
-  position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:18px;
-  padding:16px var(--pad);border-bottom:1px solid var(--line-soft);
-  background:rgba(5,5,5,.9);backdrop-filter:blur(14px);
-}
-.pz__brand{display:flex;align-items:center;gap:12px;flex:none}
-.pz__brand svg{width:26px;height:26px}
-.pz__brand b{font-family:var(--display);font-size:17px;letter-spacing:.04em;line-height:1;display:block}
-.pz__brand small{display:block;font-family:var(--label);font-size:9.5px;letter-spacing:.3em;color:var(--red-hot);margin-top:5px}
-.pz__barright{display:flex;align-items:center;gap:12px;min-width:0}
-.pz__mail{
-  font-family:var(--label);font-size:11px;letter-spacing:.18em;color:var(--grey-2);
-  border-bottom:1px solid transparent;transition:color .3s,border-color .3s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.pz__mail:hover{color:#fff;border-bottom-color:var(--red)}
-.pz__close{
-  display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);padding:10px 15px;
-  font-family:var(--label);font-size:11px;letter-spacing:.2em;color:var(--white-soft);
-  transition:border-color .3s,color .3s,background .3s;flex:none;
-}
-.pz__close svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
-.pz__close:hover{border-color:var(--red);color:#fff;background:rgba(225,6,0,.14)}
-
-.pz__hero{position:relative;padding:clamp(52px,8vw,110px) var(--pad) clamp(40px,5vw,70px);overflow:hidden;border-bottom:1px solid var(--line-soft)}
-.pz__hero::before{
-  content:"";position:absolute;right:-10%;top:-30%;width:70vw;height:70vw;max-width:900px;max-height:900px;
-  background:radial-gradient(circle at 50% 50%,rgba(225,6,0,.22),transparent 66%);pointer-events:none;
-}
-.pz__heroinner{position:relative;max-width:1560px;margin:0 auto}
-.pz__title{
-  margin:clamp(18px,2.6vw,30px) 0 0;font-family:var(--display);text-transform:uppercase;
-  font-size:clamp(38px,8.6vw,140px);line-height:.84;letter-spacing:-.025em;max-width:16ch;
-}
-.pz__title em{font-style:normal;color:var(--red-hot)}
-.pz__sub{margin-top:clamp(18px,2.4vw,28px);max-width:62ch;font-size:clamp(14px,1.35vw,18px);line-height:1.8;color:var(--grey-2)}
-.pz__sub b{color:var(--white-soft);font-weight:500}
-.pz__meta{
-  display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:clamp(24px,3vw,38px);
-  border-top:1px solid var(--line);padding-top:18px;
-}
-.pz__meta li{display:flex;align-items:center;gap:9px;font-family:var(--label);font-size:11px;letter-spacing:.2em;color:var(--grey-2);text-transform:uppercase}
-.pz__meta li i{width:5px;height:5px;background:var(--red-hot);transform:rotate(45deg);flex:none}
-
-.pz__cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line-soft);border-bottom:1px solid var(--line-soft)}
-.pzcat{
-  position:relative;isolation:isolate;background:var(--ink-2);padding:clamp(24px,2.6vw,36px);
-  min-height:clamp(190px,20vw,240px);display:flex;flex-direction:column;gap:14px;overflow:hidden;
-  transition:background .45s var(--ease),transform .45s var(--ease);
-}
-.pzcat::before{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
-.pzcat::after{content:"";position:absolute;inset:auto -30% -40% auto;width:70%;aspect-ratio:1;background:radial-gradient(circle,rgba(225,6,0,.2),transparent 68%);opacity:0;transition:opacity .5s;pointer-events:none}
-.pzcat:hover{background:#0d0a0a}
-.pzcat:hover::before{transform:scaleX(1)}
-.pzcat:hover::after{opacity:1}
-.pzcat__n{font-family:var(--label);font-size:11px;letter-spacing:.24em;color:var(--red-hot)}
-.pzcat__t{font-family:var(--display);text-transform:uppercase;font-size:clamp(20px,1.9vw,27px);line-height:1.02;letter-spacing:-.01em;margin-top:auto}
-.pzcat__d{font-size:13px;line-height:1.7;color:var(--grey-2)}
-
-.pz__apply{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4.4vw,68px);padding:clamp(46px,6.5vw,92px) var(--pad)}
-.pz__apply > *{max-width:1560px}
-.pz__applycol{display:grid;gap:26px;align-content:start}
-.pz__h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(30px,4.4vw,58px);line-height:.9;letter-spacing:-.02em}
-.pz__h2 em{font-style:normal;color:var(--red-hot)}
-.pz__lead{font-size:14.5px;line-height:1.85;color:var(--grey-2);max-width:48ch}
-.pz__list{display:grid;gap:0;border-top:1px solid var(--line)}
-.pz__list li{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px;color:var(--white-soft);line-height:1.6}
-.pz__list li i{font-family:var(--label);font-size:10px;letter-spacing:.18em;color:var(--red-hot);font-style:normal;padding-top:2px;flex:none}
-.pzmail{
-  display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--red);
-  padding:clamp(18px,2.4vw,26px);background:linear-gradient(110deg,rgba(225,6,0,.12),transparent 60%);
-  transition:background .35s,border-color .35s;
-}
-.pzmail:hover{background:linear-gradient(110deg,rgba(225,6,0,.2),transparent 60%)}
-.pzmail small{display:block;font-family:var(--label);font-size:9.5px;letter-spacing:.26em;color:var(--grey-2)}
-.pzmail b{display:block;font-family:var(--body);font-size:clamp(14px,1.6vw,19px);font-weight:500;color:#fff;margin-top:6px;overflow-wrap:anywhere}
-.pzmail span{font-family:var(--label);font-size:16px;color:var(--red-hot);flex:none}
-
-.pz__formwrap{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,#0c0909,#070606);padding:clamp(22px,2.8vw,38px);align-self:start}
-.pz__formhead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:22px}
-.pz__formhead h3{font-family:var(--label);font-size:14px;letter-spacing:.24em;text-transform:uppercase;font-weight:400}
-.pz__formhead span{font-family:var(--label);font-size:9.5px;letter-spacing:.2em;color:var(--grey)}
-.pz__form .agf{margin-bottom:16px}
-.pz__form select,.pz__form input,.pz__form textarea{
-  width:100%;background:#0b0b0d;border:1px solid rgba(255,255,255,.13);border-radius:2px;
-  color:var(--white);font-family:var(--body);font-size:14px;padding:12px 13px;transition:border-color .25s,background .25s;
-}
-.pz__form textarea{resize:vertical;min-height:132px;line-height:1.65}
-.pz__form select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--red-hot) 50%),linear-gradient(135deg,var(--red-hot) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:38px}
-.pz__form input:focus,.pz__form select:focus,.pz__form textarea:focus{outline:none;border-color:var(--red);background:#0f0d0d}
-.pz__form .agf > span:first-child{display:block;font-family:var(--label);font-size:10px;letter-spacing:.24em;color:var(--grey-2);text-transform:uppercase;margin-bottom:7px}
-.pz__hintline{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
-.pz__hintline span{font-size:11px;color:var(--grey)}
-.pz__err{display:block;margin-top:6px;font-size:11.5px;color:#ff8f86;min-height:0}
-.pz__form .agbtn{margin-top:6px}
-.pz__fineprint{margin-top:14px;font-size:11px;line-height:1.7;color:var(--grey)}
-.pz__fineprint a{color:var(--grey-2);border-bottom:1px solid var(--line)}
-.pz__fineprint a:hover{color:#fff;border-bottom-color:var(--red)}
-.pz__done{text-align:left;padding:6px 0}
-.pz__done-glyph{width:54px;height:54px;display:grid;place-items:center;border:1px solid var(--red);color:var(--red-hot);margin-bottom:20px}
-.pz__done-glyph svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6}
-.pz__done h3{font-family:var(--display);text-transform:uppercase;font-size:clamp(24px,3.4vw,40px);line-height:.94;letter-spacing:-.01em;color:#fff}
-.pz__done h3 em{font-style:normal;color:var(--red-hot);display:block}
-.pz__done p{margin-top:16px;font-size:14px;line-height:1.8;color:var(--grey-2);max-width:52ch}
-.pz__done .pzmail{margin-top:22px}
-.pz__done .gzrow{margin-top:20px}
-.pz__foot{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;
-  padding:26px var(--pad) 34px;border-top:1px solid var(--line);
-  font-family:var(--label);font-size:10.5px;letter-spacing:.2em;color:var(--grey);text-transform:uppercase;
-}
-.pz__foot b{color:var(--white-soft);font-weight:400}
-.pz__foot a{border-bottom:1px solid transparent}
-.pz__foot a:hover{color:#fff;border-bottom-color:var(--red)}
+.pz__scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--pzr) #111}
+.pz__scroll::-webkit-scrollbar{width:6px}
+.pz__scroll::-webkit-scrollbar-track{background:#0b0b0d}
+.pz__scroll::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8e0000,var(--pzr));border-radius:0}
 body.pz-locked{overflow:hidden}
 
-/* admin · partnerships */
-.gzadm__tabs{display:flex;gap:6px;border-bottom:1px solid rgba(255,255,255,.1);margin:4px 0 16px}
+/* top bar */
+.pz__bar{
+  position:sticky;top:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px var(--pad);border-bottom:1px solid var(--pzl);
+  background:rgba(7,7,8,.86);backdrop-filter:blur(18px) saturate(120%);
+}
+.pz__bar::after{
+  content:"";position:absolute;inset:auto 0 -1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(225,6,0,.65),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease) .15s;
+}
+.pz.is-open .pz__bar::after{transform:scaleX(1)}
+.pz__brand{display:flex;align-items:center;gap:12px;flex:none}
+.pz__brand svg{width:27px;height:27px;flex:none}
+.pz__brand b{font-family:var(--display);font-size:17px;letter-spacing:.05em;line-height:1;display:block}
+.pz__brand small{display:block;font-family:var(--label);font-size:9px;letter-spacing:.34em;color:var(--pzrh);margin-top:5px}
+.pz__barright{display:flex;align-items:center;gap:10px;min-width:0}
+.pz__desk{
+  font-family:var(--label);font-size:9.5px;letter-spacing:.24em;color:rgba(255,255,255,.34);
+  padding:6px 10px;border:1px solid var(--pzl);white-space:nowrap;
+}
+.pz__mail{
+  font-family:var(--label);font-size:11px;letter-spacing:.16em;color:var(--pzsoft);
+  border-bottom:1px solid transparent;transition:color .3s,border-color .3s;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:36vw;
+}
+.pz__mail:hover{color:#fff;border-bottom-color:var(--pzr)}
+.pz__close{
+  display:inline-flex;align-items:center;gap:9px;border:1px solid var(--pzl2);padding:10px 15px;
+  font-family:var(--label);font-size:11px;letter-spacing:.2em;color:#fff;flex:none;
+  transition:border-color .3s,background .3s,letter-spacing .3s;
+}
+.pz__close svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
+.pz__close:hover{border-color:var(--pzr);background:rgba(225,6,0,.16);letter-spacing:.26em}
+
+/* ---------------- hero ---------------- */
+.pz__hero{
+  position:relative;display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,.74fr);
+  align-items:end;gap:clamp(26px,4vw,64px);
+  padding:clamp(54px,7.4vw,104px) var(--pad) clamp(46px,5vw,76px);
+  min-height:min(760px,88vh);overflow:hidden;
+  border-bottom:1px solid var(--pzl);isolation:isolate;
+}
+.pz__fx{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.72;pointer-events:none}
+.pz__gridlines{
+  position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:
+    linear-gradient(to right,rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:clamp(58px,6vw,96px) clamp(58px,6vw,96px);
+  mask-image:radial-gradient(120% 100% at 20% 0%,#000 20%,transparent 78%);
+  -webkit-mask-image:radial-gradient(120% 100% at 20% 0%,#000 20%,transparent 78%);
+}
+.pz__glow{
+  position:absolute;z-index:0;pointer-events:none;right:-14vw;top:-26vh;width:76vw;height:76vw;max-width:1080px;max-height:1080px;
+  background:radial-gradient(circle at 50% 50%,rgba(225,6,0,.3),rgba(225,6,0,.08) 42%,transparent 68%);
+  filter:blur(18px);opacity:0;transition:opacity 1.4s var(--ease);
+  animation:pzDrift 18s ease-in-out infinite alternate;
+}
+.pz.is-open .pz__glow{opacity:1}
+@keyframes pzDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-4%,5%,0) scale(1.08)}}
+.pz__heroinner{position:relative;z-index:2;max-width:1560px}
+.pz__herohead{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pz__state{
+  display:inline-flex;align-items:center;gap:8px;font-family:var(--label);font-size:9.5px;
+  letter-spacing:.24em;color:#d8d8de;border:1px solid var(--pzl2);padding:5px 10px;
+}
+.pz__state i{width:5px;height:5px;border-radius:50%;background:#4ade80;box-shadow:0 0 9px rgba(74,222,128,.9);animation:pzPulse 2.4s ease-in-out infinite}
+@keyframes pzPulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+.pz__title{
+  margin:clamp(20px,2.4vw,32px) 0 0;font-family:var(--display);text-transform:uppercase;
+  font-size:clamp(44px,8.8vw,152px);line-height:.83;letter-spacing:-.032em;
+}
+.pzl{display:block;overflow:hidden;padding-bottom:.03em}
+.pzl__i{
+  display:block;transform:translate3d(0,108%,0);
+  transition:transform 1.05s var(--ease);
+}
+.pz.is-open .pzl:nth-child(1) .pzl__i{transition-delay:.1s;transform:none}
+.pz.is-open .pzl:nth-child(2) .pzl__i{transition-delay:.2s;transform:none}
+.pz.is-open .pzl:nth-child(3) .pzl__i{transition-delay:.3s;transform:none}
+.pzl__i--red{color:var(--pzrh);text-shadow:0 0 46px rgba(225,6,0,.36)}
+.pzl__i--out{color:transparent;-webkit-text-stroke:1.6px rgba(255,255,255,.5)}
+.pz__sub{
+  margin-top:clamp(20px,2.4vw,30px);max-width:56ch;font-size:clamp(14px,1.3vw,17.5px);
+  line-height:1.85;color:var(--pzdim);
+  opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease) .45s,transform .8s var(--ease) .45s;
+}
+.pz__sub b{color:#fff;font-weight:500}
+.pz.is-open .pz__sub{opacity:1;transform:none}
+
+.pz__cta{
+  display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;margin-top:clamp(26px,3.2vw,40px);
+  opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease) .58s,transform .8s var(--ease) .58s;
+}
+.pz.is-open .pz__cta{opacity:1;transform:none}
+.pzbtn{
+  position:relative;display:inline-flex;align-items:center;gap:14px;
+  padding:19px 30px 19px 32px;font-family:var(--label);font-size:15px;letter-spacing:.2em;
+  text-transform:uppercase;color:#fff;background:var(--pzr);border:1px solid var(--pzr);
+  overflow:hidden;isolation:isolate;transition:transform .35s var(--ease),box-shadow .45s,color .3s;
+  box-shadow:0 0 0 rgba(225,6,0,0);will-change:transform;
+}
+.pzbtn::before{content:"";position:absolute;inset:0;z-index:-1;background:#0b0b0d;transform:translateY(101%);transition:transform .45s var(--ease)}
+.pzbtn:hover::before,.pzbtn:focus-visible::before{transform:translateY(0)}
+.pzbtn:hover{box-shadow:0 22px 60px -22px rgba(225,6,0,.9)}
+.pzbtn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;transition:transform .4s var(--ease)}
+.pzbtn:hover svg{transform:translateX(5px)}
+.pzbtn:disabled{opacity:.65;cursor:progress}
+.pzbtn__spin{
+  width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;
+  animation:agSpin .7s linear infinite;display:none;flex:none;
+}
+.pzbtn.is-busy .pzbtn__spin{display:block}
+.pzbtn.is-busy svg{display:none}
+.pz__mailcta{
+  display:inline-flex;flex-direction:column;gap:4px;font-family:var(--label);
+  font-size:10px;letter-spacing:.24em;color:rgba(255,255,255,.4);text-transform:uppercase;
+  border-left:1px solid var(--pzl2);padding-left:22px;
+}
+.pz__mailcta b{font-family:var(--body);font-size:13.5px;letter-spacing:.01em;color:#fff;font-weight:500;text-transform:none}
+.pz__mailcta:hover b{color:var(--pzrh)}
+.pz__meta{
+  display:flex;flex-wrap:wrap;gap:9px 26px;margin-top:clamp(30px,4vw,48px);
+  border-top:1px solid var(--pzl);padding-top:18px;
+  opacity:0;transition:opacity .9s var(--ease) .7s;
+}
+.pz.is-open .pz__meta{opacity:1}
+.pz__meta li{display:flex;align-items:center;gap:9px;font-family:var(--label);font-size:10px;letter-spacing:.2em;color:var(--pzdim);text-transform:uppercase}
+.pz__meta li i{width:5px;height:5px;background:var(--pzrh);transform:rotate(45deg);flex:none}
+
+/* hero brief card */
+.pzbrief{
+  position:relative;z-index:2;border:1px solid var(--pzl);background:linear-gradient(165deg,#101013,#0a0a0c);
+  padding:clamp(20px,2.2vw,28px);align-self:end;
+  opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease) .55s,transform .9s var(--ease) .55s;
+}
+.pz.is-open .pzbrief{opacity:1;transform:none}
+.pzbrief::before{
+  content:"";position:absolute;left:-1px;top:0;width:1px;height:0;background:linear-gradient(180deg,var(--pzrh),transparent);
+  transition:height 1.2s var(--ease) .8s;
+}
+.pz.is-open .pzbrief::before{height:100%}
+.pzbrief__top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--pzl)}
+.pzbrief__tag{font-family:var(--label);font-size:9.5px;letter-spacing:.28em;color:rgba(255,255,255,.5)}
+.pzbrief__live{display:inline-flex;align-items:center;gap:7px;font-family:var(--label);font-size:9px;letter-spacing:.2em;color:#4ade80}
+.pzbrief__live i{width:4px;height:4px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80}
+.pzbrief__rows{display:grid;gap:0;margin-top:4px}
+.pzbrief__rows li{display:flex;flex-direction:column;gap:3px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.055)}
+.pzbrief__rows li:last-child{border-bottom:0}
+.pzbrief__rows small{font-family:var(--label);font-size:8.5px;letter-spacing:.24em;color:rgba(255,255,255,.32)}
+.pzbrief__rows b,.pzbrief__rows a{font-size:13.5px;color:#fff;font-weight:500;overflow-wrap:anywhere;line-height:1.4}
+.pzbrief__rows a:hover{color:var(--pzrh)}
+.pzbrief__foot{margin-top:14px;font-size:11px;line-height:1.7;color:rgba(255,255,255,.3)}
+
+/* ---------------- categories ---------------- */
+.pz__cats{padding:clamp(46px,5.6vw,86px) var(--pad);border-bottom:1px solid var(--pzl);position:relative}
+.pz__sectionhead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,38px)}
+.pz__h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(28px,4.2vw,56px);line-height:.9;letter-spacing:-.022em;margin-top:14px}
+.pz__h2 em{font-style:normal;color:var(--pzrh)}
+.pz__sectionnote{max-width:34ch;font-size:12.5px;line-height:1.8;color:var(--pzdim);text-align:right}
+.pzcatgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,18px)}
+.pzcat{
+  position:relative;isolation:isolate;overflow:hidden;background:var(--pzc);
+  border:1px solid var(--pzl);padding:clamp(22px,2.6vw,34px);
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2vw,26px);
+  transition:border-color .45s var(--ease),transform .45s var(--ease),background .45s;
+  opacity:0;transform:translateY(26px);
+}
+.pz.is-open .pzcat{animation:pzRise .8s var(--ease) forwards}
+.pz.is-open .pzcat:nth-child(1){animation-delay:.5s}
+.pz.is-open .pzcat:nth-child(2){animation-delay:.58s}
+.pz.is-open .pzcat:nth-child(3){animation-delay:.66s}
+.pz.is-open .pzcat:nth-child(4){animation-delay:.74s}
+@keyframes pzRise{to{opacity:1;transform:none}}
+.pzcat::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .45s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(225,6,0,.16),transparent 62%);
+}
+.pzcat::after{
+  content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,var(--pzrh),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease);
+}
+.pzcat:hover{border-color:rgba(225,6,0,.42);transform:translateY(-3px);background:#0e0d0f}
+.pzcat:hover::before{opacity:1}
+.pzcat:hover::after{transform:scaleX(1)}
+.pzcat__icon{
+  width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--pzl2);color:var(--pzrh);
+  transition:border-color .4s,background .4s,transform .5s var(--ease);
+}
+.pzcat__icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.pzcat:hover .pzcat__icon{border-color:rgba(225,6,0,.6);background:rgba(225,6,0,.1);transform:translateY(-2px) rotate(-4deg)}
+.pzcat__body{min-width:0}
+.pzcat__n{display:flex;align-items:center;gap:10px;font-family:var(--label);font-size:9.5px;letter-spacing:.26em;color:rgba(255,255,255,.36)}
+.pzcat__n::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.07)}
+.pzcat__t{font-family:var(--display);text-transform:uppercase;font-size:clamp(20px,2.1vw,30px);line-height:1;letter-spacing:-.01em;margin-top:10px}
+.pzcat__d{font-size:12.8px;line-height:1.75;color:var(--pzdim);margin-top:10px;max-width:42ch}
+.pzcat__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06)}
+.pzcat__tags{display:flex;flex-wrap:wrap;gap:5px}
+.pzcat__tags span{font-family:var(--label);font-size:8.5px;letter-spacing:.16em;color:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.09);padding:3px 7px}
+.pzcat__go{
+  display:inline-flex;align-items:center;gap:7px;font-family:var(--label);font-size:9.5px;letter-spacing:.18em;
+  color:rgba(255,255,255,.45);white-space:nowrap;transition:color .3s,gap .3s;
+}
+.pzcat__go svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .3s}
+.pzcat:hover .pzcat__go{color:#fff;gap:11px}
+.pzcat:hover .pzcat__go svg{transform:translateX(2px)}
+
+/* ---------------- application portal ---------------- */
+.pz__apply{
+  display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap:clamp(30px,4.6vw,74px);padding:clamp(50px,6.4vw,96px) var(--pad);
+  position:relative;border-bottom:1px solid var(--pzl);
+}
+.pz__apply::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:46%;pointer-events:none;
+  background:radial-gradient(80% 50% at 0% 40%,rgba(225,6,0,.09),transparent 70%);
+}
+.pz__applycol{display:grid;gap:clamp(20px,2.4vw,30px);align-content:start;position:relative;z-index:1}
+.pz__lead{font-size:13.5px;line-height:1.9;color:var(--pzdim);max-width:46ch}
+.pzsteps{display:grid;gap:0;border-top:1px solid var(--pzl)}
+.pzsteps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.pzsteps li i{font-family:var(--label);font-size:10px;letter-spacing:.16em;color:var(--pzrh);font-style:normal;padding-top:2px}
+.pzsteps b{display:block;font-family:var(--label);font-size:11px;letter-spacing:.18em;color:#fff;font-weight:400;text-transform:uppercase}
+.pzsteps span{display:block;font-size:12.5px;line-height:1.7;color:var(--pzdim);margin-top:4px}
+.pzmail{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  border:1px solid rgba(225,6,0,.45);padding:clamp(16px,2vw,22px);
+  background:linear-gradient(115deg,rgba(225,6,0,.13),rgba(225,6,0,.02) 62%,transparent);
+  transition:border-color .35s,background .35s,transform .35s var(--ease);
+}
+.pzmail:hover{border-color:var(--pzr);background:linear-gradient(115deg,rgba(225,6,0,.22),transparent 66%);transform:translateY(-2px)}
+.pzmail small{display:block;font-family:var(--label);font-size:9px;letter-spacing:.26em;color:rgba(255,255,255,.45)}
+.pzmail b{display:block;font-family:var(--body);font-size:clamp(13.5px,1.5vw,17px);font-weight:500;color:#fff;margin-top:6px;overflow-wrap:anywhere}
+.pzmail span{font-family:var(--label);font-size:15px;color:var(--pzrh);flex:none}
+.pz__fineprint{margin-top:14px;font-size:10.5px;line-height:1.75;color:rgba(255,255,255,.3)}
+.pz__fineprint a{color:rgba(255,255,255,.55);border-bottom:1px solid var(--pzl2)}
+.pz__fineprint a:hover{color:#fff;border-bottom-color:var(--pzr)}
+
+.pzportal{
+  position:relative;z-index:1;border:1px solid var(--pzl);background:linear-gradient(180deg,#0e0e11,#08080a);
+  align-self:start;box-shadow:0 40px 120px -40px rgba(0,0,0,.9);
+}
+.pzportal::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,var(--pzr),transparent 62%)}
+.pzportal__head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:clamp(18px,2.2vw,24px);border-bottom:1px solid var(--pzl)}
+.pzportal__id{display:flex;align-items:center;gap:12px;min-width:0}
+.pzportal__mark{width:30px;height:30px;display:grid;place-items:center;border:1px solid rgba(225,6,0,.5);color:var(--pzrh);flex:none}
+.pzportal__mark svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}
+.pzportal__id b{display:block;font-family:var(--label);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.pzportal__id small{display:block;font-size:10px;letter-spacing:.04em;color:rgba(255,255,255,.34);margin-top:3px}
+.pzportal__sec{display:inline-flex;align-items:center;gap:6px;font-family:var(--label);font-size:8.5px;letter-spacing:.2em;color:rgba(255,255,255,.4);white-space:nowrap}
+.pzportal__sec svg{width:11px;height:11px;stroke:#4ade80;fill:none;stroke-width:1.7}
+.pzportal__progress{height:2px;background:rgba(255,255,255,.07);position:relative;overflow:hidden}
+.pzportal__progress i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#8e0000,var(--pzrh));transition:width .5s var(--ease)}
+.pzportal__form{padding:clamp(18px,2.2vw,26px)}
+.pz__done{padding:clamp(24px,3vw,38px)}
+
+.pzfld{display:block;margin-bottom:15px;position:relative}
+.pzfld > span.pzfld__label{
+  display:flex;align-items:center;gap:8px;font-family:var(--label);font-size:9.5px;letter-spacing:.24em;
+  color:rgba(255,255,255,.5);text-transform:uppercase;margin-bottom:7px;transition:color .3s,letter-spacing .3s;
+}
+.pzfld__label em{font-style:normal;color:var(--pzrh)}
+.pzfld:focus-within > span.pzfld__label{color:#fff;letter-spacing:.27em}
+.pzfld__wrap{position:relative}
+.pzfld__wrap::after{
+  content:"";position:absolute;left:0;bottom:0;width:2px;height:0;background:var(--pzrh);
+  transition:height .35s var(--ease);
+}
+.pzfld:focus-within .pzfld__wrap::after{height:100%}
+.pzportal__form select,.pzportal__form input,.pzportal__form textarea{
+  width:100%;background:#0a0a0c;border:1px solid rgba(255,255,255,.11);border-radius:0;
+  color:#fff;font-family:var(--body);font-size:13.5px;padding:13px 14px;
+  transition:border-color .3s,background .3s,box-shadow .3s;
+}
+.pzportal__form input::placeholder,.pzportal__form textarea::placeholder{color:rgba(255,255,255,.24)}
+.pzportal__form textarea{resize:vertical;min-height:138px;line-height:1.7}
+.pzportal__form select{
+  appearance:none;cursor:pointer;padding-right:38px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8.5 10 4.5' fill='none' stroke='%23ff2a1a' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;background-size:12px 12px;
+}
+.pzportal__form input:hover,.pzportal__form select:hover,.pzportal__form textarea:hover{border-color:rgba(255,255,255,.2)}
+.pzportal__form input:focus,.pzportal__form select:focus,.pzportal__form textarea:focus{
+  outline:none;border-color:rgba(225,6,0,.75);background:#0d0b0c;box-shadow:0 0 0 3px rgba(225,6,0,.1);
+}
+.pzfld.is-bad input,.pzfld.is-bad select,.pzfld.is-bad textarea{border-color:rgba(255,60,40,.7);background:rgba(225,6,0,.05)}
+.pzfld.is-bad{animation:pzShake .38s var(--ease)}
+@keyframes pzShake{0%,100%{transform:none}22%{transform:translateX(-5px)}55%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
+.pz__err{display:block;margin-top:6px;font-size:11px;color:#ff8f86;line-height:1.5}
+.pz__err:empty{display:none}
+.pzhint{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:7px}
+.pzhint > span{font-size:10.5px;color:rgba(255,255,255,.3)}
+.pzhint b{color:rgba(255,255,255,.62);font-weight:500}
+.pzhint.is-low b{color:#ffd166}
+.pzhint.is-over b{color:#ff8f86}
+.pzbar{height:2px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}
+.pzbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,rgba(225,6,0,.5),var(--pzrh));transition:width .35s var(--ease)}
+.pzportal__submit{margin-top:8px}
+.pzportal__submit .pzbtn{width:100%;justify-content:space-between}
+.pzportal__note{display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-size:10.5px;line-height:1.7;color:rgba(255,255,255,.28)}
+.pzportal__note svg{width:12px;height:12px;stroke:rgba(255,255,255,.4);fill:none;stroke-width:1.6;flex:none;margin-top:2px}
+
+/* success */
+.pz__done{position:relative;text-align:left;overflow:hidden}
+.pz__done::before{
+  content:"";position:absolute;right:-30%;top:-40%;width:80%;aspect-ratio:1;pointer-events:none;
+  background:radial-gradient(circle,rgba(225,6,0,.2),transparent 66%);
+}
+.pz__done-glyph{position:relative;width:62px;height:62px;display:grid;place-items:center;border:1px solid rgba(225,6,0,.55);color:var(--pzrh);margin-bottom:22px}
+.pz__done-glyph::before{content:"";position:absolute;inset:-1px;border:1px solid rgba(225,6,0,.9);animation:pzRing 1.4s var(--ease) forwards;opacity:0}
+@keyframes pzRing{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.5)}}
+.pz__done-glyph svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2;stroke-dasharray:30;stroke-dashoffset:30;animation:pzDraw .7s var(--ease) .25s forwards}
+@keyframes pzDraw{to{stroke-dashoffset:0}}
+.pz__done h3{position:relative;font-family:var(--display);text-transform:uppercase;font-size:clamp(24px,3.2vw,38px);line-height:.95;letter-spacing:-.01em;color:#fff}
+.pz__done h3 em{font-style:normal;color:var(--pzrh);display:block}
+.pz__done p{position:relative;margin-top:16px;font-size:13px;line-height:1.85;color:var(--pzdim);max-width:50ch}
+.pz__done .pzmail{margin-top:22px}
+.pz__done .gzrow{margin-top:20px}
+.pz__done .agbtn{font-size:10.5px}
+
+.pz__foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;
+  padding:26px var(--pad) 34px;font-family:var(--label);font-size:10px;letter-spacing:.2em;
+  color:rgba(255,255,255,.3);text-transform:uppercase;
+}
+.pz__foot b{color:rgba(255,255,255,.62);font-weight:400}
+.pz__foot a{border-bottom:1px solid transparent}
+.pz__foot a:hover{color:#fff;border-bottom-color:var(--pzr)}
+
+/* ======================================================================
+   admin · partnership command center
+   ====================================================================== */
+.gzmodal__box.is-admin{
+  max-width:min(1180px,100%);display:flex;flex-direction:column;
+  height:min(90vh,880px);max-height:min(90vh,940px);overflow-y:auto;overflow-x:hidden;
+}
+.gzmodal__box.is-admin > section[data-gzpane="admin"]{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+.gzmodal__box.is-admin #gzAdmPartners{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+.gzmodal__box.is-admin .cmd{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+.gzmodal__box.is-admin .cmd__body{flex:1 1 0;min-height:0}
+.gzmodal__box.is-admin .cmd__main{max-height:none}
+.gzmodal__box.is-admin .cmd__rail{overflow-y:auto}
+.gzadm__tabs{display:flex;gap:6px;border-bottom:1px solid rgba(255,255,255,.1);margin:4px 0 18px}
 .gzadm__tab{
   position:relative;padding:9px 12px 10px;font-family:var(--label);font-size:10.5px;letter-spacing:.18em;
   text-transform:uppercase;color:rgba(255,255,255,.42);border-bottom:2px solid transparent;margin-bottom:-1px;
@@ -989,118 +1218,310 @@ body.pz-locked{overflow:hidden}
 .gzadm__tab:hover{color:#fff}
 .gzadm__tab.is-on{color:#fff;border-bottom-color:var(--red)}
 .gzadm__dot{width:6px;height:6px;border-radius:50%;background:var(--red-hot);box-shadow:0 0 8px rgba(255,32,32,.9);flex:none}
-.gzadm__stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.gzadm__stat{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.02);padding:11px 12px}
-.gzadm__stat small{display:block;font-family:var(--label);font-size:8.5px;letter-spacing:.16em;color:rgba(255,255,255,.4);text-transform:uppercase}
-.gzadm__stat b{display:block;font-family:var(--display);font-size:26px;line-height:1;margin-top:6px;font-weight:400;color:#fff}
+
+.cmd{
+  --cl:#0d0d10;--cl2:#121216;--cb:rgba(255,255,255,.075);--cdim:rgba(255,255,255,.36);
+  position:relative;border:1px solid var(--cb);background:linear-gradient(180deg,#0b0b0d,#08080a);overflow:hidden;
+}
+.cmd__bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:12px 14px;border-bottom:1px solid var(--cb);background:rgba(255,255,255,.015);
+}
+.cmd__id{display:flex;align-items:center;gap:10px;min-width:0}
+.cmd__dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px rgba(74,222,128,.8);flex:none;animation:pzPulse 2.6s ease-in-out infinite}
+.cmd__dot.is-off{background:#ffd166;box-shadow:0 0 10px rgba(255,209,102,.7)}
+.cmd__id b{display:block;font-family:var(--label);font-size:11.5px;letter-spacing:.22em;color:#fff;text-transform:uppercase}
+.cmd__id small{display:block;font-size:9.5px;letter-spacing:.06em;color:var(--cdim);margin-top:2px}
+.cmd__baracts{display:flex;align-items:center;gap:6px}
+.cmd__icon{
+  position:relative;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 9px;
+  border:1px solid var(--cb);color:rgba(255,255,255,.6);background:rgba(255,255,255,.02);
+  transition:color .2s,border-color .2s,background .2s;
+}
+.cmd__icon svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cmd__icon:hover{color:#fff;border-color:rgba(225,6,0,.55);background:rgba(225,6,0,.12)}
+.cmd__icon[aria-pressed="true"]{color:#fff;border-color:rgba(225,6,0,.7);background:rgba(225,6,0,.18)}
+.cmd__sndstate{font-family:var(--label);font-size:8.5px;letter-spacing:.14em}
+.cmd__bellwrap{position:relative}
+.cmd__bell.is-ringing{animation:cmdRing .9s ease-in-out}
+@keyframes cmdRing{0%,100%{transform:none}12%{transform:rotate(-11deg)}28%{transform:rotate(9deg)}44%{transform:rotate(-6deg)}60%{transform:rotate(4deg)}76%{transform:rotate(-2deg)}}
+.cmd__badge{
+  position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;
+  background:var(--red);color:#fff;font-family:var(--label);font-size:9px;line-height:16px;text-align:center;
+  box-shadow:0 0 0 2px #0b0b0d,0 0 12px rgba(225,6,0,.7);
+}
+.cmd__pop{
+  position:absolute;right:0;top:calc(100% + 9px);z-index:12;width:min(340px,86vw);
+  border:1px solid rgba(255,255,255,.13);background:#0b0b0e;
+  box-shadow:0 30px 80px rgba(0,0,0,.85);animation:cmdPop .25s var(--ease);
+}
+@keyframes cmdPop{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
+.cmd__pophead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-bottom:1px solid var(--cb)}
+.cmd__pophead b{font-family:var(--label);font-size:10px;letter-spacing:.2em;color:#fff;text-transform:uppercase}
+.cmd__pophead button{font-family:var(--label);font-size:8.5px;letter-spacing:.14em;color:rgba(255,255,255,.45);text-transform:uppercase;border-bottom:1px solid transparent}
+.cmd__pophead button:hover{color:#fff;border-bottom-color:var(--red)}
+.cmd__poplist{max-height:296px;overflow-y:auto;overscroll-behavior:contain}
+.cmd__popempty{padding:22px 14px;text-align:center;font-size:11px;line-height:1.7;color:rgba(255,255,255,.3)}
+.cmd__popfoot{display:block;width:100%;padding:9px;border-top:1px solid var(--cb);font-family:var(--label);font-size:9px;letter-spacing:.16em;color:rgba(255,255,255,.5);text-transform:uppercase;text-align:center}
+.cmd__popfoot:hover{color:#fff;background:rgba(225,6,0,.1)}
+
+.noti{display:block;width:100%;text-align:left;padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.055);position:relative;transition:background .2s}
+.noti:last-child{border-bottom:0}
+.noti:hover{background:rgba(225,6,0,.07)}
+.noti.is-unread{background:rgba(225,6,0,.055)}
+.noti.is-unread::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--red-hot)}
+.noti__top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.noti__name{font-family:var(--label);font-size:10.5px;letter-spacing:.1em;color:#fff;text-transform:uppercase}
+.noti__time{font-size:9px;color:rgba(255,255,255,.32);white-space:nowrap}
+.noti__co{display:block;font-size:10.5px;color:rgba(255,255,255,.55);margin-top:2px;overflow-wrap:anywhere}
+.noti__cat{display:block;font-family:var(--label);font-size:8px;letter-spacing:.16em;color:rgba(255,255,255,.3);margin-top:4px;text-transform:uppercase}
+
+.cmd__body{display:grid;grid-template-columns:172px minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;overflow:hidden}
+.cmd__rail{border-right:1px solid var(--cb);padding:10px 8px;display:flex;flex-direction:column;gap:3px;background:rgba(0,0,0,.22)}
+.cmd__navitem{
+  display:flex;align-items:center;gap:9px;padding:9px 10px;text-align:left;width:100%;
+  font-family:var(--label);font-size:9.5px;letter-spacing:.16em;color:rgba(255,255,255,.44);text-transform:uppercase;
+  border-left:2px solid transparent;transition:color .2s,background .2s,border-color .2s;
+}
+.cmd__navitem svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6;flex:none}
+.cmd__navitem:hover{color:#fff;background:rgba(255,255,255,.04)}
+.cmd__navitem.is-on{color:#fff;border-left-color:var(--red);background:linear-gradient(90deg,rgba(225,6,0,.16),transparent)}
+.cmd__navitem i{
+  margin-left:auto;font-style:normal;font-family:var(--label);font-size:8.5px;letter-spacing:.06em;
+  padding:1px 5px;border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.6);
+}
+.cmd__railfoot{margin-top:auto;padding:10px 6px 4px;border-top:1px solid rgba(255,255,255,.06);font-size:9px;line-height:1.6;color:rgba(255,255,255,.26)}
+.cmd__main{padding:14px;min-width:0;min-height:0;max-height:min(60vh,640px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.cmd__main::-webkit-scrollbar{width:5px}
+.cmd__main::-webkit-scrollbar-thumb{background:rgba(225,6,0,.55)}
+.cmd__viewhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cmd__vtitle{font-family:var(--display);font-size:clamp(18px,2.2vw,25px);line-height:1;text-transform:uppercase;color:#fff;letter-spacing:-.01em}
+.cmd__vsub{font-size:10.5px;line-height:1.6;color:var(--cdim);margin-top:5px}
+
+.gzadm__stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-bottom:16px}
+.gzadm__stat{
+  position:relative;border:1px solid var(--cb);background:linear-gradient(170deg,rgba(255,255,255,.04),rgba(255,255,255,.012));
+  padding:12px;overflow:hidden;transition:border-color .3s,transform .3s var(--ease),background .3s;
+  animation:cmdStat .55s var(--ease) both;
+}
+.gzadm__stat:nth-child(1){animation-delay:.02s}
+.gzadm__stat:nth-child(2){animation-delay:.07s}
+.gzadm__stat:nth-child(3){animation-delay:.12s}
+.gzadm__stat:nth-child(4){animation-delay:.17s}
+.gzadm__stat:nth-child(5){animation-delay:.22s}
+@keyframes cmdStat{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.gzadm__stat:hover{border-color:rgba(225,6,0,.4);transform:translateY(-2px);background:linear-gradient(170deg,rgba(225,6,0,.1),rgba(255,255,255,.012))}
+.gzadm__stat::after{content:"";position:absolute;right:-18px;top:-18px;width:46px;height:46px;border:1px solid rgba(255,255,255,.06);transform:rotate(45deg)}
+.gzadm__stat small{display:block;font-family:var(--label);font-size:8px;letter-spacing:.16em;color:rgba(255,255,255,.4);text-transform:uppercase;position:relative}
+.gzadm__stat b{display:block;font-family:var(--display);font-size:clamp(24px,2.6vw,31px);line-height:1;margin-top:7px;font-weight:400;color:#fff;position:relative}
+.gzadm__stat[data-k="new"] b{color:#ff8f86}
+.gzadm__stat[data-k="new"]{border-color:rgba(225,6,0,.28)}
 .gzadm__stat[data-k="pending"] b{color:#ffd166}
 .gzadm__stat[data-k="approved"] b{color:#6ee7a8}
 .gzadm__stat[data-k="rejected"] b{color:#ff8f86}
-.gzadm__tools{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
-.gzadm__tools input,.gzadm__tools select{
-  background:#0e0e10;color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:2px;
-  font:inherit;font-size:11.5px;padding:8px 9px;min-width:0;
+.gzadm__stat em{position:absolute;right:9px;bottom:7px;font-family:var(--label);font-size:8px;font-style:normal;letter-spacing:.14em;color:rgba(255,255,255,.18)}
+
+.cmd__recent{display:grid;gap:5px}
+.cmdrow{
+  display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;
+  padding:8px 9px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.018);
+  transition:border-color .2s,background .2s;text-align:left;width:100%;
 }
-.gzadm__tools input{flex:1 1 150px}
-.gzadm__tools select{flex:0 1 auto}
-.gzadm__tools input:focus,.gzadm__tools select:focus{outline:none;border-color:rgba(225,6,0,.6)}
+.cmdrow:hover{border-color:rgba(225,6,0,.4);background:rgba(225,6,0,.06)}
+.cmdrow__av{
+  width:30px;height:30px;display:grid;place-items:center;background:rgba(225,6,0,.12);
+  border:1px solid rgba(225,6,0,.3);font-family:var(--label);font-size:10px;color:#fff;letter-spacing:.06em;
+}
+.cmdrow__who b{display:block;font-family:var(--label);font-size:11px;letter-spacing:.07em;color:#fff;font-weight:400;text-transform:uppercase}
+.cmdrow__who span{display:block;font-size:10px;color:rgba(255,255,255,.4);margin-top:1px;overflow-wrap:anywhere}
+.cmdrow__meta{display:flex;align-items:center;gap:8px;flex:none}
+.cmdrow__time{font-size:9px;color:rgba(255,255,255,.32);white-space:nowrap}
+
+.gzadm__tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.gzadm__tools input,.gzadm__tools select{
+  background:#0a0a0c;color:#fff;border:1px solid rgba(255,255,255,.11);border-radius:0;
+  font:inherit;font-size:11px;padding:8px 9px;min-width:0;transition:border-color .2s;
+}
+.gzadm__tools input{flex:1 1 160px}
+.gzadm__tools select{flex:0 1 auto;cursor:pointer}
+.gzadm__tools input:focus,.gzadm__tools select:focus{outline:none;border-color:rgba(225,6,0,.65)}
 .gzadm__tool{
-  padding:8px 11px;border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.7);
-  font-family:var(--label);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  padding:8px 11px;border:1px solid rgba(255,255,255,.13);color:rgba(255,255,255,.62);background:rgba(255,255,255,.02);
+  font-family:var(--label);font-size:9px;letter-spacing:.14em;text-transform:uppercase;
   transition:color .2s,border-color .2s,background .2s;
 }
 .gzadm__tool:hover{color:#fff;border-color:rgba(225,6,0,.6);background:rgba(225,6,0,.12)}
-.gzadm__table{display:grid;gap:6px;max-height:40vh;overflow-y:auto;padding-right:3px;overscroll-behavior:contain}
+.gzadm__count{font-family:var(--label);font-size:9px;letter-spacing:.16em;color:rgba(255,255,255,.32);margin-bottom:8px}
+.gzadm__table{display:grid;gap:5px}
 .gzadm__thead{
-  display:grid;grid-template-columns:1.4fr 1.3fr .8fr .9fr 66px;gap:10px;padding:0 10px 4px;
-  font-family:var(--label);font-size:8.5px;letter-spacing:.16em;color:rgba(255,255,255,.32);text-transform:uppercase;
+  display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr) .8fr .85fr 78px 96px;gap:9px;
+  padding:0 9px 5px;font-family:var(--label);font-size:8px;letter-spacing:.16em;color:rgba(255,255,255,.28);text-transform:uppercase;
 }
 .gzadm__row{
-  border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);padding:10px 10px 11px;
-  transition:border-color .2s,background .2s;
+  border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.018);
+  transition:border-color .2s,background .2s;position:relative;
 }
-.gzadm__row:hover{border-color:rgba(225,6,0,.35);background:rgba(225,6,0,.05)}
-.gzadm__grid{display:grid;grid-template-columns:1.4fr 1.3fr .8fr .9fr 66px;gap:10px;align-items:center}
-.gzadm__who b{display:block;font-family:var(--label);font-size:12px;letter-spacing:.08em;color:#fff;font-weight:400}
-.gzadm__who span{display:block;font-size:10.5px;color:rgba(255,255,255,.45);margin-top:2px;overflow-wrap:anywhere}
-.gzadm__mail{font-size:10.5px;color:rgba(255,255,255,.6);overflow-wrap:anywhere}
-.gzadm__cat{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45)}
-.gzadm__date{font-family:var(--label);font-size:9.5px;letter-spacing:.08em;color:rgba(255,255,255,.45)}
+.gzadm__row:hover{border-color:rgba(225,6,0,.38);background:rgba(225,6,0,.05)}
+.gzadm__row.is-unread{background:rgba(225,6,0,.05)}
+.gzadm__row.is-unread::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:2px;background:var(--red-hot)}
+.gzadm__row.is-fresh{animation:cmdFresh 3.2s var(--ease)}
+@keyframes cmdFresh{0%,100%{box-shadow:0 0 0 0 rgba(225,6,0,0)}25%{box-shadow:0 0 0 2px rgba(225,6,0,.5)}}
+.gzadm__grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr) .8fr .85fr 78px 96px;gap:9px;align-items:center;padding:9px}
+.gzadm__who{min-width:0}
+.gzadm__who b{display:block;font-family:var(--label);font-size:11.5px;letter-spacing:.06em;color:#fff;font-weight:400;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gzadm__who span{display:block;font-size:10px;color:rgba(255,255,255,.42);margin-top:2px;overflow-wrap:anywhere}
+.gzadm__mail{font-size:10px;color:rgba(255,255,255,.55);overflow-wrap:anywhere;min-width:0}
+.gzadm__cat{font-family:var(--label);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.42)}
+.gzadm__date{font-family:var(--label);font-size:9px;letter-spacing:.06em;color:rgba(255,255,255,.42)}
 .gzadm__badge{
   display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border:1px solid rgba(255,255,255,.16);
-  font-family:var(--label);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.6);
+  font-family:var(--label);font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.6);white-space:nowrap;
 }
-.gzadm__badge[data-s="pending"]{border-color:rgba(255,209,102,.5);color:#ffd166}
-.gzadm__badge[data-s="approved"]{border-color:rgba(110,231,168,.5);color:#6ee7a8}
-.gzadm__badge[data-s="rejected"]{border-color:rgba(255,60,40,.55);color:#ff8f86}
-.gzadm__new{display:inline-block;margin-left:5px;width:5px;height:5px;border-radius:50%;background:var(--red-hot);vertical-align:middle}
-.gzadm__acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,.06)}
+.gzadm__badge[data-s="pending"]{border-color:rgba(255,209,102,.5);color:#ffd166;background:rgba(255,209,102,.07)}
+.gzadm__badge[data-s="approved"]{border-color:rgba(110,231,168,.5);color:#6ee7a8;background:rgba(110,231,168,.07)}
+.gzadm__badge[data-s="rejected"]{border-color:rgba(255,60,40,.55);color:#ff8f86;background:rgba(255,60,40,.08)}
+.gzadm__new{display:inline-block;margin-left:5px;width:5px;height:5px;border-radius:50%;background:var(--red-hot);vertical-align:middle;box-shadow:0 0 7px rgba(255,32,32,.9)}
+.gzadm__acts{display:flex;flex-wrap:wrap;gap:4px;padding:0 9px 9px}
 .gzadm__act{
-  padding:5px 8px;border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.62);
-  font-family:var(--label);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;transition:.2s;
+  padding:5px 8px;border:1px solid rgba(255,255,255,.13);color:rgba(255,255,255,.58);background:transparent;
+  font-family:var(--label);font-size:8px;letter-spacing:.12em;text-transform:uppercase;transition:.2s;white-space:nowrap;
 }
-.gzadm__act:hover{color:#fff;border-color:rgba(255,255,255,.4)}
-.gzadm__act[data-act="approved"]:hover{color:#6ee7a8;border-color:rgba(110,231,168,.6);background:rgba(110,231,168,.1)}
-.gzadm__act[data-act="rejected"]:hover,.gzadm__act[data-act="delete"]:hover{color:#ff8f86;border-color:rgba(255,60,40,.6);background:rgba(225,6,0,.14)}
-.gzadm__pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}
-.gzadm__pager span{font-family:var(--label);font-size:9.5px;letter-spacing:.16em;color:rgba(255,255,255,.4)}
-.gzadm__pager button{padding:6px 11px;border:1px solid rgba(255,255,255,.14);font-family:var(--label);font-size:9.5px;letter-spacing:.14em;color:rgba(255,255,255,.65);text-transform:uppercase}
-.gzadm__pager button:disabled{opacity:.3;pointer-events:none}
-.gzadm__pager button:hover{color:#fff;border-color:rgba(225,6,0,.6)}
+.gzadm__act:hover{color:#fff;border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.06)}
+.gzadm__act[data-act="approved"]:hover,[data-detail-act="approved"]:hover{color:#6ee7a8;border-color:rgba(110,231,168,.6);background:rgba(110,231,168,.1)}
+.gzadm__act[data-act="rejected"]:hover,[data-detail-act="rejected"]:hover,.gzadm__act[data-act="delete"]:hover,[data-detail-act="delete"]:hover{color:#ff8f86;border-color:rgba(255,60,40,.6);background:rgba(225,6,0,.14)}
+.gzadm__pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.gzadm__pager span{font-family:var(--label);font-size:9px;letter-spacing:.16em;color:rgba(255,255,255,.36)}
+.gzadm__pager button{padding:6px 11px;border:1px solid rgba(255,255,255,.13);font-family:var(--label);font-size:9px;letter-spacing:.14em;color:rgba(255,255,255,.62);text-transform:uppercase}
+.gzadm__pager button:disabled{opacity:.28;pointer-events:none}
+.gzadm__pager button:hover{color:#fff;border-color:rgba(225,6,0,.6);background:rgba(225,6,0,.1)}
 
-/* admin · application detail dialog */
-.pzdlg{position:fixed;inset:0;z-index:9760;display:grid;place-items:center;padding:clamp(10px,4vw,36px)}
-.pzdlg__veil{position:absolute;inset:0;background:rgba(3,3,3,.82);backdrop-filter:blur(6px)}
+.notihist{display:grid;gap:5px}
+.notihist .noti{border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.018)}
+.notihist .noti.is-unread{border-color:rgba(225,6,0,.32)}
+.notihist__act{display:flex;gap:6px;margin-top:7px}
+.notihist__act button{
+  font-family:var(--label);font-size:8px;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,.14);padding:4px 7px;color:rgba(255,255,255,.55);
+}
+.notihist__act button:hover{color:#fff;border-color:rgba(225,6,0,.55);background:rgba(225,6,0,.12)}
+.cmd__soundrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 11px;border:1px solid var(--cb);margin-bottom:12px;background:rgba(255,255,255,.018)}
+.cmd__soundrow span{font-size:10.5px;color:var(--cdim);line-height:1.6}
+.cmd__soundrow b{display:block;font-family:var(--label);font-size:10px;letter-spacing:.16em;color:#fff;font-weight:400;text-transform:uppercase;margin-bottom:2px}
+.cmdswitch{position:relative;width:38px;height:20px;border:1px solid rgba(255,255,255,.18);background:#141418;flex:none;transition:background .25s,border-color .25s}
+.cmdswitch::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;background:rgba(255,255,255,.5);transition:transform .25s var(--ease),background .25s}
+.cmdswitch[aria-pressed="true"]{background:rgba(225,6,0,.85);border-color:var(--red-hot)}
+.cmdswitch[aria-pressed="true"]::after{transform:translateX(18px);background:#fff}
+
+.cmd__toast{
+  position:absolute;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:20;
+  display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);
+  padding:11px 14px;border:1px solid rgba(225,6,0,.6);background:#120b0b;
+  box-shadow:0 24px 60px rgba(0,0,0,.8);transition:opacity .3s,transform .35s var(--ease);
+}
+.cmd__toast.is-on{opacity:1;transform:translate(-50%,0)}
+.cmd__toast i{width:6px;height:6px;border-radius:50%;background:var(--red-hot);box-shadow:0 0 9px var(--red-hot);flex:none}
+.cmd__toast span{font-size:11px;line-height:1.5;color:#fff}
+.cmd__toast span b{font-family:var(--label);letter-spacing:.1em;font-weight:400;color:#fff}
+.cmd__denied{border:1px solid rgba(225,6,0,.4);background:rgba(225,6,0,.07);padding:16px;font-size:11.5px;line-height:1.7;color:#ffb3ad}
+.gzempty{font-size:11.5px;line-height:1.7;color:rgba(255,255,255,.34);border:1px dashed rgba(255,255,255,.12);padding:20px;text-align:center}
+
+/* admin · application drawer */
+.pzdlg{position:fixed;inset:0;z-index:9760;display:flex;justify-content:flex-end}
+.pzdlg[hidden]{display:none!important}
+.pzdlg__veil{position:absolute;inset:0;background:rgba(3,3,4,.78);backdrop-filter:blur(7px);opacity:0;transition:opacity .3s}
+.pzdlg.is-open .pzdlg__veil{opacity:1}
 .pzdlg__box{
-  position:relative;width:100%;max-width:min(680px,100%);max-height:86vh;overflow-y:auto;
-  background:linear-gradient(180deg,#0d0a0a,#070606);border:1px solid rgba(255,255,255,.12);
-  padding:clamp(20px,3vw,32px);box-shadow:0 50px 120px rgba(0,0,0,.8);overscroll-behavior:contain;
+  position:relative;width:min(560px,100%);height:100%;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#0d0d10,#08080a);border-left:1px solid rgba(255,255,255,.12);
+  box-shadow:-40px 0 120px rgba(0,0,0,.8);transform:translateX(102%);transition:transform .38s var(--ease);
+  overscroll-behavior:contain;
 }
-.pzdlg__x{
-  position:absolute;top:12px;right:12px;width:34px;height:34px;display:grid;place-items:center;
-  border:1px solid rgba(255,255,255,.16);color:#fff;
-}
-.pzdlg__x svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+.pzdlg.is-open .pzdlg__box{transform:none}
+.pzdlg__box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--red),transparent 55%)}
+.pzdlg__bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08);flex:none}
+.pzdlg__barlabel{font-family:var(--label);font-size:9px;letter-spacing:.26em;color:var(--pzrh);text-transform:uppercase}
+.pzdlg__x{width:32px;height:32px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);color:#fff;flex:none}
+.pzdlg__x svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
 .pzdlg__x:hover{border-color:var(--red);background:rgba(225,6,0,.18)}
-.pzdlg__eyebrow{font-family:var(--label);font-size:9.5px;letter-spacing:.24em;color:var(--red-hot);text-transform:uppercase}
-.pzdlg__title{font-family:var(--display);text-transform:uppercase;font-size:clamp(24px,3.4vw,38px);line-height:.95;margin-top:8px;letter-spacing:-.01em;padding-right:40px}
-.pzdlg__meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;align-items:center}
-.pzdlg__dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin-top:20px;border-top:1px solid rgba(255,255,255,.1);padding-top:16px}
-.pzdlg__dl dt{font-family:var(--label);font-size:9.5px;letter-spacing:.18em;color:rgba(255,255,255,.4);text-transform:uppercase;padding-top:2px}
-.pzdlg__dl dd{font-size:13px;color:#fff;overflow-wrap:anywhere;word-break:break-word}
+.pzdlg__body{padding:clamp(18px,2.6vw,26px);overflow-y:auto;flex:1;scrollbar-width:thin}
+.pzdlg__title{font-family:var(--display);text-transform:uppercase;font-size:clamp(26px,4vw,40px);line-height:.94;letter-spacing:-.015em;margin-top:8px}
+.pzdlg__meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.pzdlg__dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 18px;margin-top:22px;border-top:1px solid rgba(255,255,255,.09);padding-top:16px}
+.pzdlg__dl dt{font-family:var(--label);font-size:9px;letter-spacing:.18em;color:rgba(255,255,255,.36);text-transform:uppercase;padding-top:2px}
+.pzdlg__dl dd{font-size:12.5px;color:#fff;overflow-wrap:anywhere;word-break:break-word;line-height:1.5}
 .pzdlg__dl dd a{color:#ff8f86;border-bottom:1px solid rgba(255,60,40,.35)}
 .pzdlg__dl dd a:hover{color:#fff}
-.pzdlg__prop{
-  margin-top:18px;border-left:2px solid var(--red);background:rgba(255,255,255,.03);padding:14px 16px;
-  font-size:13px;line-height:1.8;color:rgba(255,255,255,.78);white-space:pre-wrap;overflow-wrap:anywhere;
-}
-.pzdlg__acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
-.pzdlg__acts .gzadm__act{padding:8px 12px;font-size:9.5px}
+.pzdlg__prop{margin-top:20px;border-left:2px solid var(--red);background:rgba(255,255,255,.028);padding:14px 16px;font-size:12.5px;line-height:1.8;color:rgba(255,255,255,.78);white-space:pre-wrap;overflow-wrap:anywhere}
+.pzdlg__acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09)}
+.pzdlg__acts .gzadm__act{padding:8px 12px;font-size:9px}
+.pzdlg__acts a.gzadm__act{display:inline-flex;align-items:center}
 
-@media (max-width:1100px){
-  .pz__cats{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:900px){
-  .pz__apply{grid-template-columns:1fr}
-  .gzadm__stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* responsive */
+@media (max-width:1180px){
+  .gzadm__stats{grid-template-columns:repeat(3,minmax(0,1fr))}
   .gzadm__thead{display:none}
-  .gzadm__grid{grid-template-columns:1fr 1fr;row-gap:8px}
-  .gzadm__who{grid-column:1/-1}
-  .gzadm__mail{grid-column:1/-1}
+  .gzadm__grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1.1fr) .8fr;row-gap:7px}
+  .gzadm__acts{padding:0 9px 9px}
+}
+@media (max-width:1024px){
+  .pz__hero{grid-template-columns:1fr;align-items:start;min-height:0}
+  .pzbrief{max-width:520px}
+  .pz__apply{grid-template-columns:1fr}
+  .pz__sectionnote{text-align:left}
+  .cmd__body{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .cmd__rail{flex-direction:row;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid var(--cb);padding:8px;gap:4px;scrollbar-width:none}
+  .cmd__rail::-webkit-scrollbar{display:none}
+  .cmd__navitem{width:auto;white-space:nowrap;border-left:0;border-bottom:2px solid transparent;padding:8px 9px;font-size:9px;letter-spacing:.12em;gap:7px}
+  .cmd__rail{mask-image:linear-gradient(90deg,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent)}
+  .cmd__navitem.is-on{border-left-color:transparent;border-bottom-color:var(--red);background:rgba(225,6,0,.1)}
+  .cmd__railfoot{display:none}
+}
+@media (max-width:820px){
+  .pzcatgrid{grid-template-columns:1fr}
+  .pzcat{grid-template-columns:44px minmax(0,1fr)}
+  .pzcat__icon{width:44px;height:44px}
+  .gzadm__grid{grid-template-columns:1fr 1fr}
+  .gzadm__who,.gzadm__mail{grid-column:1/-1}
+  .cmd__main{max-height:none}
 }
 @media (max-width:640px){
-  .pz__cats{grid-template-columns:1fr}
-  .pzcat{min-height:0}
-  .pz__bar{padding:12px 16px}
-  .pz__mail{display:none}
-  .pz__title{font-size:clamp(34px,10vw,54px)}
-  .pz__hero{padding:40px 18px 34px}
-  .pz__apply{padding:36px 18px}
-  .pz__foot{padding:22px 18px 28px}
+  .pz__bar{padding:11px 16px;gap:10px}
+  .pz__desk,.pz__mail{display:none}
+  .pz__close{padding:9px 12px;font-size:10px}
+  .pz__brand b{font-size:15px}
+  .pz__hero{padding:36px 18px 34px;gap:28px}
+  .pz__herohead{flex-direction:column;align-items:flex-start;gap:10px}
+  .pz__herohead .eyebrow{font-size:9.5px;letter-spacing:.17em;gap:10px}
+  .pz__state{font-size:8.5px;letter-spacing:.18em;padding:4px 8px}
+  .pz__title{font-size:clamp(38px,12vw,64px)}
+  .pz__sub{font-size:13.5px}
+  .pz__cta{gap:14px}
+  .pzbtn{width:100%;justify-content:space-between;padding:17px 20px;font-size:14px}
+  .pz__mailcta{border-left:0;padding-left:0}
+  .pz__meta{gap:8px 18px}
+  .pz__meta li{font-size:9px;letter-spacing:.14em}
+  .pz__cats,.pz__apply{padding-left:18px;padding-right:18px}
+  .pzportal__form{padding:16px}
+  .pzportal__head{padding:16px}
+  .pz__foot{padding:22px 18px 30px;font-size:9px;gap:10px}
+  .pzdlg__box{width:100%}
+  .pzdlg__dl{grid-template-columns:1fr;gap:3px}
+  .pzdlg__dl dt{margin-top:9px}
+  .cmd__bar{padding:10px}
+  .cmd__main{padding:10px}
+  .gzadm__stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gzadm__tools input{flex:1 1 100%}
-  .gzadm__table{max-height:none}
-  .pzdlg__dl{grid-template-columns:1fr;gap:2px}
-  .pzdlg__dl dt{margin-top:10px}
+  .cmd__pop{right:-44px;width:min(320px,88vw)}
+  .cmdrow{grid-template-columns:26px minmax(0,1fr)}
+  .cmdrow__meta{grid-column:2;justify-content:flex-start}
+  .gzadm__stat b{font-size:26px}
+  .gzmodal__box.is-admin{padding:14px;height:92vh;max-height:92vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .pz__fx{display:none}
+  .pz__glow{animation:none}
+  .pzl__i{transform:none}
+  .pzcat{opacity:1;transform:none}
 }
 
 /* ---------- 12 · responsive ---------- */
@@ -6062,7 +6483,7 @@ body.auth-gate #castleStage{opacity:0!important;pointer-events:none!important}
       <div class="gzmodal__head">
         <p class="gzmodal__eyebrow">KEEPER OF THE GATE</p>
         <h3 class="gzmodal__title">Admin panel</h3>
-        <p class="gzmodal__sub">Every transmission, newest first. Deleting removes it from the public wall for good.</p>
+        <p class="gzmodal__sub">Feedback moderation and private partnership applications. Everything here is visible only to the verified administrator account.</p>
       </div>
       <div class="agmsg" id="gzAdminAlert" role="alert" aria-live="polite" hidden></div>
       <div class="gzadm__tabs" role="tablist" aria-label="Admin sections">
@@ -6078,42 +6499,150 @@ body.auth-gate #castleStage{opacity:0!important;pointer-events:none!important}
       <button class="agbtn agbtn--ghost agbtn--sm" id="gzAdminMore" type="button" hidden><span class="agbtn__spin" aria-hidden="true"></span><span>Load more</span></button>
       </div>
 
-      <div id="gzAdmPartners" role="tabpanel" hidden>
-        <div class="agmsg" id="gzPartnerAlert" role="alert" aria-live="polite" hidden></div>
-        <div class="gzadm__stats" id="gzPartnerStats">
-          <div class="gzadm__stat" data-k="total"><small>Total applications</small><b id="pzStatTotal">0</b></div>
-          <div class="gzadm__stat" data-k="pending"><small>Pending</small><b id="pzStatPending">0</b></div>
-          <div class="gzadm__stat" data-k="approved"><small>Approved</small><b id="pzStatApproved">0</b></div>
-          <div class="gzadm__stat" data-k="rejected"><small>Rejected</small><b id="pzStatRejected">0</b></div>
-        </div>
-        <div class="gzadm__tools">
-          <input id="gzPartnerSearch" type="search" placeholder="Search applicant or company…" autocomplete="off" aria-label="Search applications" />
-          <select id="gzPartnerStatus" aria-label="Filter by status">
-            <option value="all">All statuses</option>
-            <option value="pending">Pending</option>
-            <option value="approved">Approved</option>
-            <option value="rejected">Rejected</option>
-          </select>
-          <select id="gzPartnerCat" aria-label="Filter by category">
-            <option value="all">All categories</option>
-            <option value="brand">Brand sponsorship</option>
-            <option value="creator">Creator collaboration</option>
-            <option value="promotion">Promotional partnership</option>
-            <option value="business">Business partnership</option>
-          </select>
-          <select id="gzPartnerSort" aria-label="Sort applications">
-            <option value="new">Newest first</option>
-            <option value="old">Oldest first</option>
-          </select>
-          <button class="gzadm__tool" id="gzPartnerRefresh" type="button">Refresh</button>
-          <button class="gzadm__tool" id="gzPartnerExport" type="button">Export CSV</button>
-        </div>
-        <div class="gzadm__count" id="gzPartnerCount">0 SHOWN</div>
-        <div class="gzadm__table" id="gzPartnerList"></div>
-        <div class="gzadm__pager">
-          <button id="gzPartnerPrev" type="button">Prev</button>
-          <span id="gzPartnerPage">Page 1</span>
-          <button id="gzPartnerNext" type="button">Next</button>
+            <div id="gzAdmPartners" role="tabpanel" hidden>
+        <div class="cmd" id="pzCmd">
+          <header class="cmd__bar">
+            <div class="cmd__id">
+              <span class="cmd__dot" id="pzLiveDot" aria-hidden="true"></span>
+              <div>
+                <b>Partnership command</b>
+                <small id="pzLastUpdated">Not synced yet</small>
+              </div>
+            </div>
+            <div class="cmd__baracts">
+              <button class="cmd__icon" id="pzSoundBtn" type="button" aria-pressed="false" title="Notification sound on or off">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/></svg>
+                <span class="cmd__sndstate" id="pzSoundState">OFF</span>
+              </button>
+              <div class="cmd__bellwrap">
+                <button class="cmd__icon cmd__bell" id="pzBell" type="button" aria-expanded="false" aria-controls="pzNotifPanel" title="New partnership applications">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 4.5-2 6-2 6h16s-2-1.5-2-6Z"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>
+                  <span class="cmd__badge" id="pzBellBadge" hidden>0</span>
+                </button>
+                <div class="cmd__pop" id="pzNotifPanel" hidden>
+                  <div class="cmd__pophead">
+                    <b>Notifications</b>
+                    <button type="button" id="pzNotifMarkAll">Mark all read</button>
+                  </div>
+                  <div class="cmd__poplist" id="pzNotifList"></div>
+                  <button class="cmd__popfoot" type="button" data-pzview-go="notifs">View notification history</button>
+                </div>
+              </div>
+              <button class="cmd__icon" id="gzPartnerRefresh" type="button" title="Refresh applications">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+              </button>
+              <button class="cmd__icon" id="gzPartnerExport" type="button" title="Export CSV">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M8 10l4 4 4-4M4 19h16"/></svg>
+              </button>
+            </div>
+          </header>
+
+          <div class="cmd__body">
+            <nav class="cmd__rail" aria-label="Partnership dashboard sections">
+              <button class="cmd__navitem is-on" type="button" data-pzview="overview" aria-selected="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 12h7v8h-7zM4 15h7v5H4z"/></svg>
+                Overview
+              </button>
+              <button class="cmd__navitem" type="button" data-pzview="apps" aria-selected="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                Applications <i id="pzRailCount">0</i>
+              </button>
+              <button class="cmd__navitem" type="button" data-pzview="notifs" aria-selected="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 4.5-2 6-2 6h16s-2-1.5-2-6Z"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>
+                Notifications <i id="pzRailUnread" hidden>0</i>
+              </button>
+              <div class="cmd__railfoot">
+                New applications raise a notification while this dashboard is open. Everything else is stored in the partnership database.
+              </div>
+            </nav>
+
+            <div class="cmd__main" id="pzCmdMain">
+              <div class="agmsg" id="gzPartnerAlert" role="alert" aria-live="polite" hidden></div>
+              <div class="cmd__denied" id="pzDenied" hidden>Access denied. Only the GEN Z GAMER administrator account can read partnership applications.</div>
+
+              <section data-pzpanel="overview">
+                <div class="cmd__viewhead">
+                  <div>
+                    <h4 class="cmd__vtitle">Overview</h4>
+                    <p class="cmd__vsub">Real numbers from the partnership database &mdash; nothing simulated.</p>
+                  </div>
+                  <span class="gzadm__pager" style="margin:0"><span id="pzSyncedAt" style="border:0">—</span></span>
+                </div>
+
+                <div class="gzadm__stats" id="gzPartnerStats">
+                  <div class="gzadm__stat" data-k="total"><small>Total applications</small><b id="pzStatTotal">0</b><em>ALL</em></div>
+                  <div class="gzadm__stat" data-k="new"><small>New applications</small><b id="pzStatNew">0</b><em>UNREAD</em></div>
+                  <div class="gzadm__stat" data-k="pending"><small>Pending</small><b id="pzStatPending">0</b><em>OPEN</em></div>
+                  <div class="gzadm__stat" data-k="approved"><small>Approved</small><b id="pzStatApproved">0</b><em>YES</em></div>
+                  <div class="gzadm__stat" data-k="rejected"><small>Rejected</small><b id="pzStatRejected">0</b><em>NO</em></div>
+                </div>
+
+                <div class="cmd__viewhead" style="margin-top:4px">
+                  <div>
+                    <h4 class="cmd__vtitle" style="font-size:16px">Recent applications</h4>
+                    <p class="cmd__vsub">Newest five. Open one to review the full proposal.</p>
+                  </div>
+                  <button class="gzadm__tool" type="button" data-pzview-go="apps">Open full list</button>
+                </div>
+                <div class="cmd__recent" id="pzRecentList"></div>
+              </section>
+
+              <section data-pzpanel="apps" hidden>
+                <div class="cmd__viewhead">
+                  <div>
+                    <h4 class="cmd__vtitle">Applications</h4>
+                    <p class="cmd__vsub">Search, filter and moderate every enquiry.</p>
+                  </div>
+                  <span class="gzadm__pager" style="margin:0"><span id="pzSortHint" style="border:0">NEWEST FIRST</span></span>
+                </div>
+                <div class="gzadm__tools">
+                  <input id="gzPartnerSearch" type="search" placeholder="Search applicant, company or email…" autocomplete="off" aria-label="Search applications" />
+                  <select id="gzPartnerStatus" aria-label="Filter by status">
+                    <option value="all">All statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="rejected">Rejected</option>
+                  </select>
+                  <select id="gzPartnerCat" aria-label="Filter by category">
+                    <option value="all">All categories</option>
+                    <option value="brand">Brand sponsorship</option>
+                    <option value="creator">Creator collaboration</option>
+                    <option value="promotion">Promotional partnership</option>
+                    <option value="business">Business partnership</option>
+                  </select>
+                  <select id="gzPartnerSort" aria-label="Sort applications">
+                    <option value="new">Newest first</option>
+                    <option value="old">Oldest first</option>
+                  </select>
+                </div>
+                <div class="gzadm__count" id="gzPartnerCount">0 SHOWN</div>
+                <div class="gzadm__table" id="gzPartnerList"></div>
+                <div class="gzadm__pager">
+                  <button id="gzPartnerPrev" type="button">Prev</button>
+                  <span id="gzPartnerPage">Page 1</span>
+                  <button id="gzPartnerNext" type="button">Next</button>
+                </div>
+              </section>
+
+              <section data-pzpanel="notifs" hidden>
+                <div class="cmd__viewhead">
+                  <div>
+                    <h4 class="cmd__vtitle">Notifications</h4>
+                    <p class="cmd__vsub">Every application, newest first. Unread entries stay highlighted until you mark them read.</p>
+                  </div>
+                  <button class="gzadm__tool" type="button" id="pzHistMarkAll">Mark all as read</button>
+                </div>
+                <div class="cmd__soundrow">
+                  <span><b>Notification sound</b>Plays a short chime when a new application arrives while this dashboard is open. Off by default.</span>
+                  <button class="cmdswitch" type="button" id="pzSoundSwitch" role="switch" aria-pressed="false" aria-label="Notification sound"></button>
+                </div>
+                <div class="notihist" id="pzNotifHistory"></div>
+              </section>
+
+
+              <div class="cmd__toast" id="pzToast" role="status" aria-live="polite"><i aria-hidden="true"></i><span id="pzToastText"></span></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -6148,6 +6677,7 @@ body.auth-gate #castleStage{opacity:0!important;pointer-events:none!important}
         <span><b>GEN Z GAMER</b><small>PARTNERSHIPS</small></span>
       </a>
       <div class="pz__barright">
+        <span class="pz__desk">BUSINESS &amp; COLLABORATION DESK</span>
         <a class="pz__mail" href="mailto:genzgamer016@gmail.com">GENZGAMER016@GMAIL.COM</a>
         <button class="pz__close" id="pzClose" type="button" data-pz-close aria-label="Close partnerships">
           CLOSE
@@ -6157,10 +6687,35 @@ body.auth-gate #castleStage{opacity:0!important;pointer-events:none!important}
     </div>
 
     <header class="pz__hero">
+      <canvas class="pz__fx" id="pzFx" aria-hidden="true"></canvas>
+      <div class="pz__gridlines" aria-hidden="true"></div>
+      <div class="pz__glow" aria-hidden="true"></div>
+
       <div class="pz__heroinner">
-        <p class="eyebrow"><b>09</b> / PARTNERSHIPS &amp; BUSINESS ENQUIRIES</p>
-        <h2 class="pz__title" id="pzTitle">LET'S BUILD<br /><em>SOMETHING TOGETHER</em></h2>
-        <p class="pz__sub">We're always open to exciting partnerships, creative collaborations and new opportunities. <b>Let's work together and create something amazing.</b></p>
+        <div class="pz__herohead">
+          <p class="eyebrow"><b>09</b> / PARTNERSHIPS &amp; BUSINESS ENQUIRIES</p>
+          <span class="pz__state"><i aria-hidden="true"></i>OPEN FOR COLLABORATIONS</span>
+        </div>
+
+        <h2 class="pz__title" id="pzTitle">
+          <span class="pzl"><span class="pzl__i">LET'S BUILD</span></span>
+          <span class="pzl"><span class="pzl__i pzl__i--red">SOMETHING</span></span>
+          <span class="pzl"><span class="pzl__i pzl__i--out">BIGGER.</span></span>
+        </h2>
+
+        <p class="pz__sub">Great partnerships create extraordinary opportunities. <b>Let's collaborate, innovate and grow together.</b></p>
+
+        <div class="pz__cta">
+          <button class="pzbtn" id="pzStart" type="button" data-pz-scroll="pzApply">
+            START A PARTNERSHIP
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+          </button>
+          <a class="pz__mailcta" href="mailto:genzgamer016@gmail.com">
+            OR WRITE TO THE DESK
+            <b>genzgamer016@gmail.com</b>
+          </a>
+        </div>
+
         <ul class="pz__meta">
           <li><i aria-hidden="true"></i>BRANDS &amp; COMPANIES</li>
           <li><i aria-hidden="true"></i>CREATORS &amp; VTUBERS</li>
@@ -6168,29 +6723,92 @@ body.auth-gate #castleStage{opacity:0!important;pointer-events:none!important}
           <li><i aria-hidden="true"></i>INDIA &middot; WORLDWIDE</li>
         </ul>
       </div>
+
+      <aside class="pzbrief" aria-label="Partnership brief">
+        <div class="pzbrief__top">
+          <span class="pzbrief__tag">PARTNERSHIP BRIEF</span>
+          <span class="pzbrief__live"><i aria-hidden="true"></i>ACCEPTING</span>
+        </div>
+        <ul class="pzbrief__rows">
+          <li><small>RESPONSE WINDOW</small><b>3&ndash;5 working days</b></li>
+          <li><small>REGION</small><b>India &middot; Worldwide</b></li>
+          <li><small>FORMATS</small><b>Streams &middot; Videos &middot; Events</b></li>
+          <li><small>OFFICIAL INBOX</small><a href="mailto:genzgamer016@gmail.com">genzgamer016@gmail.com</a></li>
+        </ul>
+        <p class="pzbrief__foot">Every enquiry is reviewed privately by the channel owner. Nothing you send is published anywhere.</p>
+      </aside>
     </header>
 
     <section class="pz__cats" aria-label="Partnership categories">
-      <article class="pzcat" data-reveal>
-        <p class="pzcat__n">01 / SPONSORSHIP</p>
-        <h3 class="pzcat__t">Brand<br />Sponsorships</h3>
-        <p class="pzcat__d">Sponsored streams, dedicated videos and product features built around your brand, integrated honestly into the content.</p>
-      </article>
-      <article class="pzcat" data-reveal>
-        <p class="pzcat__n">02 / COLLAB</p>
-        <h3 class="pzcat__t">Creator<br />Collaborations</h3>
-        <p class="pzcat__d">Co-streams, guest appearances, shared videos and events with other creators, VTubers and gaming channels.</p>
-      </article>
-      <article class="pzcat" data-reveal>
-        <p class="pzcat__n">03 / PROMOTION</p>
-        <h3 class="pzcat__t">Promotional<br />Partnerships</h3>
-        <p class="pzcat__d">Launch campaigns, giveaway pushes and short-form promotion across YouTube, Instagram, Threads and the army.</p>
-      </article>
-      <article class="pzcat" data-reveal>
-        <p class="pzcat__n">04 / BUSINESS</p>
-        <h3 class="pzcat__t">Business<br />Partnerships</h3>
-        <p class="pzcat__d">Longer-term work with studios, esports organisations, apps and platforms: ambassadorships, events and content deals.</p>
-      </article>
+      <div class="pz__sectionhead">
+        <div>
+          <p class="eyebrow"><b>FOUR</b> / WAYS TO WORK TOGETHER</p>
+          <h3 class="pz__h2">CHOOSE YOUR <em>LANE</em></h3>
+        </div>
+        <p class="pz__sectionnote">Pick the closest fit &mdash; the form below will pre-select it for you. Not sure? Choose the one that sounds right and explain the rest in your proposal.</p>
+      </div>
+
+      <div class="pzcatgrid">
+        <article class="pzcat" data-pz-cat="brand" tabindex="0" role="button" aria-label="Start a brand sponsorship application">
+          <div class="pzcat__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 8.5V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2.5a2.5 2.5 0 0 0 0 5V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5.5a2.5 2.5 0 0 0 0-5Z"/><path d="M13 5v14" stroke-dasharray="2 2.6"/></svg>
+          </div>
+          <div class="pzcat__body">
+            <p class="pzcat__n">01 / SPONSORSHIP</p>
+            <h4 class="pzcat__t">Brand<br />Sponsorships</h4>
+            <p class="pzcat__d">Sponsored streams, dedicated videos and product features built around your brand, integrated honestly into the content.</p>
+            <div class="pzcat__foot">
+              <div class="pzcat__tags"><span>STREAMS</span><span>VIDEOS</span><span>INTEGRATIONS</span></div>
+              <span class="pzcat__go">APPLY<svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="pzcat" data-pz-cat="creator" tabindex="0" role="button" aria-label="Start a creator collaboration application">
+          <div class="pzcat__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg>
+          </div>
+          <div class="pzcat__body">
+            <p class="pzcat__n">02 / COLLAB</p>
+            <h4 class="pzcat__t">Creator<br />Collaborations</h4>
+            <p class="pzcat__d">Co-streams, guest appearances, shared videos and events with other creators, VTubers and gaming channels.</p>
+            <div class="pzcat__foot">
+              <div class="pzcat__tags"><span>CO-STREAMS</span><span>GUESTING</span><span>EVENTS</span></div>
+              <span class="pzcat__go">APPLY<svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="pzcat" data-pz-cat="promotion" tabindex="0" role="button" aria-label="Start a promotional partnership application">
+          <div class="pzcat__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M14 8.5a5 5 0 0 1 0 7M17 5.5a9 9 0 0 1 0 13"/></svg>
+          </div>
+          <div class="pzcat__body">
+            <p class="pzcat__n">03 / PROMOTION</p>
+            <h4 class="pzcat__t">Promotional<br />Partnerships</h4>
+            <p class="pzcat__d">Launch campaigns, giveaway pushes and short-form promotion across YouTube, Instagram, Threads and the army.</p>
+            <div class="pzcat__foot">
+              <div class="pzcat__tags"><span>LAUNCHES</span><span>GIVEAWAYS</span><span>SHORT-FORM</span></div>
+              <span class="pzcat__go">APPLY<svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="pzcat" data-pz-cat="business" tabindex="0" role="button" aria-label="Start a business partnership application">
+          <div class="pzcat__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V6l7-3 7 3v15"/><path d="M9 10h2M13 10h2M9 14h2M13 14h2M9 18h6"/></svg>
+          </div>
+          <div class="pzcat__body">
+            <p class="pzcat__n">04 / BUSINESS</p>
+            <h4 class="pzcat__t">Business<br />Partnerships</h4>
+            <p class="pzcat__d">Longer-term work with studios, esports organisations, apps and platforms: ambassadorships, events and content deals.</p>
+            <div class="pzcat__foot">
+              <div class="pzcat__tags"><span>AMBASSADORS</span><span>STUDIOS</span><span>PLATFORMS</span></div>
+              <span class="pzcat__go">APPLY<svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="pz__apply" id="pzApply">
@@ -6200,10 +6818,10 @@ body.auth-gate #castleStage{opacity:0!important;pointer-events:none!important}
           <h3 class="pz__h2" style="margin-top:16px">MAKE THE<br /><em>FIRST MOVE</em></h3>
           <p class="pz__lead" style="margin-top:16px">One short form is all it takes. Applications go straight to the GEN Z GAMER desk and are reviewed by the channel owner &mdash; never posted publicly.</p>
         </div>
-        <ul class="pz__list">
-          <li><i>01</i><span>Send your proposal, timeline and budget range.</span></li>
-          <li><i>02</i><span>We review it and reply from the official business inbox.</span></li>
-          <li><i>03</i><span>If it fits, we lock the concept, dates and deliverables.</span></li>
+        <ul class="pzsteps">
+          <li><i>01</i><div><b>Send the brief</b><span>Proposal, timeline and the budget range you have in mind.</span></div></li>
+          <li><i>02</i><div><b>We review it</b><span>The desk reads every application and replies from the official inbox.</span></div></li>
+          <li><i>03</i><div><b>Lock the concept</b><span>If it fits, we agree the idea, dates and deliverables, then build it.</span></div></li>
         </ul>
         <a class="pzmail" href="mailto:genzgamer016@gmail.com">
           <span>
@@ -6215,64 +6833,101 @@ body.auth-gate #castleStage{opacity:0!important;pointer-events:none!important}
         <p class="pz__fineprint">For brand sponsorships, business collaborations, creator partnerships and general business enquiries. Please use this address only &mdash; it is the single official partnership inbox.</p>
       </div>
 
-      <div class="pz__formwrap">
-        <div class="pz__formhead">
-          <h3>Partnership application</h3>
-          <span id="pzFormStep">01 / 01</span>
+      <div class="pzportal" id="pzPortal">
+        <div class="pzportal__head">
+          <div class="pzportal__id">
+            <span class="pzportal__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9h16M8 5v4"/></svg>
+            </span>
+            <span>
+              <b>Application portal</b>
+              <small id="pzFormStep">Section 01 of 01 &middot; all fields marked * are required</small>
+            </span>
+          </div>
+          <span class="pzportal__sec">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5z"/></svg>
+            PRIVATE
+          </span>
         </div>
-        <div class="agmsg" id="pzAlert" role="alert" aria-live="polite" hidden></div>
+        <div class="pzportal__progress" aria-hidden="true"><i id="pzProgress"></i></div>
 
-        <form class="pz__form" id="pzForm" novalidate>
-          <div class="gzgrid">
-            <label class="agf"><span>Full name *</span>
-              <input id="pzName" name="full_name" type="text" maxlength="80" autocomplete="name" placeholder="Your name" required />
-              <em class="pz__err" id="pzErrName"></em>
-            </label>
-            <label class="agf"><span>Company / brand name *</span>
-              <input id="pzCompany" name="company_name" type="text" maxlength="120" autocomplete="organization" placeholder="Brand or channel" required />
-              <em class="pz__err" id="pzErrCompany"></em>
-            </label>
-          </div>
-          <label class="agf"><span>Email address *</span>
-            <input id="pzEmail" name="email" type="email" maxlength="160" autocomplete="email" placeholder="you@company.com" required />
-            <em class="pz__err" id="pzErrEmail"></em>
-          </label>
-          <label class="agf"><span>Partnership category *</span>
-            <select id="pzCategory" name="category" required>
-              <option value="">Select a category</option>
-              <option value="brand">Brand Sponsorship</option>
-              <option value="creator">Creator Collaboration</option>
-              <option value="promotion">Promotional Partnership</option>
-              <option value="business">Business Partnership</option>
-            </select>
-            <em class="pz__err" id="pzErrCategory"></em>
-          </label>
-          <label class="agf"><span>Website / social media link</span>
-            <input id="pzLink" name="profile_link" type="text" maxlength="300" inputmode="url" placeholder="https://yourbrand.com or @yourhandle" />
-            <em class="pz__err" id="pzErrLink"></em>
-          </label>
-          <label class="agf"><span>Collaboration proposal *</span>
-            <textarea id="pzProposal" name="proposal" maxlength="4000" rows="6" placeholder="What would you like to build together? Include the idea, timing and what you need from GEN Z GAMER." required></textarea>
-            <span class="pz__hintline"><span>Minimum 20 characters</span><span><span id="pzCount">0</span>/4000</span></span>
-            <em class="pz__err" id="pzErrProposal"></em>
-          </label>
-          <button class="agbtn" id="pzSubmit" type="submit"><span class="agbtn__spin" aria-hidden="true"></span><span>SUBMIT APPLICATION</span></button>
-          <p class="pz__fineprint">Your details are stored privately and used only to review this enquiry. Read the <a href="#feedback" data-pz-close>community wall</a> for how the site handles member data.</p>
-        </form>
+        <div class="pzportal__form" id="pzFormBody">
+          <div class="agmsg" id="pzAlert" role="alert" aria-live="polite" hidden></div>
 
-        <div class="pz__done" id="pzDone" hidden>
-          <div class="pz__done-glyph" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
-          </div>
-          <h3>Application submitted <em>successfully!</em></h3>
-          <p>Thank you for your interest in partnering with GEN Z GAMER. Our team will review your application and contact you if there is a suitable opportunity.</p>
-          <a class="pzmail" href="mailto:genzgamer016@gmail.com">
-            <span><small>QUESTIONS IN THE MEANTIME</small><b>genzgamer016@gmail.com</b></span>
-            <span aria-hidden="true">&#8599;</span>
-          </a>
-          <div class="gzrow">
-            <button class="agbtn agbtn--ghost" id="pzAnother" type="button">Submit another application</button>
-            <button class="agbtn agbtn--ghost" type="button" data-pz-close>Back to the site</button>
+          <form class="pz__form" id="pzForm" novalidate>
+            <div class="gzgrid">
+              <label class="pzfld" id="pzFldName"><span class="pzfld__label">Full name <em>*</em></span>
+                <span class="pzfld__wrap">
+                  <input id="pzName" name="full_name" type="text" maxlength="80" autocomplete="name" placeholder="Your name" required />
+                </span>
+                <em class="pz__err" id="pzErrName"></em>
+              </label>
+              <label class="pzfld" id="pzFldCompany"><span class="pzfld__label">Company / brand <em>*</em></span>
+                <span class="pzfld__wrap">
+                  <input id="pzCompany" name="company_name" type="text" maxlength="120" autocomplete="organization" placeholder="Brand or channel" required />
+                </span>
+                <em class="pz__err" id="pzErrCompany"></em>
+              </label>
+            </div>
+            <label class="pzfld" id="pzFldEmail"><span class="pzfld__label">Email address <em>*</em></span>
+              <span class="pzfld__wrap">
+                <input id="pzEmail" name="email" type="email" maxlength="160" autocomplete="email" placeholder="you@company.com" required />
+              </span>
+              <em class="pz__err" id="pzErrEmail"></em>
+            </label>
+            <label class="pzfld" id="pzFldCategory"><span class="pzfld__label">Partnership category <em>*</em></span>
+              <span class="pzfld__wrap">
+                <select id="pzCategory" name="category" required>
+                  <option value="">Select a category</option>
+                  <option value="brand">Brand Sponsorship</option>
+                  <option value="creator">Creator Collaboration</option>
+                  <option value="promotion">Promotional Partnership</option>
+                  <option value="business">Business Partnership</option>
+                </select>
+              </span>
+              <em class="pz__err" id="pzErrCategory"></em>
+            </label>
+            <label class="pzfld" id="pzFldLink"><span class="pzfld__label">Website / social media link</span>
+              <span class="pzfld__wrap">
+                <input id="pzLink" name="profile_link" type="text" maxlength="300" inputmode="url" placeholder="https://yourbrand.com or @yourhandle" />
+              </span>
+              <em class="pz__err" id="pzErrLink"></em>
+            </label>
+            <label class="pzfld" id="pzFldProposal"><span class="pzfld__label">Collaboration proposal <em>*</em></span>
+              <span class="pzfld__wrap">
+                <textarea id="pzProposal" name="proposal" maxlength="4000" rows="6" placeholder="What would you like to build together? Include the idea, timing and what you need from GEN Z GAMER." required></textarea>
+              </span>
+              <div class="pzhint" id="pzHint"><span id="pzHintText">Minimum 20 characters</span><span><b id="pzCount">0</b>/4000</span></div>
+              <div class="pzbar" aria-hidden="true"><i id="pzCountBar"></i></div>
+              <em class="pz__err" id="pzErrProposal"></em>
+            </label>
+            <div class="pzportal__submit">
+              <button class="pzbtn" id="pzSubmit" type="submit">
+                <span class="pzbtn__spin" aria-hidden="true"></span>
+                <span>SUBMIT APPLICATION</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+            <p class="pzportal__note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5z"/></svg>
+              <span>Your details are stored privately and used only to review this enquiry. Read the <a href="#feedback" data-pz-close style="color:rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.2)">community wall</a> for how the site handles member data.</span>
+            </p>
+          </form>
+
+          <div class="pz__done" id="pzDone" hidden>
+            <div class="pz__done-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+            </div>
+            <h3>Application submitted <em>successfully!</em></h3>
+            <p>Thank you for your interest in partnering with GEN Z GAMER. Our team will review your application and contact you if there is a suitable opportunity.</p>
+            <a class="pzmail" href="mailto:genzgamer016@gmail.com">
+              <span><small>QUESTIONS IN THE MEANTIME</small><b>genzgamer016@gmail.com</b></span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+            <div class="gzrow">
+              <button class="agbtn agbtn--ghost" id="pzAnother" type="button">Submit another application</button>
+              <button class="agbtn agbtn--ghost" type="button" data-pz-close>Back to the site</button>
+            </div>
           </div>
         </div>
       </div>
@@ -6286,14 +6941,17 @@ body.auth-gate #castleStage{opacity:0!important;pointer-events:none!important}
   </div>
 </div>
 
-<!-- ===================== PARTNERSHIPS · admin detail dialog ===================== -->
+<!-- ===================== PARTNERSHIPS · admin detail drawer ===================== -->
 <div class="pzdlg" id="pzDetail" role="dialog" aria-modal="true" aria-labelledby="pzDetailTitle" aria-hidden="true" hidden>
   <div class="pzdlg__veil" data-pzdlg-close></div>
   <div class="pzdlg__box" role="document">
-    <button class="pzdlg__x" type="button" data-pzdlg-close aria-label="Close application">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-    </button>
-    <div id="pzDetailBody"></div>
+    <div class="pzdlg__bar">
+      <span class="pzdlg__barlabel">APPLICATION RECORD</span>
+      <button class="pzdlg__x" type="button" data-pzdlg-close aria-label="Close application">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="pzdlg__body" id="pzDetailBody"></div>
   </div>
 </div>
 
@@ -6712,7 +7370,7 @@ body.auth-gate #castleStage{opacity:0!important;pointer-events:none!important}
       pane.hidden = pane.getAttribute('data-gzpane') !== name;
     });
     var box = $('.gzmodal__box');
-    if (box) box.scrollTop = 0;
+    if (box) { box.scrollTop = 0; box.classList.toggle('is-admin', name === 'admin'); }
     if (name === 'view') renderView();
     if (name === 'edit') fillEditForm();
     if (name === 'settings') renderSettings();
@@ -8476,7 +9134,7 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
 </script>
 <script>
 /* =========================================================================
-   GEN Z GAMER · PARTNERSHIPS
+   GEN Z GAMER · PARTNERSHIPS  (premium edition)
    - the Partnership page opens only when someone clicks PARTNERSHIP (nav,
      drawer or a #partnership link). Nothing here is triggered by scrolling.
    - applications go to public.partnership_applications through the anon key;
@@ -8484,18 +9142,24 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
      administrator READ / UPDATE / DELETE. No service key lives in this file.
    - the admin section reuses the existing admin panel and public.is_admin();
      it does not create a second login.
+   - notifications are real: Realtime INSERT events when the publication allows
+     them, otherwise a 20 second poll. Unread state is reviewed_at in the
+     database, so it survives a page refresh and is shared across devices.
    ========================================================================= */
 (function () {
   'use strict';
 
   var TABLE = 'partnership_applications';
   var DUP_KEY = 'gzg.partner.last';
+  var SOUND_KEY = 'gzg.partner.sound';
   var CAT = {
     brand: 'Brand Sponsorship',
     creator: 'Creator Collaboration',
     promotion: 'Promotional Partnership',
     business: 'Business Partnership'
   };
+  var REDUCED = false;
+  try { REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
   function $(id) { return document.getElementById(id); }
   function appState() { return (window.GZG_APP && window.GZG_APP.state) || null; }
@@ -8507,9 +9171,10 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
   }
   function alertIn(node, kind, text) {
     if (!node) return;
-    if (!text) { node.hidden = true; node.textContent = ''; return; }
+    if (!text) { node.hidden = true; node.textContent = ''; node.classList.remove('is-ok'); return; }
     node.hidden = false;
     node.textContent = text;
+    node.classList.toggle('is-ok', kind === 'ok');
     node.style.borderLeftColor = kind === 'ok' ? '#6ee7a8' : (kind === 'warn' ? '#ffd166' : '');
   }
   function when(iso) {
@@ -8524,6 +9189,19 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
       return new Date(t).toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
     }
   }
+  function ago(iso) {
+    var t = Date.parse(iso || '');
+    if (!t) return '—';
+    var d = Math.max(0, Date.now() - t);
+    var m = Math.floor(d / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return m + ' min ago';
+    var h = Math.floor(m / 60);
+    if (h < 24) return h + (h === 1 ? ' hour ago' : ' hours ago');
+    var dd = Math.floor(h / 24);
+    if (dd < 7) return dd + (dd === 1 ? ' day ago' : ' days ago');
+    return when(iso);
+  }
   function hostOf(link) {
     try { return new URL(link).hostname.replace(/^www\./, ''); } catch (e) { return link; }
   }
@@ -8533,14 +9211,17 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
     if (!/^https?:\/\//i.test(v)) v = 'https://' + v.replace(/^@/, '');
     return /^https?:\/\/[^\s]+$/i.test(v) ? v : '';
   }
+  function initials(name) {
+    var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return 'GZ';
+    return (parts[0].charAt(0) + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : '')).toUpperCase();
+  }
 
-  /* ---------------------------------------------------------------- page -- */
+  /* ------------------------------------------------------------------ page -- */
   var pzOpen = false;
   var lastFocus = null;
 
-  function setBodyLock(on) {
-    document.body.classList.toggle('pz-locked', !!on);
-  }
+  function setBodyLock(on) { document.body.classList.toggle('pz-locked', !!on); }
 
   function openPage(push) {
     var pz = $('pz');
@@ -8556,10 +9237,9 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
     var scroll = $('pzScroll');
     if (scroll) scroll.scrollTop = 0;
     var close = $('pzClose');
-    if (close) setTimeout(function () { try { close.focus({ preventScroll: true }); } catch (e) { close.focus(); } }, 140);
-    if (push !== false) {
-      try { history.replaceState(null, '', '#partnership'); } catch (e) {}
-    }
+    if (close) setTimeout(function () { try { close.focus({ preventScroll: true }); } catch (e) { close.focus(); } }, 160);
+    if (push !== false) { try { history.replaceState(null, '', '#partnership'); } catch (e) {} }
+    fxStart();
   }
 
   function closePage() {
@@ -8569,9 +9249,114 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
     pz.classList.remove('is-open');
     pz.setAttribute('aria-hidden', 'true');
     setBodyLock(false);
-    setTimeout(function () { if (!pzOpen) pz.hidden = true; }, 460);
+    setTimeout(function () { if (!pzOpen) pz.hidden = true; }, 520);
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    fxStop();
+  }
+
+  function scrollWithin(node, offset) {
+    var sc = $('pzScroll');
+    if (!node || !sc) return;
+    var top = sc.scrollTop + node.getBoundingClientRect().top - sc.getBoundingClientRect().top - (offset || 70);
+    try { sc.scrollTo({ top: Math.max(0, top), behavior: REDUCED ? 'auto' : 'smooth' }); }
+    catch (e) { sc.scrollTop = Math.max(0, top); }
+  }
+
+  function scrollToApply(catKey, focusIt) {
+    var target = $('pzApply');
+    var scroll = $('pzScroll');
+    if (catKey && CAT[catKey] && $('pzCategory')) {
+      $('pzCategory').value = catKey;
+      setErr('pzErrCategory', '');
+      markField('pzFldCategory', false);
+      updateProgress();
+    }
+    var narrow = window.innerWidth <= 1024;
+    scrollWithin((narrow && $('pzPortal')) ? $('pzPortal') : target, 62);
+    if (focusIt) {
+      setTimeout(function () {
+        var first = (!($('pzName') && $('pzName').value) ? $('pzName') : (!($('pzCompany') && $('pzCompany').value) ? $('pzCompany') : $('pzEmail')));
+        if (first) { try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); } }
+      }, REDUCED ? 60 : 620);
+    }
+  }
+
+  /* --------------------------------------------------------------- hero fx -- */
+  var fx = { raf: 0, ctx: null, cv: null, dots: [], w: 0, h: 0, last: 0 };
+
+  function fxSize() {
+    var cv = $('pzFx');
+    if (!cv) return;
+    var rect = cv.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    fx.w = Math.max(1, Math.round(rect.width));
+    fx.h = Math.max(1, Math.round(rect.height));
+    cv.width = Math.round(fx.w * dpr);
+    cv.height = Math.round(fx.h * dpr);
+    var c = cv.getContext('2d');
+    if (!c) return;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fx.ctx = c;
+  }
+
+  function fxSeed() {
+    var count = Math.max(18, Math.min(54, Math.round(fx.w / 26)));
+    fx.dots = [];
+    for (var i = 0; i < count; i++) {
+      fx.dots.push({
+        x: Math.random() * fx.w,
+        y: Math.random() * fx.h,
+        r: Math.random() * 1.5 + 0.5,
+        vy: -(Math.random() * 0.16 + 0.04),
+        vx: (Math.random() - 0.5) * 0.07,
+        a: Math.random() * 0.5 + 0.12,
+        red: Math.random() > 0.62
+      });
+    }
+  }
+
+  function fxFrame(t) {
+    if (!fx.ctx || !pzOpen) { fx.raf = 0; return; }
+    var dt = Math.min(48, t - (fx.last || t));
+    fx.last = t;
+    var c = fx.ctx;
+    c.clearRect(0, 0, fx.w, fx.h);
+    for (var i = 0; i < fx.dots.length; i++) {
+      var d = fx.dots[i];
+      d.y += d.vy * dt;
+      d.x += d.vx * dt;
+      if (d.y < -8) { d.y = fx.h + 8; d.x = Math.random() * fx.w; }
+      if (d.x < -8) d.x = fx.w + 8;
+      if (d.x > fx.w + 8) d.x = -8;
+      c.beginPath();
+      c.fillStyle = d.red ? 'rgba(255,42,26,' + d.a + ')' : 'rgba(255,255,255,' + (d.a * 0.5) + ')';
+      c.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      c.fill();
+      if (d.red) {
+        c.beginPath();
+        c.strokeStyle = 'rgba(255,42,26,' + (d.a * 0.34) + ')';
+        c.lineWidth = 0.7;
+        c.moveTo(d.x, d.y);
+        c.lineTo(d.x, d.y + 16 + d.r * 8);
+        c.stroke();
+      }
+    }
+    fx.raf = requestAnimationFrame(fxFrame);
+  }
+
+  function fxStart() {
+    if (REDUCED) return;
+    if (!fx.ctx) {
+      fxSize();
+      fxSeed();
+    }
+    if (!fx.raf) { fx.last = 0; fx.raf = requestAnimationFrame(fxFrame); }
+  }
+  function fxStop() {
+    if (fx.raf) cancelAnimationFrame(fx.raf);
+    fx.raf = 0;
+    if (fx.ctx) fx.ctx.clearRect(0, 0, fx.w, fx.h);
   }
 
   /* ------------------------------------------------------------- the form -- */
@@ -8581,14 +9366,15 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
     var node = $(id);
     if (node) node.textContent = text || '';
   }
-
+  function markField(fieldId, bad) {
+    var node = $(fieldId);
+    if (node) node.classList.toggle('is-bad', !!bad);
+  }
   function clearErrors() {
-    ['pzErrName', 'pzErrCompany', 'pzErrEmail', 'pzErrCategory', 'pzErrLink', 'pzErrProposal'].forEach(function (id) {
-      setErr(id, '');
-    });
+    ['pzErrName', 'pzErrCompany', 'pzErrEmail', 'pzErrCategory', 'pzErrLink', 'pzErrProposal'].forEach(function (id) { setErr(id, ''); });
+    ['pzFldName', 'pzFldCompany', 'pzFldEmail', 'pzFldCategory', 'pzFldLink', 'pzFldProposal'].forEach(function (id) { markField(id, false); });
     alertIn($('pzAlert'), '', '');
   }
-
   function readForm() {
     return {
       full_name: ($('pzName') && $('pzName').value || '').trim(),
@@ -8600,33 +9386,64 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
     };
   }
 
+  function updateProgress() {
+    var d = readForm();
+    var done = 0;
+    if (d.full_name.length >= 2) done++;
+    if (d.company_name.length >= 2) done++;
+    if (/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(d.email)) done++;
+    if (CAT[d.category]) done++;
+    if (d.proposal.length >= 20) done++;
+    var bar = $('pzProgress');
+    if (bar) bar.style.width = Math.round((done / 5) * 100) + '%';
+    var step = $('pzFormStep');
+    if (step) step.textContent = done + ' of 5 required fields complete';
+    return done;
+  }
+
+  function updateCount() {
+    var ta = $('pzProposal');
+    var n = ta ? ta.value.length : 0;
+    var count = $('pzCount');
+    if (count) count.textContent = String(n);
+    var bar = $('pzCountBar');
+    if (bar) bar.style.width = Math.min(100, (n / 4000) * 100) + '%';
+    var hint = $('pzHint');
+    if (hint) {
+      hint.classList.toggle('is-low', n > 0 && n < 20);
+      hint.classList.toggle('is-over', n > 3800);
+    }
+    var hintText = $('pzHintText');
+    if (hintText) hintText.textContent = n < 20 ? ('Minimum 20 characters · ' + (20 - n) + ' to go') : 'Looks good';
+  }
+
   function validate(data) {
     var bad = false;
     clearErrors();
-    if (data.full_name.length < 2) { setErr('pzErrName', 'Please enter your full name.'); bad = true; }
-    else if (data.full_name.length > 80) { setErr('pzErrName', 'Keep your name under 80 characters.'); bad = true; }
+    if (data.full_name.length < 2) { setErr('pzErrName', 'Please enter your full name.'); markField('pzFldName', true); bad = true; }
+    else if (data.full_name.length > 80) { setErr('pzErrName', 'Keep your name under 80 characters.'); markField('pzFldName', true); bad = true; }
 
-    if (data.company_name.length < 2) { setErr('pzErrCompany', 'Please enter the company or brand name.'); bad = true; }
-    else if (data.company_name.length > 120) { setErr('pzErrCompany', 'Keep the brand name under 120 characters.'); bad = true; }
+    if (data.company_name.length < 2) { setErr('pzErrCompany', 'Please enter the company or brand name.'); markField('pzFldCompany', true); bad = true; }
+    else if (data.company_name.length > 120) { setErr('pzErrCompany', 'Keep the brand name under 120 characters.'); markField('pzFldCompany', true); bad = true; }
 
-    if (!data.email) { setErr('pzErrEmail', 'Please enter your email address.'); bad = true; }
-    else if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(data.email)) { setErr('pzErrEmail', 'That email address does not look right.'); bad = true; }
-    else if (data.email.length > 160) { setErr('pzErrEmail', 'That email address is too long.'); bad = true; }
+    if (!data.email) { setErr('pzErrEmail', 'Please enter your email address.'); markField('pzFldEmail', true); bad = true; }
+    else if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(data.email)) { setErr('pzErrEmail', 'That email address does not look right.'); markField('pzFldEmail', true); bad = true; }
+    else if (data.email.length > 160) { setErr('pzErrEmail', 'That email address is too long.'); markField('pzFldEmail', true); bad = true; }
 
-    if (!CAT[data.category]) { setErr('pzErrCategory', 'Choose the type of partnership.'); bad = true; }
+    if (!CAT[data.category]) { setErr('pzErrCategory', 'Choose the type of partnership.'); markField('pzFldCategory', true); bad = true; }
 
     if (data.profile_link) {
-      if (data.profile_link.length > 300) { setErr('pzErrLink', 'Keep the link under 300 characters.'); bad = true; }
-      else if (/\s/.test(data.profile_link)) { setErr('pzErrLink', 'Links cannot contain spaces.'); bad = true; }
+      if (data.profile_link.length > 300) { setErr('pzErrLink', 'Keep the link under 300 characters.'); markField('pzFldLink', true); bad = true; }
+      else if (/\s/.test(data.profile_link)) { setErr('pzErrLink', 'Links cannot contain spaces.'); markField('pzFldLink', true); bad = true; }
     }
 
-    if (data.proposal.length < 20) { setErr('pzErrProposal', 'Please describe the collaboration in at least 20 characters.'); bad = true; }
-    else if (data.proposal.length > 4000) { setErr('pzErrProposal', 'Keep the proposal under 4000 characters.'); bad = true; }
+    if (data.proposal.length < 20) { setErr('pzErrProposal', 'Please describe the collaboration in at least 20 characters.'); markField('pzFldProposal', true); bad = true; }
+    else if (data.proposal.length > 4000) { setErr('pzErrProposal', 'Keep the proposal under 4000 characters.'); markField('pzFldProposal', true); bad = true; }
 
     if (bad) {
       alertIn($('pzAlert'), 'err', 'Please fix the highlighted fields and submit again.');
       var first = document.querySelector('.pz__err:not(:empty)');
-      if (first) { try { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
+      if (first) { try { first.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' }); } catch (e) {} }
       return false;
     }
     return true;
@@ -8643,30 +9460,20 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
     } catch (e) {}
     return false;
   }
-
   function rememberSubmit(data) {
     try {
-      localStorage.setItem(DUP_KEY, JSON.stringify({
-        k: data.email.toLowerCase() + '|' + data.company_name.toLowerCase(),
-        t: Date.now()
-      }));
+      localStorage.setItem(DUP_KEY, JSON.stringify({ k: data.email.toLowerCase() + '|' + data.company_name.toLowerCase(), t: Date.now() }));
     } catch (e) {}
   }
 
   function friendlyError(err) {
     var msg = String((err && (err.message || err.error_description)) || err || '');
     var code = String((err && err.code) || '');
-    if (code === '23505' || /duplicate key/i.test(msg)) {
-      return 'An application from this email address and brand is already waiting for review. We will reply to it soon.';
-    }
+    if (code === '23505' || /duplicate key/i.test(msg)) return 'An application from this email address and brand is already waiting for review. We will reply to it soon.';
     if (/pa_email_format|pa_email_len/i.test(msg)) return 'That email address was rejected by the database. Please check it.';
     if (/pa_(full_name|company|proposal|link|category)/i.test(msg)) return 'Some of those details did not pass the database checks. Please review the form and try again.';
-    if (/relation .* does not exist|Could not find the table|schema cache|PGRST205/i.test(msg)) {
-      return 'The partnership table is not on the database yet. The site owner needs to run supabase/migrations/0003_partnerships.sql once in Supabase.';
-    }
-    if (/row-level security|permission denied|insufficient privilege|42501/i.test(msg)) {
-      return 'The database refused this submission. Check that migration 0003 has been applied, then try again.';
-    }
+    if (/relation .* does not exist|Could not find the table|schema cache|PGRST205/i.test(msg)) return 'The partnership table is not on the database yet. The site owner needs to run supabase/migrations/0003_partnerships.sql once in Supabase.';
+    if (/row-level security|permission denied|insufficient privilege|42501/i.test(msg)) return 'The database refused this submission. Check that migration 0003 has been applied, then try again.';
     if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) return 'The connection dropped before the application was saved. Please try again.';
     return msg || 'The application could not be sent. Please try again.';
   }
@@ -8676,8 +9483,8 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
     var done = $('pzDone');
     if (form) form.hidden = true;
     if (done) done.hidden = false;
-    var wrap = document.querySelector('.pz__formwrap');
-    if (wrap) { try { wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+    var portal = $('pzPortal');
+    if (portal) scrollWithin(portal, 74);
   }
 
   function resetForm() {
@@ -8686,24 +9493,23 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
     var done = $('pzDone');
     if (done) done.hidden = true;
     clearErrors();
-    var count = $('pzCount');
-    if (count) count.textContent = '0';
+    updateCount();
+    updateProgress();
     var name = $('pzName');
     if (name) name.focus();
   }
 
   function wireForm() {
     var proposal = $('pzProposal');
-    if (proposal) proposal.addEventListener('input', function () {
-      var count = $('pzCount');
-      if (count) count.textContent = String(proposal.value.length);
-      setErr('pzErrProposal', '');
-    });
-    ['pzName', 'pzCompany', 'pzEmail', 'pzCategory', 'pzLink'].forEach(function (id) {
-      var node = $(id);
-      var errId = 'pzErr' + id.slice(2);
-      if (node) node.addEventListener('input', function () { setErr(errId, ''); });
-      if (node) node.addEventListener('change', function () { setErr(errId, ''); });
+    if (proposal) proposal.addEventListener('input', function () { updateCount(); updateProgress(); setErr('pzErrProposal', ''); markField('pzFldProposal', false); });
+
+    var pairs = [['pzName', 'pzErrName', 'pzFldName'], ['pzCompany', 'pzErrCompany', 'pzFldCompany'], ['pzEmail', 'pzErrEmail', 'pzFldEmail'], ['pzCategory', 'pzErrCategory', 'pzFldCategory'], ['pzLink', 'pzErrLink', 'pzFldLink']];
+    pairs.forEach(function (p) {
+      var node = $(p[0]);
+      if (!node) return;
+      var clear = function () { setErr(p[1], ''); markField(p[2], false); updateProgress(); };
+      node.addEventListener('input', clear);
+      node.addEventListener('change', clear);
     });
 
     var form = $('pzForm');
@@ -8726,22 +9532,20 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
       if (btn) { btn.disabled = true; btn.classList.add('is-busy'); }
       alertIn($('pzAlert'), '', '');
 
-      var payload = {
+      /* no .select(): a submitter has no read permission on the table */
+      sb.from(TABLE).insert({
         full_name: data.full_name,
         company_name: data.company_name,
         email: data.email,
         category: data.category,
         proposal: data.proposal,
         profile_link: data.profile_link || null
-      };
-
-      /* no .select(): a submitter has no read permission on the table */
-      sb.from(TABLE).insert(payload).then(function (res) {
+      }).then(function (res) {
         if (res && res.error) throw res.error;
         rememberSubmit(data);
-        var count = $('pzCount');
-        if (count) count.textContent = '0';
+        updateCount();
         showDone();
+        if (window.GZG_PARTNERS) { try { window.GZG_PARTNERS.refresh(); } catch (e) {} }
       }).catch(function (err) {
         alertIn($('pzAlert'), 'err', friendlyError(err));
       }).then(function () {
@@ -8752,12 +9556,32 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
 
     var another = $('pzAnother');
     if (another) another.addEventListener('click', resetForm);
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pz-cat]'), function (card) {
+      var go = function (e) {
+        if (e) e.preventDefault();
+        scrollToApply(card.getAttribute('data-pz-cat'), true);
+      };
+      card.addEventListener('click', go);
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') go(e);
+      });
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', Math.round(e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', Math.round(e.clientY - r.top) + 'px');
+      });
+    });
+
+    var start = $('pzStart');
+    if (start) start.addEventListener('click', function () { scrollToApply('', true); });
   }
 
   /* ------------------------------------------------------------ admin ---- */
   var P = {
-    rows: [], page: 0, size: 8, stats: null, loading: false,
-    loaded: false, tab: 'partners', timer: null, detail: null, busy: false
+    rows: [], page: 0, size: 8, stats: null, loading: false, loaded: false,
+    view: 'overview', tab: 'partners', timer: null, rt: null, detail: null,
+    busy: false, sound: false, lastSync: 0, fresh: {}, poll: null
   };
 
   function adminPaneOpen() {
@@ -8784,6 +9608,21 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
     if (which === 'partners') loadAll(true);
   }
 
+  function switchView(view) {
+    P.view = view;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pzview]'), function (btn) {
+      var on = btn.getAttribute('data-pzview') === view;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pzpanel]'), function (panel) {
+      panel.hidden = panel.getAttribute('data-pzpanel') !== view;
+    });
+    var main = $('pzCmdMain');
+    if (main) main.scrollTop = 0;
+    closeNotifPop();
+  }
+
   function countQuery(status, unreadOnly) {
     var q = client().from(TABLE).select('id', { count: 'exact', head: true });
     if (status) q = q.eq('status', status);
@@ -8797,13 +9636,9 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
   function loadStats() {
     if (!client()) return Promise.resolve();
     return Promise.all([
-      countQuery(),
-      countQuery('pending'),
-      countQuery('approved'),
-      countQuery('rejected'),
-      countQuery('pending', true)
+      countQuery(), countQuery(null, true), countQuery('pending'), countQuery('approved'), countQuery('rejected')
     ]).then(function (n) {
-      P.stats = { total: n[0], pending: n[1], approved: n[2], rejected: n[3], unread: n[4] };
+      P.stats = { total: n[0], unread: n[1], pending: n[2], approved: n[3], rejected: n[4] };
       paintStats();
     }).catch(function () {
       P.stats = null;
@@ -8811,33 +9646,84 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
     });
   }
 
-  function paintStats() {
-    var m = P.stats || { total: 0, pending: 0, approved: 0, rejected: 0, unread: 0 };
-    var map = { pzStatTotal: m.total, pzStatPending: m.pending, pzStatApproved: m.approved, pzStatRejected: m.rejected };
-    for (var id in map) { if ($(id)) $(id).textContent = String(map[id]); }
-    var dot = $('gzPartnerDot');
-    if (dot) dot.hidden = !m.unread;
+  function setNum(id, val) {
+    var node = $(id);
+    if (!node) return;
+    var target = Number(val) || 0;
+    var from = parseInt(node.textContent, 10);
+    if (isNaN(from)) from = 0;
+    if (REDUCED || from === target) { node.textContent = String(target); return; }
+    if (node.__numRaf) cancelAnimationFrame(node.__numRaf);
+    var start = performance.now();
+    var dur = 520;
+    function tick(t) {
+      var p = Math.min(1, (t - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      node.textContent = String(Math.max(0, Math.round(from + (target - from) * eased)));
+      if (p < 1) node.__numRaf = requestAnimationFrame(tick);
+    }
+    node.__numRaf = requestAnimationFrame(tick);
   }
 
-  function loadList() {
+  function paintStats() {
+    var m = P.stats || { total: 0, unread: 0, pending: 0, approved: 0, rejected: 0 };
+    setNum('pzStatTotal', m.total);
+    setNum('pzStatNew', m.unread);
+    setNum('pzStatPending', m.pending);
+    setNum('pzStatApproved', m.approved);
+    setNum('pzStatRejected', m.rejected);
+    var dot = $('gzPartnerDot');
+    if (dot) dot.hidden = !m.unread;
+    var railCount = $('pzRailCount');
+    if (railCount) railCount.textContent = String(m.total);
+    var railUnread = $('pzRailUnread');
+    if (railUnread) { railUnread.hidden = !m.unread; railUnread.textContent = String(m.unread); }
+    var badge = $('pzBellBadge');
+    if (badge) {
+      badge.hidden = !m.unread;
+      badge.textContent = m.unread > 99 ? '99+' : String(m.unread);
+    }
+    if (m.unread) ringBell();
+  }
+
+  function stampSync() {
+    P.lastSync = Date.now();
+    var txt = when(new Date(P.lastSync).toISOString());
+    var a = $('pzLastUpdated');
+    if (a) a.textContent = 'Synced ' + ago(new Date(P.lastSync).toISOString());
+    var b = $('pzSyncedAt');
+    if (b) b.textContent = txt;
+  }
+
+  function loadList(quiet) {
     if (!client()) return Promise.resolve();
-    P.loading = true;
-    renderList('Loading applications…');
+    if (!quiet) { P.loading = true; renderList('Loading applications…'); }
     return client().from(TABLE)
       .select('id,full_name,company_name,email,category,profile_link,proposal,status,created_at,reviewed_at')
       .order('created_at', { ascending: false })
       .limit(500)
       .then(function (res) {
         if (res && res.error) throw res.error;
-        P.rows = (res && res.data) || [];
+        var rows = (res && res.data) || [];
+        var known = {};
+        if (P.loaded) {
+          P.rows.forEach(function (r) { known[r.id] = 1; });
+          var incoming = rows.filter(function (r) { return !known[r.id]; });
+          if (incoming.length) {
+            incoming.forEach(function (r) { P.fresh[r.id] = Date.now(); });
+            onIncoming(incoming[0], incoming.length);
+          }
+        }
+        P.rows = rows;
         P.loaded = true;
         P.loading = false;
-        P.page = 0;
-        renderList();
+        renderAll();
+        stampSync();
       }).catch(function (err) {
         P.loading = false;
         P.rows = [];
-        renderList();
+        P.loaded = false;
+        renderAll();
         alertIn($('gzPartnerAlert'), 'err', friendlyAdminError(err));
       });
   }
@@ -8876,24 +9762,42 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
     return '<span class="gzadm__badge" data-s="' + esc(status) + '">' + esc(label) + '</span>';
   }
 
+  function isUnread(r) { return !!r && !r.reviewed_at; }
+
   function rowHTML(r) {
-    var unread = !r.reviewed_at && r.status === 'pending';
-    return '<div class="gzadm__row" data-id="' + esc(r.id) + '">' +
+    var unread = isUnread(r);
+    var fresh = P.fresh[r.id] && Date.now() - P.fresh[r.id] < 9000;
+    return '<div class="gzadm__row' + (unread ? ' is-unread' : '') + (fresh ? ' is-fresh' : '') + '" data-id="' + esc(r.id) + '">' +
       '<div class="gzadm__grid">' +
-        '<div class="gzadm__c gzadm__who"><b>' + esc(r.full_name) + '</b><span>' + esc(r.company_name) + '</span></div>' +
-        '<div class="gzadm__c gzadm__mail">' + esc(r.email) + '</div>' +
-        '<div class="gzadm__c gzadm__cat">' + esc(CAT[r.category] || r.category) + '</div>' +
-        '<div class="gzadm__c gzadm__date">' + esc(when(r.created_at)) + '</div>' +
-        '<div class="gzadm__c">' + badge(r.status) + (unread ? '<span class="gzadm__new" title="Not opened yet"></span>' : '') + '</div>' +
+        '<div class="gzadm__who"><b>' + esc(r.full_name) + '</b><span>' + esc(r.company_name) + '</span></div>' +
+        '<div class="gzadm__mail">' + esc(r.email) + '</div>' +
+        '<div class="gzadm__cat">' + esc(CAT[r.category] || r.category) + '</div>' +
+        '<div class="gzadm__date">' + esc(when(r.created_at)) + '</div>' +
+        '<div>' + badge(r.status) + (unread ? '<span class="gzadm__new" title="Unread notification"></span>' : '') + '</div>' +
+        '<div><button class="gzadm__act" type="button" data-act="view">View</button></div>' +
       '</div>' +
       '<div class="gzadm__acts">' +
-        '<button class="gzadm__act" type="button" data-act="view">View</button>' +
         '<button class="gzadm__act" type="button" data-act="approved">Approve</button>' +
         '<button class="gzadm__act" type="button" data-act="rejected">Reject</button>' +
-        '<button class="gzadm__act" type="button" data-act="pending">Pending</button>' +
+        '<button class="gzadm__act" type="button" data-act="pending">Mark pending</button>' +
+        (unread ? '<button class="gzadm__act" type="button" data-act="read">Mark read</button>' : '') +
         '<button class="gzadm__act" type="button" data-act="delete">Delete</button>' +
       '</div>' +
     '</div>';
+  }
+
+  function recentHTML() {
+    var rows = filtered().slice(0, 5);
+    if (!rows.length) return '<p class="gzempty">No partnership applications yet. New ones appear here the moment they are submitted.</p>';
+    return rows.map(function (r) {
+      return '<button class="cmdrow" type="button" data-open="' + esc(r.id) + '">' +
+        '<span class="cmdrow__av" aria-hidden="true">' + esc(initials(r.full_name)) + '</span>' +
+        '<span class="cmdrow__who"><b>' + esc(r.full_name) + '</b><span>' + esc(r.company_name) + ' · ' + esc(CAT[r.category] || r.category) + '</span></span>' +
+        '<span class="cmdrow__meta">' + badge(r.status) + '<span class="cmdrow__time">' + esc(ago(r.created_at)) + '</span>' +
+        '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg>' +
+        '</span>' +
+      '</button>';
+    }).join('');
   }
 
   function renderList(message) {
@@ -8911,7 +9815,7 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
         (P.rows.length ? 'No applications match these filters.' : 'No partnership applications yet. New ones appear here automatically.') +
         '</p>';
     } else {
-      list.innerHTML = '<div class="gzadm__thead"><span>Applicant / brand</span><span>Email</span><span>Category</span><span>Submitted</span><span>Status</span></div>' +
+      list.innerHTML = '<div class="gzadm__thead"><span>Applicant / brand</span><span>Email</span><span>Category</span><span>Submitted</span><span>Status</span><span></span></div>' +
         slice.map(rowHTML).join('');
     }
 
@@ -8923,28 +9827,67 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
     var next = $('gzPartnerNext');
     if (prev) prev.disabled = P.page <= 0;
     if (next) next.disabled = P.page >= pages - 1;
+    var hint = $('pzSortHint');
+    if (hint) hint.textContent = (($('gzPartnerSort') && $('gzPartnerSort').value) === 'old' ? 'OLDEST FIRST' : 'NEWEST FIRST');
+    var recent = $('pzRecentList');
+    if (recent) recent.innerHTML = recentHTML();
+  }
+
+  function renderNotifList() {
+    var box = $('pzNotifList');
+    if (!box) return;
+    var rows = P.rows.filter(isUnread).slice(0, 8);
+    if (!rows.length) {
+      box.innerHTML = '<p class="cmd__popempty">You are all caught up. New applications show up here automatically.</p>';
+      return;
+    }
+    box.innerHTML = rows.map(function (r) {
+      return '<button class="noti is-unread" type="button" data-open="' + esc(r.id) + '">' +
+        '<span class="noti__top"><span class="noti__name">' + esc(r.full_name) + '</span><span class="noti__time">' + esc(ago(r.created_at)) + '</span></span>' +
+        '<span class="noti__co">' + esc(r.company_name) + '</span>' +
+        '<span class="noti__cat">' + esc(CAT[r.category] || r.category) + ' · VIEW APPLICATION</span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function renderNotifHistory() {
+    var box = $('pzNotifHistory');
+    if (!box) return;
+    if (!P.rows.length) {
+      box.innerHTML = '<p class="gzempty">No notifications yet. Every new partnership application will be listed here.</p>';
+      return;
+    }
+    box.innerHTML = P.rows.slice(0, 60).map(function (r) {
+      var unread = isUnread(r);
+      return '<div class="noti' + (unread ? ' is-unread' : '') + '" data-id="' + esc(r.id) + '">' +
+        '<button class="noti__open" type="button" data-open="' + esc(r.id) + '" style="display:block;width:100%;text-align:left;background:none;border:0;padding:0;color:inherit">' +
+          '<span class="noti__top"><span class="noti__name">NEW PARTNERSHIP APPLICATION — ' + esc(r.full_name) + '</span><span class="noti__time">' + esc(ago(r.created_at)) + '</span></span>' +
+          '<span class="noti__co">' + esc(r.company_name) + ' · ' + esc(CAT[r.category] || r.category) + '</span>' +
+          '<span class="noti__cat">' + esc(when(r.created_at)) + (unread ? ' · UNREAD' : ' · READ') + '</span>' +
+        '</button>' +
+        '<div class="notihist__act">' +
+          '<button type="button" data-open="' + esc(r.id) + '">View application</button>' +
+          (unread ? '<button type="button" data-read="' + esc(r.id) + '">Mark as read</button>' : '') +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderAll() {
+    renderList();
+    renderNotifList();
+    renderNotifHistory();
   }
 
   function loadAll(resetPage) {
     loadStats();
     if (resetPage) P.loaded = false;
-    loadList();
+    loadList(false);
   }
 
   function findRow(id) {
     for (var i = 0; i < P.rows.length; i++) if (P.rows[i].id === id) return P.rows[i];
     return null;
-  }
-
-  function paintRow(id) {
-    var row = findRow(id);
-    var node = row && document.querySelector('.gzadm__row[data-id="' + id + '"]');
-    if (row && node && node.parentNode) {
-      var temp = document.createElement('div');
-      temp.innerHTML = rowHTML(row);
-      node.parentNode.replaceChild(temp.firstChild, node);
-    }
-    renderList();
   }
 
   function markReviewed(row) {
@@ -8953,12 +9896,44 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
     return client().from(TABLE).update({ reviewed_at: stamp }).eq('id', row.id).then(function (res) {
       if (!res || !res.error) {
         row.reviewed_at = stamp;
+        var opened = $('pzDetailOpened');
+        if (opened && P.detail === row.id) opened.textContent = when(stamp);
         loadStats();
-        paintRow(row.id);
+        renderAll();
       }
     }).catch(function () {});
   }
 
+  function markRead(id, btn) {
+    var row = findRow(id);
+    if (!row || row.reviewed_at || !client()) return;
+    if (btn) btn.disabled = true;
+    markReviewed(row).then(function () {
+      alertIn($('gzPartnerAlert'), 'ok', 'Notification marked as read.');
+      if (btn) btn.disabled = false;
+    });
+  }
+
+  function markAllRead(btn) {
+    if (!client()) return;
+    if (!P.rows.filter(isUnread).length) {
+      alertIn($('gzPartnerAlert'), 'warn', 'There are no unread notifications.');
+      return;
+    }
+    if (btn) btn.disabled = true;
+    var stamp = new Date().toISOString();
+    client().from(TABLE).update({ reviewed_at: stamp }).is('reviewed_at', null).select('id').then(function (res) {
+      if (res && res.error) throw res.error;
+      P.rows.forEach(function (r) { if (!r.reviewed_at) r.reviewed_at = stamp; });
+      alertIn($('gzPartnerAlert'), 'ok', 'All notifications marked as read.');
+      loadStats();
+      renderAll();
+    }).catch(function (err) {
+      alertIn($('gzPartnerAlert'), 'err', friendlyAdminError(err));
+    }).then(function () { if (btn) btn.disabled = false; });
+  }
+
+  /* ---------------------------------------------------------- detail drawer -- */
   function openDetail(id) {
     var row = findRow(id);
     if (!row) return;
@@ -8967,11 +9942,11 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
     var body = $('pzDetailBody');
     if (!body) return;
     body.innerHTML =
-      '<p class="pzdlg__eyebrow">PARTNERSHIP APPLICATION</p>' +
+      '<p class="pzdlg__barlabel" style="margin-bottom:6px">' + esc(CAT[row.category] || row.category) + '</p>' +
       '<h3 class="pzdlg__title" id="pzDetailTitle">' + esc(row.full_name) + '</h3>' +
       '<div class="pzdlg__meta">' + badge(row.status) +
         '<span class="gzadm__cat">' + esc(CAT[row.category] || row.category) + '</span>' +
-        (!row.reviewed_at && row.status === 'pending' ? '<span class="gzadm__cat" style="color:#ff8f86">NEW</span>' : '') +
+        (isUnread(row) ? '<span class="gzadm__cat" style="color:#ff8f86">NEW</span>' : '') +
       '</div>' +
       '<dl class="pzdlg__dl">' +
         '<dt>Company / brand</dt><dd>' + esc(row.company_name) + '</dd>' +
@@ -8979,14 +9954,14 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
         '<dt>Category</dt><dd>' + esc(CAT[row.category] || row.category) + '</dd>' +
         '<dt>Website / social</dt><dd>' + (link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + esc(hostOf(link)) + ' &#8599;</a>' : '—') + '</dd>' +
         '<dt>Submitted</dt><dd>' + esc(when(row.created_at)) + '</dd>' +
-        '<dt>Opened</dt><dd>' + (row.reviewed_at ? esc(when(row.reviewed_at)) : 'Not opened before') + '</dd>' +
+        '<dt>Opened</dt><dd id="pzDetailOpened">' + (row.reviewed_at ? esc(when(row.reviewed_at)) : 'Not opened before') + '</dd>' +
       '</dl>' +
       '<div class="pzdlg__prop">' + esc(row.proposal) + '</div>' +
       '<div class="pzdlg__acts">' +
         '<button class="gzadm__act" type="button" data-detail-act="approved">Approve</button>' +
         '<button class="gzadm__act" type="button" data-detail-act="rejected">Reject</button>' +
         '<button class="gzadm__act" type="button" data-detail-act="pending">Mark as pending</button>' +
-        '<button class="gzadm__act" type="button" data-detail-act="delete">Delete application</button>' +
+        '<button class="gzadm__act" type="button" data-detail-act="delete">Delete</button>' +
         '<a class="gzadm__act" href="mailto:' + esc(row.email) + '?subject=' + encodeURIComponent('GEN Z GAMER · partnership application') + '">Reply by email</a>' +
       '</div>';
 
@@ -8994,16 +9969,20 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
     if (dlg) {
       dlg.hidden = false;
       dlg.setAttribute('aria-hidden', 'false');
+      requestAnimationFrame(function () { dlg.classList.add('is-open'); });
       var x = dlg.querySelector('.pzdlg__x');
-      if (x) setTimeout(function () { try { x.focus({ preventScroll: true }); } catch (e) {} }, 60);
+      if (x) setTimeout(function () { try { x.focus({ preventScroll: true }); } catch (e) {} }, 80);
     }
     markReviewed(row);
   }
 
   function closeDetail() {
     var dlg = $('pzDetail');
-    if (dlg) { dlg.hidden = true; dlg.setAttribute('aria-hidden', 'true'); }
+    if (!dlg || dlg.hidden) return;
+    dlg.classList.remove('is-open');
+    dlg.setAttribute('aria-hidden', 'true');
     P.detail = null;
+    setTimeout(function () { if (!dlg.classList.contains('is-open')) dlg.hidden = true; }, 340);
   }
 
   function setStatus(id, status, btn) {
@@ -9016,15 +9995,15 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
     P.busy = true;
     if (btn) { btn.classList.add('is-busy'); btn.disabled = true; }
     var patch = { status: status };
-    if (status !== 'pending') patch.reviewed_at = new Date().toISOString();
+    if (status !== 'pending' && !row.reviewed_at) patch.reviewed_at = new Date().toISOString();
     client().from(TABLE).update(patch).eq('id', id).select('id,status,reviewed_at').then(function (res) {
       if (res && res.error) throw res.error;
       if (!res || !res.data || !res.data.length) throw new Error('row-level security');
       row.status = status;
       if (patch.reviewed_at) row.reviewed_at = patch.reviewed_at;
       alertIn($('gzPartnerAlert'), 'ok', 'Application ' + status + '.');
-      paintRow(id);
       loadStats();
+      renderAll();
       if (P.detail === id) openDetail(id);
     }).catch(function (err) {
       alertIn($('gzPartnerAlert'), 'err', friendlyAdminError(err));
@@ -9044,10 +10023,11 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
       if (res && res.error) throw res.error;
       if (!res || !res.data || !res.data.length) throw new Error('row-level security');
       P.rows = P.rows.filter(function (r) { return r.id !== id; });
+      delete P.fresh[id];
       alertIn($('gzPartnerAlert'), 'ok', 'Application deleted.');
       if (P.detail === id) closeDetail();
-      renderList();
       loadStats();
+      renderAll();
     }).catch(function (err) {
       alertIn($('gzPartnerAlert'), 'err', friendlyAdminError(err));
     }).then(function () {
@@ -9067,10 +10047,7 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
     var head = ['Full name', 'Company / brand', 'Email', 'Category', 'Website / social', 'Status', 'Submitted (IST)', 'Proposal'];
     var lines = [head.map(csvCell).join(',')];
     rows.forEach(function (r) {
-      lines.push([
-        r.full_name, r.company_name, r.email, CAT[r.category] || r.category,
-        r.profile_link || '', r.status, when(r.created_at), r.proposal
-      ].map(csvCell).join(','));
+      lines.push([r.full_name, r.company_name, r.email, CAT[r.category] || r.category, r.profile_link || '', r.status, when(r.created_at), r.proposal].map(csvCell).join(','));
     });
     var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     var url = URL.createObjectURL(blob);
@@ -9084,22 +10061,143 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
     alertIn($('gzPartnerAlert'), 'ok', 'Exported ' + rows.length + ' application' + (rows.length === 1 ? '' : 's') + ' to CSV.');
   }
 
+  /* -------------------------------------------------------------- realtime -- */
+  function startRealtime() {
+    var sb = client();
+    if (!sb || P.rt || typeof sb.channel !== 'function') return;
+    try {
+      P.rt = sb.channel('gzg-partner-admin-' + Math.random().toString(36).slice(2, 8))
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: TABLE }, function (payload) {
+          var row = payload && payload.new;
+          if (!row || !row.id) return;
+          if (findRow(row.id)) return;
+          row.reviewed_at = null;
+          P.rows.unshift(row);
+          P.fresh[row.id] = Date.now();
+          onIncoming(row, 1);
+        })
+        .subscribe();
+    } catch (e) { P.rt = null; }
+  }
+
+  function onIncoming(row, count) {
+    var label = (row && row.full_name ? row.full_name : 'Someone') + (row && row.company_name ? ' · ' + row.company_name : '');
+    toast('NEW PARTNERSHIP APPLICATION! ' + label + (count > 1 ? ' (+' + (count - 1) + ' more)' : ''));
+    P.soundOnArrival = true;
+    loadStats();
+    if (P.stats) { /* paintStats handles the bell */ }
+    renderAll();
+    stampSync();
+    if (P.sound) beep();
+    var bell = $('pzBell');
+    if (bell) { bell.classList.remove('is-ringing'); void bell.offsetWidth; bell.classList.add('is-ringing'); }
+  }
+
+  var toastTimer = 0;
+  function toast(text) {
+    var box = $('pzToast');
+    var label = $('pzToastText');
+    if (!box || !label) return;
+    label.textContent = text;
+    box.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { box.classList.remove('is-on'); }, 7000);
+  }
+
+  function ringBell() {
+    var bell = $('pzBell');
+    if (!bell) return;
+    bell.classList.remove('is-ringing');
+    void bell.offsetWidth;
+    bell.classList.add('is-ringing');
+  }
+
+  /* ---------------------------------------------------------------- sound -- */
+  function soundEnabled() {
+    try { return localStorage.getItem(SOUND_KEY) === '1'; } catch (e) { return false; }
+  }
+  function paintSound() {
+    P.sound = soundEnabled();
+    var btn = $('pzSoundBtn');
+    if (btn) btn.setAttribute('aria-pressed', P.sound ? 'true' : 'false');
+    var sw = $('pzSoundSwitch');
+    if (sw) sw.setAttribute('aria-pressed', P.sound ? 'true' : 'false');
+    var state = $('pzSoundState');
+    if (state) state.textContent = P.sound ? 'ON' : 'OFF';
+  }
+  function toggleSound() {
+    P.sound = !soundEnabled();
+    try { localStorage.setItem(SOUND_KEY, P.sound ? '1' : '0'); } catch (e) {}
+    paintSound();
+    if (P.sound) beep();
+  }
+  function beep() {
+    if (!P.sound) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!P.ac) P.ac = new AC();
+      var ac = P.ac;
+      if (ac.state === 'suspended') ac.resume();
+      var t0 = ac.currentTime;
+      [[880, 0], [1320, 0.12]].forEach(function (pair) {
+        var o = ac.createOscillator();
+        var g = ac.createGain();
+        o.type = 'sine';
+        o.frequency.value = pair[0];
+        g.gain.setValueAtTime(0.0001, t0 + pair[1]);
+        g.gain.exponentialRampToValueAtTime(0.09, t0 + pair[1] + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + pair[1] + 0.24);
+        o.connect(g);
+        g.connect(ac.destination);
+        o.start(t0 + pair[1]);
+        o.stop(t0 + pair[1] + 0.26);
+      });
+    } catch (e) {}
+  }
+
+  /* --------------------------------------------------------------- popover -- */
+  function closeNotifPop() {
+    var pop = $('pzNotifPanel');
+    var bell = $('pzBell');
+    if (pop) pop.hidden = true;
+    if (bell) bell.setAttribute('aria-expanded', 'false');
+  }
+  function toggleNotifPop() {
+    var pop = $('pzNotifPanel');
+    var bell = $('pzBell');
+    if (!pop) return;
+    var open = pop.hidden;
+    pop.hidden = !open;
+    if (bell) bell.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { renderNotifList(); loadStats(); }
+  }
+
   function denied() {
+    var box = $('pzDenied');
+    if (box) box.hidden = false;
     var list = $('gzPartnerList');
     if (list) list.innerHTML = '<p class="gzempty">Access denied. Only the GEN Z GAMER administrator account can open partnership applications.</p>';
     var count = $('gzPartnerCount');
     if (count) count.textContent = 'ACCESS DENIED';
-    paintStats();
+    var bell = $('pzBell');
+    if (bell) bell.hidden = true;
+    ['pzStatTotal', 'pzStatNew', 'pzStatPending', 'pzStatApproved', 'pzStatRejected'].forEach(function (id) {
+      if ($(id)) $(id).textContent = '—';
+    });
   }
 
   function onAdminOpen() {
     var st = appState();
-    /* the existing admin panel already verified the role; re-check on the server
-       so the partnership list is never fetched on a guess */
     if (!st || !st.sb) return;
     if (!st.isAdmin) { denied(); return; }
+    var box = $('pzDenied');
+    if (box) box.hidden = true;
+    paintSound();
+    startRealtime();
     loadStats();
-    if (partnersVisible() || !P.loaded) loadList();
+    if (P.loaded) renderAll();
+    loadList(false);
   }
 
   function wireAdmin() {
@@ -9107,17 +10205,26 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
       btn.addEventListener('click', function () { switchAdminTab(btn.getAttribute('data-admtab')); });
     });
 
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pzview]'), function (btn) {
+      btn.addEventListener('click', function () { switchView(btn.getAttribute('data-pzview')); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pzview-go]'), function (btn) {
+      btn.addEventListener('click', function () { switchView(btn.getAttribute('data-pzview-go')); });
+    });
+
     ['gzPartnerSearch', 'gzPartnerStatus', 'gzPartnerCat', 'gzPartnerSort'].forEach(function (id) {
       var node = $(id);
       if (!node) return;
-      node.addEventListener('input', function () { P.page = 0; renderList(); });
-      node.addEventListener('change', function () { P.page = 0; renderList(); });
+      var run = function () { P.page = 0; renderList(); };
+      node.addEventListener('input', run);
+      node.addEventListener('change', run);
     });
 
     var refresh = $('gzPartnerRefresh');
     if (refresh) refresh.addEventListener('click', function () {
       if (P.loading) return;
       alertIn($('gzPartnerAlert'), '', '');
+      P.loaded = false;
       loadAll(false);
     });
 
@@ -9138,9 +10245,45 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
       var id = wrap.getAttribute('data-id');
       var act = btn.getAttribute('data-act');
       if (act === 'view') openDetail(id);
+      else if (act === 'read') markRead(id, btn);
       else if (act === 'delete') deleteRow(id, btn);
       else setStatus(id, act, btn);
     });
+
+    var recent = $('pzRecentList');
+    if (recent) recent.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-open]') : null;
+      if (btn) openDetail(btn.getAttribute('data-open'));
+    });
+
+    var pop = $('pzNotifPanel');
+    if (pop) pop.addEventListener('click', function (e) {
+      var open = e.target && e.target.closest ? e.target.closest('[data-open]') : null;
+      if (open) { var id = open.getAttribute('data-open'); closeNotifPop(); openDetail(id); return; }
+      if (e.target && e.target.closest && e.target.closest('[data-pzview-go]')) { switchView('notifs'); }
+    });
+    var hist = $('pzNotifHistory');
+    if (hist) hist.addEventListener('click', function (e) {
+      var read = e.target && e.target.closest ? e.target.closest('[data-read]') : null;
+      if (read) { markRead(read.getAttribute('data-read'), read); return; }
+      var open = e.target && e.target.closest ? e.target.closest('[data-open]') : null;
+      if (open) openDetail(open.getAttribute('data-open'));
+    });
+
+    var bell = $('pzBell');
+    if (bell) bell.addEventListener('click', function (e) { e.stopPropagation(); toggleNotifPop(); });
+    var popEl = $('pzNotifPanel');
+    if (popEl) popEl.addEventListener('click', function (e) { e.stopPropagation(); });
+
+    var markAll = $('pzNotifMarkAll');
+    if (markAll) markAll.addEventListener('click', function () { markAllRead(markAll); });
+    var histMark = $('pzHistMarkAll');
+    if (histMark) histMark.addEventListener('click', function () { markAllRead(histMark); });
+
+    var sBtn = $('pzSoundBtn');
+    if (sBtn) sBtn.addEventListener('click', toggleSound);
+    var sSw = $('pzSoundSwitch');
+    if (sSw) sSw.addEventListener('click', toggleSound);
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-pzdlg-close]'), function (node) {
       node.addEventListener('click', closeDetail);
@@ -9155,18 +10298,29 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
       else setStatus(P.detail, act, btn);
     });
 
-    /* keep the dashboard current while it is on screen */
-    P.timer = setInterval(function () {
-      if (document.visibilityState !== 'visible' || !partnersVisible() || P.loading) return;
-      loadAll(false);
-    }, 45000);
+    /* reload whenever the dashboard becomes visible again */
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && partnersVisible()) { loadStats(); loadList(true); }
+    });
+
+    /* polling fallback: every 20s while the dashboard is on screen. Realtime
+       events (when the publication allows them) make this effectively backup. */
+    if (!P.poll) {
+      P.poll = setInterval(function () {
+        if (document.visibilityState !== 'visible' || !partnersVisible() || P.loading) return;
+        loadStats();
+        loadList(true);
+      }, 20000);
+    }
   }
 
-  /* --------------------------------------------------------------- wiring -- */
+  /* ---------------------------------------------------------------- wiring -- */
   function wirePage() {
     document.addEventListener('click', function (e) {
       var opener = e.target && e.target.closest ? e.target.closest('[data-pz-open]') : null;
       if (opener) { e.preventDefault(); openPage(); return; }
+      var scroller = e.target && e.target.closest ? e.target.closest('[data-pz-scroll]') : null;
+      if (scroller) { e.preventDefault(); scrollToApply('', true); return; }
       var closer = e.target && e.target.closest ? e.target.closest('[data-pz-close]') : null;
       if (closer) {
         var href = closer.getAttribute('href');
@@ -9174,23 +10328,83 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
         closePage();
         if (href && href.charAt(0) === '#' && href !== '#partnership') {
           var target = document.querySelector(href);
-          if (target) setTimeout(function () { target.scrollIntoView({ behavior: 'smooth' }); }, 120);
+          if (target) setTimeout(function () { target.scrollIntoView({ behavior: 'smooth' }); }, 140);
         }
       }
     });
 
+    /* click anywhere else closes the notification popover */
+    document.addEventListener('click', function (e) {
+      var pop = $('pzNotifPanel');
+      if (!pop || pop.hidden) return;
+      if (e.target && e.target.closest && e.target.closest('.cmd__bellwrap')) return;
+      closeNotifPop();
+    });
+
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
+      var pop = $('pzNotifPanel');
+      if (pop && !pop.hidden) { closeNotifPop(); return; }
       var dlg = $('pzDetail');
       if (dlg && !dlg.hidden) { closeDetail(); return; }
       if (pzOpen) closePage();
     });
+
+    window.addEventListener('resize', function () {
+      if (!pzOpen) return;
+      fxSize();
+      fxSeed();
+    });
+  }
+
+  /* Email deep link: …/#partnership-admin=<uuid> opens that application for the
+     signed-in administrator. Visitors who are not the admin see nothing beyond
+     the normal login gate. */
+  function deepLinkAdmin() {
+    var m = /^#partnership-admin=([0-9a-f-]{36})$/i.exec(location.hash || '');
+    if (!m) return;
+    var id = m[1];
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      var st = appState();
+      var btn = $('pflAdmin');
+      if (st && st.isAdmin && btn) {
+        clearInterval(timer);
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+        try { btn.click(); } catch (e) {}
+        var waited = 0;
+        var opened = setInterval(function () {
+          waited++;
+          var pane = document.querySelector('[data-gzpane="admin"]');
+          if (pane && !pane.hidden) {
+            clearInterval(opened);
+            switchAdminTab('partners');
+            switchView('apps');
+            var looks = 0;
+            var find = setInterval(function () {
+              looks++;
+              if (findRow(id)) { clearInterval(find); openDetail(id); }
+              else if (looks > 25) clearInterval(find);
+            }, 500);
+          } else if (waited > 40) {
+            clearInterval(opened);
+          }
+        }, 300);
+      } else if (tries > 100) {
+        clearInterval(timer);
+      }
+    }, 1200);
   }
 
   function init() {
     wirePage();
     wireForm();
     wireAdmin();
+    deepLinkAdmin();
+    paintSound();
+    updateCount();
+    updateProgress();
     if (location.hash === '#partnership') setTimeout(function () { openPage(false); }, 600);
     window.addEventListener('hashchange', function () {
       if (location.hash === '#partnership' && !pzOpen) openPage(false);
@@ -9201,7 +10415,7 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
     open: openPage,
     close: closePage,
     onAdminOpen: onAdminOpen,
-    refresh: function () { loadAll(false); },
+    refresh: function () { if (appState() && appState().isAdmin) loadAll(false); },
     state: P
   };
 
@@ -9209,6 +10423,7 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
   else init();
 })();
 </script>
+
 
 </body>
 </html>
