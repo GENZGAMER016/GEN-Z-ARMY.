@@ -3601,6 +3601,9 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
             '<span class="hint" style="margin:0 0 0 auto">' + esc((YT.status && YT.status.detail) || '') + '</span>' +
           '</div></div>' +
 
+          '<div class="card" style="margin-bottom:14px"><div class="section-title" style="margin-top:0"><h3>Live monitoring</h3><span>read-only</span></div>' +
+            '<div id="lvMon"><p class="hint">Checking YouTube…</p></div></div>' +
+
           (connected ? '<div id="ytData"></div>' : ytSetup()) +
 
           '<div class="section-title"><h3>Website video content</h3><span>' + managed.length + ' managed items</span></div>' +
@@ -3622,11 +3625,78 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
             'so those controls are deliberately absent rather than pretend buttons.</div></div>';
 
         if (connected) loadYt();
+        loadLiveMon();
         var btn = v.querySelector('#ytRefresh');
         if (btn) btn.addEventListener('click', loadYt);
       });
     }
   };
+
+  function lvEsc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* Read-only live monitor. It never starts or stops anything: the site
+     follows YouTube by itself, this panel only reports what was seen. */
+  function loadLiveMon() {
+    var box = G.el('lvMon');
+    if (!box) return;
+    if (!box.querySelector('[data-lvmon]')) {
+      box.innerHTML = '<p class="hint" data-lvmon>Checking YouTube…</p>';
+    }
+
+    G.q(G.sb().functions.invoke('youtube-live')).then(function (res) {
+      var d = res && res.data;
+      if (!d || d.ok !== true) {
+        throw new Error((d && d.error && d.error.message) || 'the youtube-live function returned no status');
+      }
+
+      var live = d.live || null;
+      var transition = d.transition || null;
+      var api = d.api || {};
+      var source = d.source === 'youtube-data-api'
+        ? 'YouTube Data API v3'
+        : d.source === 'youtube-public-pages'
+          ? 'YouTube channel pages'
+          : 'no answer yet';
+
+      var status = d.state === 'live'
+        ? '<span class="dot dot--ok"></span> <b>LIVE NOW</b>'
+        : d.state === 'offline'
+          ? '<span class="dot dot--warn"></span> Offline'
+          : '<span class="dot dot--warn"></span> Unknown — checking again';
+
+      var rows = [
+        ['Stream status', status],
+        ['Stream title', live ? lvEsc(live.title) : '—'],
+        ['Video ID', live ? '<code>' + lvEsc(live.videoId) + '</code>' : '—'],
+        ['Last successful check', d.checkedAt ? lvEsc(G.ago(d.checkedAt)) : '—'],
+        ['YouTube connection', lvEsc(source) + (api.configured ? ' · API key set' : ' · no API key needed')],
+        ['Last detected transition', transition
+          ? lvEsc(transition.from) + ' → ' + lvEsc(transition.to) + ' · ' + lvEsc(G.ago(transition.at))
+          : 'none recorded yet']
+      ];
+
+      box.innerHTML =
+        '<div class="dl" data-lvmon>' + rows.map(function (row) {
+          return '<dt>' + row[0] + '</dt><dd>' + row[1] + '</dd>';
+        }).join('') + '</div>' +
+        '<p class="hint" style="margin-top:10px">Read-only. The public page follows YouTube automatically; nothing here has to be switched on. The stream title and video ID come from the same check the visitors use.</p>' +
+        '<button class="btn btn--sm" type="button" id="lvMonRefresh" style="margin-top:10px">Check again</button>';
+
+      var again = G.el('lvMonRefresh');
+      if (again) again.addEventListener('click', loadLiveMon);
+    }).catch(function (err) {
+      box.innerHTML =
+        '<p class="hint" data-lvmon>Live status could not be read: ' + lvEsc(G.errText(err)) + '</p>' +
+        '<p class="hint">Deploy the <code>youtube-live</code> function (see the setup card below). The public page shows a “checking” message until then — it never reports the channel as offline.</p>' +
+        '<button class="btn btn--sm" type="button" id="lvMonRefresh" style="margin-top:10px">Try again</button>';
+      var retry = G.el('lvMonRefresh');
+      if (retry) retry.addEventListener('click', loadLiveMon);
+    });
+  }
 
   function ytSetup() {
     return '<div class="card"><div class="section-title" style="margin-top:0"><h3>Connect the channel</h3></div>' +
