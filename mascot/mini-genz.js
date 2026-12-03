@@ -111,6 +111,9 @@
     lastHoverAt: 0,
     lastQuipAt: 0,
     lastInteraction: Date.now(),
+    bubbleSource: '',
+    speechSource: 'chat',
+    hoverSeen: {},
     bubbleTimer: 0,
     history: [],
     lastSend: 0,
@@ -516,8 +519,9 @@
     S.voice = best || list[0];
   }
 
-  function speak(text, mood) {
+  function speak(text, mood, source) {
     var plain = cleanForSpeech(text);
+    S.speechSource = source || 'chat';
     if (mood) setMood(mood, 1800);
     if (!plain || !prefs.voice || !S.interacted || !w.speechSynthesis || !w.SpeechSynthesisUtterance) return;
     if (clamp(Number(prefs.vol), 0, 1) <= 0) return;
@@ -601,6 +605,7 @@
     el.bubble.innerHTML = html;
     el.bubble.classList.add('is-on');
     S.bubbleOn = true;
+    S.bubbleSource = opts.source || 'idle';
     clearTimeout(S.bubbleTimer);
     var ms = opts.ms || Math.max(4200, Math.min(10000, 2600 + String(html).length * 26));
     S.bubbleTimer = setTimeout(function () { hideBubble(); }, ms);
@@ -616,7 +621,7 @@
     var html = renderInline(text) + linkRow(opts.links);
     bubble(html, opts);
     if (mood) setMood(mood, opts.hold || 2600);
-    if (opts.voice !== false) speak(text, mood);
+    if (opts.voice !== false) speak(text, mood, opts.source || 'chat');
   }
 
   function linkRow(links) {
@@ -904,14 +909,17 @@
     'a[href*="twitch"]', 'a[href*="twitter"], a[href*="x.com"]',
     '.navi', '.lunav', '.ludrawer', '#drawer nav a', 'nav a[href^="#"]',
     'section[id]', '#hero', '#character', '#about', '#schedule', '#content',
-    '#army', '#feedback', '.pz', '.pz__cats'
+    '#army', '#feedback', '.pz', '.pz__cats, .pz__apply',
+    'a[href^="mailto"]', '[data-game], .game, .game-card, .games a, .sch__game'
   ].join(',');
 
   function hoverKey(node) {
     if (!node) return '';
     if (node.closest('[data-live-open]')) return 'live';
     if (node.closest('[data-lu-open]')) return 'latest';
-    if (node.closest('[data-pz-open]') || node.closest('.pz')) return 'partnership';
+    if (node.closest('[data-pz-open]') || node.closest('.pz') || node.closest('.pz__apply')) return 'partnership';
+    if (node.closest('a[href^="mailto"]')) return 'contact';
+    if (node.closest('[data-game], .game-card, .game, .games a, .sch__game')) return 'games';
     if (node.closest('a[href*="youtube.com"]')) return 'youtube';
     if (node.closest('a[href*="discord"], a[href*="instagram"], a[href*="twitch"], a[href*="twitter"], a[href*="x.com"]')) return 'social';
 
@@ -941,27 +949,37 @@
     if (S.hoverKey === key) return;
     clearTimeout(S.hoverTimer);
 
-    /* never talk over the chat, the current sentence or a fresh joke.
-       Do not latch the section either, or it could never react again. */
-    if (S.opened || S.speaking || S.bubbleOn || Date.now() - S.lastQuipAt < 3200 || Date.now() - S.hoverAt < 7000) {
+    /* Hover wins over random/idle chatter (and its speech bubble), but never
+       interrupts a real chat reply. Do not latch the section either, or it
+       could never react again. */
+    var idleSpeech = S.speaking && S.speechSource !== 'chat';
+    var idleBubble = S.bubbleOn && S.bubbleSource !== 'chat';
+    var lastKeyAt = S.hoverSeen[key] || 0;
+    if (S.opened || (S.speaking && !idleSpeech) || (S.bubbleOn && !idleBubble) ||
+        Date.now() - S.lastQuipAt < 3200 || Date.now() - S.hoverAt < 6000 ||
+        Date.now() - lastKeyAt < 22000) {
       S.hoverKey = '';
       return;
     }
+    if (idleSpeech) stopSpeech();
+    if (idleBubble) hideBubble();
+    if (w.MGZ_COMEDY) w.MGZ_COMEDY.visited(key);
 
     S.hoverKey = key;
 
     S.hoverTimer = setTimeout(function () {
-      var lines = (KB.hover && KB.hover[key]) || [];
-      if (!lines.length) return;
-      var line = shuffleBag(lines, 'hover:' + key);
+      var reaction = w.MGZ_COMEDY ? w.MGZ_COMEDY.react(key) : null;
+      var line = reaction ? reaction.text : shuffleBag((KB.hover && KB.hover[key]) || [], 'hover:' + key);
       if (!line) return;
       S.hoverAt = Date.now();
       S.lastQuipAt = Date.now();
-      var mood = key === 'live' ? 'excited'
-        : key === 'partnership' || key === 'schedule' || key === 'about' ? 'thinking'
-        : key === 'youtube' || key === 'latest' ? 'laughing'
+      S.hoverSeen[key] = Date.now();
+      var mood = reaction ? reaction.mood
+        : key === 'live' || key === 'games' || key === 'army' ? 'excited'
+        : key === 'partnership' || key === 'schedule' || key === 'about' || key === 'contact' ? 'thinking'
+        : key === 'youtube' || key === 'content' ? 'laughing'
         : 'happy';
-      say(line, mood, { ms: 6200 });
+      say(line, mood, { ms: 6400, source: 'hover' });
     }, 460);
   }
 
@@ -973,10 +991,15 @@
 
   /* ------------------------------------------------------------------- jokes */
   function nextLineSource() {
+    if (w.MGZ_COMEDY) {
+      var reaction = w.MGZ_COMEDY.idle();
+      if (reaction) return reaction;
+    }
     var wantsJoke = prefs.jokes && Math.random() < 0.55;
     var pool = wantsJoke ? KB.jokes : KB.idleLines;
     if (!pool || !pool.length) pool = KB.jokes || KB.idleLines || [];
-    return shuffleBag(pool, 'quiet');
+    var fallback = shuffleBag(pool, 'quiet');
+    return fallback ? { text: fallback, mood: 'happy' } : null;
   }
 
   function tick() {
@@ -986,11 +1009,12 @@
     if (Date.now() - S.lastInteraction < 14000) return scheduleTick();
     if (Date.now() - S.lastQuipAt < 28000) return scheduleTick();
 
-    var line = nextLineSource();
-    if (!line) return scheduleTick();
+    var pick = nextLineSource();
+    if (!pick) return scheduleTick();
+    var line = pick.text || pick;
     S.lastQuipAt = Date.now();
-    var mood = prefs.jokes && (KB.jokes || []).indexOf(line) !== -1 ? 'laughing' : 'happy';
-    say(line, mood, { voice: false, ms: 7000 });
+    var mood = pick.mood || (prefs.jokes && (KB.jokes || []).indexOf(line) !== -1 ? 'laughing' : 'happy');
+    say(line, mood, { voice: false, ms: 7000, source: 'idle' });
     scheduleTick();
   }
 
@@ -1394,7 +1418,13 @@
         else showMascot();
       });
     },
-    state: function () { return { opened: S.opened, mood: S.mood, remote: S.remoteState, prefs: prefs, voice: S.voice ? S.voice.name : '' }; },
+    state: function () {
+      return {
+        opened: S.opened, mood: S.mood, remote: S.remoteState, prefs: prefs,
+        voice: S.voice ? S.voice.name : '',
+        comedy: w.MGZ_COMEDY ? w.MGZ_COMEDY.stats().seen : 0
+      };
+    },
     brain: function () {
       return {
         state: S.remoteState,
