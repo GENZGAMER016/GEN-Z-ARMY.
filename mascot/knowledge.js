@@ -361,7 +361,8 @@
 
     if (best && bestScore >= 1.5) {
       if (best.jokes) {
-        return { text: pick(KB.jokes), mood: 'laughing', links: [] };
+        var comedy = w.MGZ_COMEDY && w.MGZ_COMEDY.joke();
+        return { text: comedy ? comedy.text : pick(KB.jokes), mood: 'laughing', links: [] };
       }
       var text = best.answer || pick(KB.fallback);
       return { text: text, mood: best.mood || 'happy', links: best.links || [], liveCheck: !!best.liveCheck };
@@ -392,6 +393,10 @@
         if (!row || !row.key || !row.text) return;
         KB.hover[row.key] = (KB.hover[row.key] || []).concat(row.text);
       });
+    }
+    /* keep the comedy engine in sync with admin-added lines */
+    if (w.MGZ_COMEDY && typeof w.MGZ_COMEDY.extend === 'function') {
+      w.MGZ_COMEDY.extend(patch);
     }
   };
 })(window);
