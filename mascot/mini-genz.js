@@ -76,6 +76,7 @@
     size: 1,
     vol: 0.9,
     rate: 1,
+    pitch: 0.72,
     x: null,
     y: null
   };
@@ -122,6 +123,8 @@
     drag: null,
     dragMoved: false,
     interacted: false,
+    speechToken: 0,
+    speechGuard: 0,
     resting: false,
     sessionSeen: {}
   };
@@ -187,7 +190,9 @@
       '<div class="mgz-stage" id="mgzStage">' +
         '<span class="mgz-glow" aria-hidden="true"></span>' +
         '<button class="mgz-char" id="mgzChar" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mgzPanel" aria-label="Talk to MINI GEN-Z">' +
-          '<span class="mgz-frames" id="mgzFrames">' + frameTag('idle') + '</span>' +
+          '<span class="mgz-frames" id="mgzFrames">' +
+            Object.keys(BODY_FRAMES).map(frameTag).join('') +
+          '</span>' +
         '</button>' +
         '<span class="mgz-tag">Mini GEN-Z</span>' +
         '<div class="mgz-tools" id="mgzTools">' +
@@ -220,6 +225,7 @@
         '<div class="mgz-row"><span>Size</span><input type="range" id="mgzSize" min="0.7" max="1.5" step="0.05" value="' + prefs.size + '"></div>' +
         '<div class="mgz-row"><span>Voice volume</span><input type="range" id="mgzVol" min="0" max="1" step="0.05" value="' + prefs.vol + '"></div>' +
         '<div class="mgz-row"><span>Voice speed</span><input type="range" id="mgzRate" min="0.7" max="1.3" step="0.05" value="' + prefs.rate + '"></div>' +
+        '<div class="mgz-row"><span>Voice depth (lower = deeper)</span><input type="range" id="mgzPitch" min="0.5" max="1.2" step="0.02" value="' + prefs.pitch + '"></div>' +
         '<div class="mgz-actions">' +
           '<button class="mgz-act" id="mgzResetPos" type="button">Reset position</button>' +
           '<button class="mgz-act" id="mgzSpeakTest" type="button">Test voice</button>' +
@@ -413,19 +419,18 @@
   }
 
   /* ------------------------------------------------------------- speaking */
+  /* the mouth only moves while sound is actually coming out of the browser */
   function speakingFramesOn(on) {
     if (on === S.talking) return;
     S.talking = on;
-    clearInterval(S.mouthTimer);
+    clearTimeout(S.mouthTimer);
     if (on) {
       el.root.classList.add('mgz-talking');
       var base = bodyFrameFor(S.mood);
-      var ticks = 0;
       var step = function () {
-        ticks++;
-        showFrame(ticks % 2 ? 'talk' : base);
+        showFrame(S.activeFrame === 'talk' ? base : 'talk');
+        S.mouthTimer = setTimeout(step, rnd(78, 128));
       };
-      S.mouthTimer = setInterval(step, 96);
       step();
     } else {
       el.root.classList.remove('mgz-talking');
@@ -433,13 +438,68 @@
     }
   }
 
+  /* one word-shaped mouth pop, fired on every spoken word boundary */
+  function flapHit() {
+    if (!S.talking || !el.frames) return;
+    var base = bodyFrameFor(S.mood);
+    el.frames.classList.add('is-hit');
+    showFrame('talk');
+    setTimeout(function () {
+      if (S.talking) showFrame(base);
+      if (el.frames) el.frames.classList.remove('is-hit');
+    }, 55);
+  }
+
   function cleanForSpeech(text) {
     return String(text || '')
       .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
       .replace(/\*\*([^*]+)\*\*/g, '$1')
       .replace(/[#*>_`]/g, '')
+      .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')
       .replace(/\s+/g, ' ')
       .trim();
+  }
+
+  /* long AI answers are spoken sentence by sentence so the whole reply is heard */
+  function splitForSpeech(plain) {
+    var out = [];
+    var buf = '';
+    var pieces = String(plain).match(/[^.!?…]+[.!?…]*/g) || [plain];
+    pieces.forEach(function (piece) {
+      String(piece).trim().split(/\s+/).forEach(function (word) {
+        if (!word) return;
+        if ((buf + ' ' + word).trim().length > 180) {
+          if (buf.trim()) out.push(buf.trim());
+          buf = '';
+        }
+        buf = (buf + ' ' + word).trim();
+      });
+    });
+    if (buf.trim()) out.push(buf.trim());
+    return out.slice(0, 14);
+  }
+
+  var MALE_NAME = /(male|guy|ryan|david|mark|daniel|alex|james|george|prabhat|rishi|ravi|oliver|arthur|matthew|brian|fred|christopher|nathan|aaron|adam|liam|eric)(\b|$)/i;
+  var FEMALE_NAME = /(female|zira|susan|samantha|karen|serena|victoria|moira|fiona|tessa|kate|veena|heera|kalpana|sonia|natasha|libby|aria|jenny|michelle|ava|allison|emma|joanna|salli|kendra|ivy|nicole|amy|ruth|clara|catherine|hazel|neerja|swara|ananya|priya|ishita)\b/i;
+
+  /* pick the deepest sounding male English voice this device offers */
+  function voiceScore(v) {
+    var name = (v.name || '') + ' ' + (v.voiceURI || '');
+    var lang = String(v.lang || '').toLowerCase();
+    if (!/^en/.test(lang)) return -1000;
+    var score = 0;
+    if (/en[-_]gb/.test(lang)) score += 6;
+    if (/en[-_]in/.test(lang)) score += 5;
+    if (/en[-_]us/.test(lang)) score += 4;
+    if (/en[-_]au|en[-_]ca|en[-_]ie|en[-_]nz/.test(lang)) score += 2;
+    if (/google uk english male/i.test(name)) score += 20;
+    if (/\bmale\b/i.test(name)) score += 8;
+    if (MALE_NAME.test(name)) score += 10;
+    if (/\bfemale\b/i.test(name)) score -= 12;
+    if (FEMALE_NAME.test(name)) score -= 14;
+    if (/natural/i.test(name)) score += 3;
+    if (/google/i.test(name)) score += 2;
+    return score;
   }
 
   function initVoices() {
@@ -447,64 +507,86 @@
     var list = w.speechSynthesis.getVoices() || [];
     if (!list.length) return;
     S.voices = list;
-    var want = [
-      /google uk english male/i, /en-in/i, /en-gb.*male/i, /google us english/i,
-      /microsoft.*(guy|ryan|prabhat|george)/i, /en[-_]in/i, /en[-_]gb/i
-    ];
-    var chosen = null;
-    for (var i = 0; i < want.length && !chosen; i++) {
-      chosen = list.filter(function (v) { return want[i].test((v.name || '') + ' ' + (v.lang || '')); })[0] || null;
-    }
-    if (!chosen) chosen = list.filter(function (v) { return /^en/i.test(v.lang || ''); })[0] || null;
-    S.voice = chosen || list[0];
+    var best = null;
+    var bestScore = -9999;
+    list.forEach(function (v) {
+      var score = voiceScore(v);
+      if (score > bestScore) { bestScore = score; best = v; }
+    });
+    S.voice = best || list[0];
   }
 
-  function speak(text, mood, opts) {
+  function speak(text, mood) {
     var plain = cleanForSpeech(text);
     if (mood) setMood(mood, 1800);
     if (!plain || !prefs.voice || !S.interacted || !w.speechSynthesis || !w.SpeechSynthesisUtterance) return;
+    if (clamp(Number(prefs.vol), 0, 1) <= 0) return;
     S.lastQuipAt = Date.now();
 
-    try { w.speechSynthesis.cancel(); } catch (e) {}
+    stopSpeech();
 
-    var u = new w.SpeechSynthesisUtterance(plain.slice(0, 320));
-    if (S.voice) u.voice = S.voice;
-    u.rate = clamp(Number(prefs.rate) || 1, 0.7, 1.3);
-    u.pitch = 1.06;
-    u.volume = clamp(Number(prefs.vol), 0, 1);
+    var chunks = splitForSpeech(plain);
+    if (!chunks.length) return;
 
-    S.utterance = u;
+    var token = S.speechToken;
+    var left = chunks.length;
+    var totalMs = 0;
+
     S.speaking = true;
-
-    u.onstart = function () { S.speaking = true; speakingFramesOn(true); };
-
-    u.onboundary = function (ev) {
-      var base = bodyFrameFor(S.mood);
-      if (S.speaking && S.talking) {
-        el.frames.classList.add('is-hit');
-        showFrame('talk');
-        setTimeout(function () { if (S.talking) showFrame(base); el.frames.classList.remove('is-hit'); }, 55);
-      }
-    };
+    speakingFramesOn(true);
 
     var done = function () {
+      if (token !== S.speechToken) return;
+      left -= 1;
+      if (left > 0) return;
       S.speaking = false;
       S.utterance = null;
+      clearTimeout(S.speechGuard);
+      S.speechGuard = 0;
       speakingFramesOn(false);
       beginIdleCycle();
     };
-    u.onend = done;
-    u.onerror = done;
 
-    try {
-      w.speechSynthesis.speak(u);
-    } catch (e) {
-      S.speaking = false;
-      speakingFramesOn(false);
-    }
+    chunks.forEach(function (chunk) {
+      var u = new w.SpeechSynthesisUtterance(chunk);
+      if (S.voice) u.voice = S.voice;
+      u.lang = (S.voice && S.voice.lang) || 'en-US';
+      u.rate = clamp(Number(prefs.rate) || 1, 0.7, 1.3);
+      u.pitch = clamp(Number(prefs.pitch) || 0.72, 0.5, 1.2);
+      u.volume = clamp(Number(prefs.vol), 0, 1);
+      totalMs += Math.max(900, Math.round(chunk.length * 68 / Math.max(0.7, u.rate)));
+
+      u.onstart = function () {
+        if (token !== S.speechToken) return;
+        S.utterance = u;
+        S.speaking = true;
+        speakingFramesOn(true);
+      };
+      u.onboundary = function () {
+        if (token === S.speechToken) flapHit();
+      };
+      u.onend = done;
+      u.onerror = done;
+
+      try { w.speechSynthesis.speak(u); } catch (e) { done(); }
+    });
+
+    /* if a browser silently refuses to speak, the mouth must not flap forever */
+    clearTimeout(S.speechGuard);
+    S.speechGuard = setTimeout(function () {
+      if (token === S.speechToken && S.speaking) {
+        S.speechToken += 1;
+        S.speaking = false;
+        S.utterance = null;
+        speakingFramesOn(false);
+      }
+    }, totalMs + 6000);
   }
 
   function stopSpeech() {
+    S.speechToken = (S.speechToken || 0) + 1;
+    clearTimeout(S.speechGuard);
+    S.speechGuard = 0;
     if (!w.speechSynthesis) return;
     try { w.speechSynthesis.cancel(); } catch (e) {}
     S.speaking = false;
@@ -789,6 +871,7 @@
     }
     S.sends.push(now);
     S.lastSend = now;
+    S.interacted = true;
 
     pushMsg('me', text);
     if (el.input) { el.input.value = ''; }
@@ -1087,6 +1170,7 @@
     var size = d.getElementById('mgzSize');
     var vol = d.getElementById('mgzVol');
     var rate = d.getElementById('mgzRate');
+    var pitch = d.getElementById('mgzPitch');
 
     voiceBox.addEventListener('change', function () {
       prefs.voice = voiceBox.checked;
@@ -1114,6 +1198,11 @@
 
     rate.addEventListener('input', function () {
       prefs.rate = clamp(Number(rate.value), 0.7, 1.3);
+      savePrefs();
+    });
+
+    pitch.addEventListener('input', function () {
+      prefs.pitch = clamp(Number(pitch.value) || 0.72, 0.5, 1.2);
       savePrefs();
     });
 
@@ -1305,7 +1394,7 @@
         else showMascot();
       });
     },
-    state: function () { return { opened: S.opened, mood: S.mood, remote: S.remoteState, prefs: prefs }; },
+    state: function () { return { opened: S.opened, mood: S.mood, remote: S.remoteState, prefs: prefs, voice: S.voice ? S.voice.name : '' }; },
     brain: function () {
       return {
         state: S.remoteState,
