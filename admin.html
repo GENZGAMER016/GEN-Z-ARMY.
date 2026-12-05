@@ -3334,6 +3334,26 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
             '<label class="field"><span>Website title</span><input class="input" id="stSeoTitle" maxlength="120" value="' + esc(seo.title || '') + '"></label>' +
             '<label class="field"><span>Meta description</span><textarea class="textarea" id="stSeoDesc" rows="3" maxlength="320">' + esc(seo.description || '') + '</textarea>' +
               '<p class="hint">Aim for 150–160 characters. ' + esc(String((seo.description || '').length)) + ' used.</p></label>' +
+            '<div style="margin:0 0 14px">' +
+              '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px">' +
+                '<span style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8b84">SEO / Social preview image</span>' +
+                '<span class="hint" style="margin:0">1200 × 630 recommended</span>' +
+              '</div>' +
+              '<div style="position:relative;border:1px solid rgba(255,255,255,.09);border-radius:10px;overflow:hidden;background:#0d0d10;aspect-ratio:1200/630;margin-bottom:10px">' +
+                '<img id="stSeoImagePreview" alt="Social preview image" style="display:block;width:100%;height:100%;object-fit:cover">' +
+                '<div id="stSeoImageEmpty" style="position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#6f6a62">No image selected</div>' +
+              '</div>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">' +
+                '<button class="btn btn--sm btn--gold" type="button" id="stSeoImageChange">Change image</button>' +
+                '<button class="btn btn--sm" type="button" id="stSeoImageUpload">Upload image</button>' +
+                '<button class="btn btn--sm btn--danger" type="button" id="stSeoImageRemove">Remove image</button>' +
+              '</div>' +
+              '<input type="file" id="stSeoFile" accept="image/png,image/jpeg,image/webp" style="display:none">' +
+              '<input class="input" id="stSeoImage" type="url" inputmode="url" placeholder="https://…/preview-1200x630.jpg" value="' + esc(seo.image_url || '') + '">' +
+              '<p class="hint" id="stSeoImageMeta">Using the website branding image as the fallback.</p>' +
+              '<label class="field" style="margin:10px 0 0"><span>Image alt text</span><input class="input" id="stSeoImageAlt" maxlength="120" placeholder="GEN Z GAMER — Yosuke Viscount" value="' + esc(seo.image_alt || '') + '"></label>' +
+              '<p class="hint">PNG, JPEG or WebP up to 5 MB, or paste any public https image URL. Used for Discord, WhatsApp, Facebook and X link previews.</p>' +
+            '</div>' +
             '<button class="btn btn--gold" type="button" id="stSaveSeo">Save SEO</button>' +
           '</section>' +
 
@@ -3384,13 +3404,128 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
           }).catch(function (e) { G.toast('Could not save: ' + G.errText(e), 'err'); });
         });
 
+        /* --- SEO / social preview image (stored inside the existing seo setting) --- */
+        var SEO_FALLBACK_IMAGE = 'https://genzgamer016.github.io/GEN-Z-ARMY./mascot/frame-idle.webp';
+        var SEO_FALLBACK_W = 402;
+        var SEO_FALLBACK_H = 760;
+        var SEO_IMAGE_TYPES = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
+        var SEO_IMAGE_MAX = 5 * 1024 * 1024;
+        var seoImg = {
+          url: String(seo.image_url || '').trim(),
+          width: Number(seo.image_width) || 0,
+          height: Number(seo.image_height) || 0
+        };
+
+        function seoFallbackImage() {
+          return String(brand.logo_url || '').trim() || SEO_FALLBACK_IMAGE;
+        }
+
+        function seoImageUrlOk(u) {
+          if (!/^https:\/\/[^\s]+$/i.test(u)) return false;
+          try { return !!new URL(u).hostname; } catch (e) { return false; }
+        }
+
+        function seoDrawImage() {
+          var img = G.el('stSeoImagePreview');
+          var empty = G.el('stSeoImageEmpty');
+          var meta = G.el('stSeoImageMeta');
+          var custom = !!seoImg.url;
+          img.onload = function () {
+            empty.style.display = 'none';
+            var w = img.naturalWidth || seoImg.width || SEO_FALLBACK_W;
+            var h = img.naturalHeight || seoImg.height || SEO_FALLBACK_H;
+            if (custom) { seoImg.width = w; seoImg.height = h; }
+            meta.textContent = (custom ? 'Custom preview image' : 'Fallback: website branding image') +
+              ' · ' + w + ' × ' + h + ' px' +
+              (w === 1200 && h === 630 ? ' · recommended size' : ' · recommended 1200 × 630');
+          };
+          img.onerror = function () {
+            img.removeAttribute('src');
+            empty.style.display = 'grid';
+            empty.textContent = custom ? 'Image could not load' : 'No image selected';
+            meta.textContent = custom
+              ? 'That image URL did not load — make sure the link is public and points to a PNG, JPEG or WebP file.'
+              : 'Using the website branding image as the fallback.';
+          };
+          img.src = seoImg.url || seoFallbackImage();
+        }
+
+        function seoUploadFile(file) {
+          if (!file) return;
+          var ext = SEO_IMAGE_TYPES[file.type];
+          if (!ext) { G.toast('Use a PNG, JPEG or WebP image', 'err'); G.el('stSeoFile').value = ''; return; }
+          if (file.size > SEO_IMAGE_MAX) {
+            G.toast('That image is ' + Math.round(file.size / 1024) + ' KB — the limit is 5 MB', 'err');
+            G.el('stSeoFile').value = '';
+            return;
+          }
+          var uid = S.user && S.user.id;
+          if (!uid) { G.toast('Your session expired — sign in again to upload', 'err'); return; }
+          var path = uid + '/seo-preview-' + Date.now() + '.' + ext;
+          G.el('stSeoImageUpload').disabled = true;
+          G.el('stSeoImageChange').disabled = true;
+          G.toast('Uploading image…');
+          G.sb().storage.from('avatars').upload(path, file, { contentType: file.type, cacheControl: '600' })
+            .then(function (res) {
+              if (res.error) throw res.error;
+              var pub = G.sb().storage.from('avatars').getPublicUrl(path);
+              seoImg.url = pub.data.publicUrl;
+              seoImg.width = 0;
+              seoImg.height = 0;
+              G.el('stSeoImage').value = seoImg.url;
+              seoDrawImage();
+              G.toast('Image uploaded — press Save SEO to publish it', 'ok');
+            })
+            .catch(function (e) { G.toast('Upload failed: ' + G.errText(e), 'err'); })
+            .then(function () {
+              G.el('stSeoImageUpload').disabled = false;
+              G.el('stSeoImageChange').disabled = false;
+              G.el('stSeoFile').value = '';
+            });
+        }
+
+        G.el('stSeoImageUpload').addEventListener('click', function () { G.el('stSeoFile').click(); });
+        G.el('stSeoImageChange').addEventListener('click', function () { G.el('stSeoFile').click(); });
+        G.el('stSeoFile').addEventListener('change', function (e) { seoUploadFile(e.target.files && e.target.files[0]); });
+        G.el('stSeoImageRemove').addEventListener('click', function () {
+          seoImg.url = '';
+          seoImg.width = 0;
+          seoImg.height = 0;
+          G.el('stSeoImage').value = '';
+          G.el('stSeoImageAlt').value = '';
+          seoDrawImage();
+          G.toast('Custom image removed — the branding image will be used');
+        });
+        G.el('stSeoImage').addEventListener('change', function (e) {
+          var u = e.target.value.trim();
+          if (u && !seoImageUrlOk(u)) { G.toast('Enter a public image URL starting with https://', 'err'); return; }
+          seoImg.url = u;
+          seoImg.width = 0;
+          seoImg.height = 0;
+          seoDrawImage();
+        });
+        seoDrawImage();
+
         G.el('stSaveSeo').addEventListener('click', function () {
+          var imageUrl = G.el('stSeoImage').value.trim();
+          if (imageUrl && !seoImageUrlOk(imageUrl)) {
+            G.toast('Preview image must be a public https:// image URL', 'err');
+            return;
+          }
+          var next = {
+            title: G.el('stSeoTitle').value.trim(),
+            description: G.el('stSeoDesc').value.trim(),
+            image_url: imageUrl,
+            image_alt: G.el('stSeoImageAlt').value.trim(),
+            image_width: imageUrl ? (seoImg.width || 1200) : null,
+            image_height: imageUrl ? (seoImg.height || 630) : null
+          };
           G.q(G.sb().from('site_settings').upsert({
             key: 'seo',
-            value: { title: G.el('stSeoTitle').value.trim(), description: G.el('stSeoDesc').value.trim() },
+            value: next,
             updated_at: new Date().toISOString()
           }, { onConflict: 'key' })).then(function () {
-            S.settings.seo = { title: G.el('stSeoTitle').value.trim(), description: G.el('stSeoDesc').value.trim() };
+            S.settings.seo = next;
             G.logActivity('settings.seo', 'site_settings', 'seo');
             G.toast('SEO saved', 'ok');
           }).catch(function (e) { G.toast('Could not save: ' + G.errText(e), 'err'); });
