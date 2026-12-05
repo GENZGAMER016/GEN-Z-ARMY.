@@ -15,8 +15,13 @@
 <meta property="og:title" content="GEN Z GAMER — Not just a game. It's a universe." />
 <meta property="og:description" content="The Indian vampire VTuber. Gaming, anime, singing and chaos — streamed for the Gen Z Army." />
 <meta property="og:url" content="https://genz-indian-vtuber.netlify.app/" />
-<meta property="og:image" content="https://genz-indian-vtuber.netlify.app/assets/yosuke.jpg" />
+<meta property="og:image" content="https://genzgamer016.github.io/GEN-Z-ARMY./mascot/frame-idle.webp" />
+<meta property="og:image:width" content="402" />
+<meta property="og:image:height" content="760" />
+<meta property="og:image:alt" content="GEN Z GAMER — Yosuke Viscount, the Indian vampire VTuber" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://genzgamer016.github.io/GEN-Z-ARMY./mascot/frame-idle.webp" />
+<meta name="twitter:image:alt" content="GEN Z GAMER — Yosuke Viscount, the Indian vampire VTuber" />
 <meta name="twitter:title" content="GEN Z GAMER — Yosuke Viscount" />
 <meta name="twitter:description" content="Indian VTuber · Gaming · Anime · Chaos. Home of the Gen Z Army." />
 
@@ -11178,6 +11183,27 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
       setMeta('name', 'twitter:description', seo.description);
     }
   }
+  /* ---------- social preview image ---------- */
+  var DEFAULT_PREVIEW_IMAGE = 'https://genzgamer016.github.io/GEN-Z-ARMY./mascot/frame-idle.webp';
+  var DEFAULT_PREVIEW_W = 402;
+  var DEFAULT_PREVIEW_H = 760;
+  function applySeoImage(seo, branding) {
+    seo = seo || {};
+    branding = branding || {};
+    var url = String(seo.image_url || '').trim() || String(branding.logo_url || '').trim() || DEFAULT_PREVIEW_IMAGE;
+    if (!/^https?:\/\//i.test(url)) url = DEFAULT_PREVIEW_IMAGE;
+    var custom = !!String(seo.image_url || '').trim();
+    var w = custom ? (parseInt(seo.image_width, 10) || 1200) : DEFAULT_PREVIEW_W;
+    var h = custom ? (parseInt(seo.image_height, 10) || 630) : DEFAULT_PREVIEW_H;
+    var alt = String(seo.image_alt || '').trim() || String(seo.title || '').trim() || 'GEN Z GAMER — Yosuke Viscount';
+    setMeta('property', 'og:image', url);
+    setMeta('property', 'og:image:width', String(w));
+    setMeta('property', 'og:image:height', String(h));
+    setMeta('property', 'og:image:alt', alt);
+    setMeta('name', 'twitter:image', url);
+    setMeta('name', 'twitter:image:alt', alt);
+    setMeta('name', 'twitter:card', 'summary_large_image');
+  }
   function setMeta(attr, key, val) {
     var m = document.querySelector('meta[' + attr + '="' + key + '"]');
     if (!m) {
@@ -11247,6 +11273,7 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
         applyMaintenance(cfg.maintenance);
         applyVisibility(cfg.visibility);
         applySeo(cfg.seo);
+        applySeoImage(cfg.seo, cfg.branding);
         applySocial(cfg.social);
         applyBranding(cfg.branding);
       } catch (e) {}
@@ -11265,7 +11292,7 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
 <link rel="stylesheet" href="mascot/mini-genz.css" />
 <script src="mascot/knowledge.js" defer></script>
 <script src="mascot/mini-genz-comedy.js?v=2" defer></script>
-<script src="mascot/mini-genz.js?v=9" defer></script>
+<script src="mascot/mini-genz.js?v=10" defer></script>
 
 </body>
 </html>
