@@ -3353,6 +3353,11 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
               '<p class="hint" id="stSeoImageMeta">Using the website branding image as the fallback.</p>' +
               '<label class="field" style="margin:10px 0 0"><span>Image alt text</span><input class="input" id="stSeoImageAlt" maxlength="120" placeholder="GEN Z GAMER — Yosuke Viscount" value="' + esc(seo.image_alt || '') + '"></label>' +
               '<p class="hint">PNG, JPEG or WebP up to 5 MB, or paste any public https image URL. Used for Discord, WhatsApp, Facebook and X link previews.</p>' +
+              '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px">' +
+                '<button class="btn btn--sm" type="button" id="stSeoLiveCheck">Check public page</button>' +
+                '<span class="hint" id="stSeoLive" style="margin:0">Not checked yet.</span>' +
+              '</div>' +
+              '<p class="hint">The public page HTML is rebuilt from these settings by GitHub Actions every 15 minutes and on every push, so link previews read the new title and image without running JavaScript.</p>' +
             '</div>' +
             '<button class="btn btn--gold" type="button" id="stSaveSeo">Save SEO</button>' +
           '</section>' +
@@ -3506,6 +3511,55 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
         });
         seoDrawImage();
 
+        function seoCheckLive(saved) {
+          var box = G.el('stSeoLive');
+          if (!box) return;
+          saved = saved || (S.settings && S.settings.seo) || {};
+          box.textContent = 'Checking the public page\u2026';
+          box.style.color = '#8f8b84';
+          var base;
+          try { base = new URL('.', location.href).href; } catch (e) { base = location.href.replace(/[^/]*$/, ''); }
+          var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+          fetch(base + '?livecheck=' + Date.now(), { cache: 'no-store', redirect: 'follow', signal: ctrl ? ctrl.signal : undefined })
+            .then(function (r) {
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              return r.text();
+            })
+            .then(function (html) {
+              var doc = new DOMParser().parseFromString(html, 'text/html');
+              function meta(sel) {
+                var m = doc.querySelector(sel);
+                return m ? String(m.getAttribute('content') || '').trim() : '';
+              }
+              var liveTitle = meta('meta[property="og:title"]') || String(doc.title || '').trim();
+              var liveImage = meta('meta[property="og:image"]');
+              var liveAlt = meta('meta[property="og:image:alt"]');
+              var wantTitle = String(saved.title || '').trim();
+              var wantImage = String(saved.image_url || '').trim();
+              var wantAlt = String(saved.image_alt || '').trim();
+              var stale = [];
+              if (wantTitle && liveTitle !== wantTitle) stale.push('title');
+              if (wantImage && liveImage !== wantImage) stale.push('preview image');
+              if (wantAlt && liveAlt !== wantAlt) stale.push('image alt text');
+              if (!stale.length) {
+                box.textContent = 'Public page matches these saved settings.';
+                box.style.color = '#7fd18b';
+              } else {
+                box.textContent = 'Public page still has the old ' + stale.join(', ') +
+                  '. GitHub Actions rewrites index.html within 15 minutes or on the next push.';
+                box.style.color = '#e5b45c';
+              }
+            })
+            .catch(function (e) {
+              box.textContent = 'Could not check the public page (' + G.errText(e) + ').';
+              box.style.color = '#8f8b84';
+            })
+            .finally(function () { if (timer) clearTimeout(timer); });
+        }
+
+        G.el('stSeoLiveCheck').addEventListener('click', function () { seoCheckLive(S.settings.seo); });
+
         G.el('stSaveSeo').addEventListener('click', function () {
           var imageUrl = G.el('stSeoImage').value.trim();
           if (imageUrl && !seoImageUrlOk(imageUrl)) {
@@ -3520,15 +3574,29 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
             image_width: imageUrl ? (seoImg.width || 1200) : null,
             image_height: imageUrl ? (seoImg.height || 630) : null
           };
+          var saveBtn = G.el('stSaveSeo');
+          saveBtn.disabled = true;
           G.q(G.sb().from('site_settings').upsert({
             key: 'seo',
             value: next,
             updated_at: new Date().toISOString()
           }, { onConflict: 'key' })).then(function () {
-            S.settings.seo = next;
+            return G.q(G.sb().from('site_settings').select('value').eq('key', 'seo').maybeSingle());
+          }).then(function (res) {
+            var stored = (res && res.data && res.data.value) || {};
+            var bad = ['title', 'description', 'image_url', 'image_alt'].filter(function (k) {
+              return String(stored[k] || '') !== String(next[k] || '');
+            });
+            S.settings.seo = stored;
             G.logActivity('settings.seo', 'site_settings', 'seo');
-            G.toast('SEO saved', 'ok');
-          }).catch(function (e) { G.toast('Could not save: ' + G.errText(e), 'err'); });
+            if (bad.length) {
+              G.toast('Saved, but reading it back does not match (' + bad.join(', ') + ')', 'err');
+            } else {
+              G.toast('SEO saved', 'ok');
+            }
+            seoCheckLive(stored);
+          }).catch(function (e) { G.toast('Could not save: ' + G.errText(e), 'err'); })
+            .then(function () { saveBtn.disabled = false; });
         });
 
         G.el('stSaveSoc').addEventListener('click', function () {
