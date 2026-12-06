@@ -2866,7 +2866,398 @@ body[data-live="on"] .ldrawer__dot{background:var(--red-hot);animation:lvPulse 1
   .pd-cat,.pd-btn,.pd-cat__icon,.pd-cat__go svg{transition:none}
 }
 
-  /* ---------- 14 · partnership highlight + credits ---------- */
+  /* =====================================================================
+   PARTNERSHIP DIVISION 2.0 · cinematic layer
+   Added after the original .pz rules, so these win. Scoped to .pz only.
+   ===================================================================== */
+
+/* ---------------- hero shell ---------------- */
+.pd-hero{
+  min-height:min(94vh,940px);
+  display:grid;align-items:center;
+  padding:clamp(56px,7.5vw,104px) var(--pad) clamp(28px,4vw,54px);
+  background:
+    radial-gradient(88% 74% at 50% 2%,#1c0206 0%,#0a0407 44%,#050505 70%,#000 100%);
+  isolation:isolate;
+}
+.pd-hero__bg{
+  opacity:.32;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 52%,transparent 88%);
+  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 52%,transparent 88%);
+}
+.pd-hero__veil{
+  background:
+    radial-gradient(58% 46% at 50% 44%,rgba(0,0,0,.05),rgba(0,0,0,.70) 76%),
+    linear-gradient(180deg,rgba(5,5,5,.45),transparent 26%,rgba(5,5,5,.94));
+}
+.pd-hero__in{
+  position:relative;z-index:3;
+  display:grid;grid-template-columns:1fr;
+  justify-items:center;text-align:center;
+  gap:clamp(26px,3.4vw,46px);
+  width:100%;max-width:1240px;margin:0 auto;
+}
+.pd-hero__stage{position:relative;display:grid;justify-items:center;max-width:1080px}
+
+/* ---------------- massive red core ---------------- */
+.pd-core{
+  position:absolute;left:50%;top:46%;
+  width:min(880px,96vw);aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  z-index:2;pointer-events:none;opacity:.5;
+  will-change:transform;
+}
+.pd-core i{position:absolute;display:block;inset:0;border-radius:50%}
+.pd-core__halo{
+  background:
+    radial-gradient(circle at 50% 50%,rgba(255,40,60,.46) 0%,rgba(224,0,24,.26) 30%,rgba(140,0,14,.12) 52%,transparent 72%);
+  filter:blur(26px);
+  animation:pdCorePulse 7s ease-in-out infinite;
+}
+.pd-core__orb{
+  inset:36%;
+  background:
+    radial-gradient(circle at 42% 34%,#ff7d8b 0%,#ff2b40 22%,#E00018 44%,#9c0012 70%,#330308 100%);
+  box-shadow:0 0 80px rgba(255,40,60,.55),0 0 220px rgba(224,0,24,.35),inset 0 0 70px rgba(0,0,0,.45);
+  opacity:.72;
+  filter:blur(1px);
+  animation:pdOrbBreathe 6s ease-in-out infinite;
+}
+.pd-core__ring{
+  border:1px solid rgba(224,0,24,.34);
+  background:none;
+  box-shadow:0 0 40px rgba(224,0,24,.10) inset;
+}
+.pd-core__ring--a{
+  inset:18%;
+  border-style:dashed;border-color:rgba(255,70,90,.42);
+  box-shadow:0 0 30px rgba(224,0,24,.18);
+  animation:pdSpin 46s linear infinite;
+}
+.pd-core__ring--b{
+  inset:8%;
+  border-color:rgba(255,255,255,.07);
+  background:
+    conic-gradient(from 0deg,transparent 0deg,rgba(224,0,24,.30) 26deg,transparent 64deg,transparent 180deg,rgba(224,0,24,.16) 208deg,transparent 250deg);
+  -webkit-mask-image:radial-gradient(circle,transparent 64%,#000 66%,#000 100%);
+  mask-image:radial-gradient(circle,transparent 64%,#000 66%,#000 100%);
+  animation:pdSpin 26s linear infinite reverse;
+}
+.pd-core__scan{
+  inset:30%;
+  border-radius:0;
+  background:linear-gradient(180deg,transparent,rgba(224,0,24,.35),transparent);
+  height:1px;top:34%;
+  animation:pdScan 6.5s ease-in-out infinite;
+  opacity:.6;
+}
+@keyframes pdCorePulse{0%,100%{opacity:.65;transform:scale(.97)}50%{opacity:1;transform:scale(1.03)}}
+@keyframes pdOrbBreathe{0%,100%{opacity:.42;transform:scale(.96)}50%{opacity:.68;transform:scale(1.05)}}
+@keyframes pdSpin{to{transform:rotate(360deg)}}
+@keyframes pdScan{0%,100%{transform:translateY(-90px);opacity:0}20%{opacity:.55}50%{transform:translateY(90px);opacity:.5}80%{opacity:.2}}
+
+/* ---------------- particles + streaks ---------------- */
+.pd-hero__dust{
+  position:absolute;inset:0;z-index:2;
+  width:100%;height:100%;display:block;
+  pointer-events:none;opacity:.75;mix-blend-mode:screen;
+}
+.pd-hero__streaks{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;opacity:.7}
+.pd-hero__streaks i{
+  position:absolute;display:block;height:1px;width:clamp(120px,18vw,280px);
+  background:linear-gradient(90deg,transparent,rgba(224,0,24,.85),transparent);
+  filter:blur(.4px);
+  animation:pdStreak 9s linear infinite;
+}
+.pd-hero__streaks i:nth-child(1){top:22%;left:-15%;animation-delay:0s}
+.pd-hero__streaks i:nth-child(2){top:41%;left:-25%;animation-delay:2.4s;width:clamp(180px,26vw,420px);opacity:.6}
+.pd-hero__streaks i:nth-child(3){top:63%;left:-20%;animation-delay:4.6s}
+.pd-hero__streaks i:nth-child(4){top:78%;left:-30%;animation-delay:6.8s;opacity:.45}
+@keyframes pdStreak{0%{transform:translate3d(0,0,0);opacity:0}8%{opacity:1}55%{opacity:.6}100%{transform:translate3d(130vw,0,0);opacity:0}}
+
+/* ---------------- editorial hero type ---------------- */
+.pd-kicker{
+  justify-content:center;flex-wrap:wrap;
+  font-size:clamp(9.5px,1vw,11px);letter-spacing:.34em;
+  color:rgba(255,255,255,.62);
+}
+.pd-kicker b{letter-spacing:.34em}
+.pd-hero .pd-status{margin:18px 0 0;font-size:clamp(9px,.95vw,10px);padding:8px 14px;background:rgba(224,0,24,.09);backdrop-filter:blur(2px)}
+.pd-hero__h1{
+  position:relative;z-index:2;
+  font-family:var(--pd-serif);font-weight:400;text-transform:uppercase;
+  font-size:clamp(44px,9.2vw,132px);
+  line-height:.86;letter-spacing:-.015em;
+  margin:clamp(16px,2.2vw,26px) 0 0;color:#fff;
+  text-shadow:0 0 70px rgba(0,0,0,.85),0 0 120px rgba(0,0,0,.6);
+}
+.pd-hero__line{display:block;position:relative}
+.pd-hero__line--red{margin-top:.04em}
+.pd-hero__h1 em{
+  font-style:italic;color:var(--pd-red);
+  text-shadow:0 0 40px rgba(224,0,24,.55),0 0 110px rgba(224,0,24,.35);
+}
+.pd-hero__lead{
+  position:relative;z-index:2;
+  font-size:clamp(13.5px,1.35vw,16.5px);line-height:1.8;
+  color:#d7d7d7;max-width:64ch;margin:clamp(18px,2.4vw,26px) 0 0;
+  text-wrap:pretty;
+}
+.pd-hero__cta{position:relative;z-index:2;justify-content:center;margin-top:clamp(22px,2.8vw,34px);gap:14px}
+.pd-btn--xl{
+  min-height:58px;padding:0 34px;
+  font-size:11.5px;letter-spacing:.2em;
+  box-shadow:0 18px 44px -18px rgba(224,0,24,.85),0 0 0 1px rgba(255,255,255,.06) inset;
+}
+.pd-btn--xl.pd-btn--ghost{box-shadow:none;min-height:56px;border-width:1px;border-color:rgba(255,255,255,.28)}
+.pd-btn--xl svg{width:17px;height:17px}
+
+/* ---------------- meta + brief bar ---------------- */
+.pd-meta{
+  width:100%;justify-self:stretch;grid-template-columns:repeat(4,minmax(0,1fr));
+  margin:0;background:rgba(255,255,255,.08);text-align:left;
+  border-color:rgba(255,255,255,.08);
+}
+.pd-meta li{background:rgba(8,8,8,.72);padding:15px 18px}
+.pd-meta b{font-size:12.5px;line-height:1.4}
+.pd-brief--bar{
+  width:100%;justify-self:stretch;text-align:left;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0 26px;padding:18px 22px;
+  background:linear-gradient(120deg,rgba(224,0,24,.10),rgba(10,10,10,.86) 46%);
+}
+.pd-brief--bar .pd-brief__top{grid-column:1/-1;padding-bottom:12px}
+.pd-brief--bar ul{display:contents}
+.pd-brief--bar li{padding:12px 0 0;border-bottom:0;border-top:1px solid rgba(255,255,255,.05);display:block}
+.pd-brief--bar li small{display:block;margin-bottom:6px}
+.pd-brief--bar b,.pd-brief--bar a{text-align:left;display:block;font-size:12px}
+.pd-brief--bar p{grid-column:1/-1;margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.06);font-size:11px}
+
+/* =====================================================================
+   OPPORTUNITIES
+   ===================================================================== */
+#pdCats{padding-top:clamp(52px,7vw,96px)}
+#pdCats .pd-sect__head h3{font-size:clamp(30px,4.6vw,60px);letter-spacing:-.01em}
+
+.pd-cards{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1px;background:var(--pd-line);border:1px solid var(--pd-line);
+}
+.pd-card{
+  position:relative;overflow:hidden;isolation:isolate;
+  display:flex;flex-direction:column;
+  padding:clamp(20px,2.4vw,30px);
+  min-height:clamp(280px,26vw,350px);
+  background:#0a0a0a;
+  text-align:left;
+  transition:background .5s ease;
+}
+.pd-card:last-child{grid-column:1/-1;min-height:0;padding-right:min(40%,400px)}
+.pd-card:last-child .pd-card__watermark{font-size:clamp(150px,17vw,260px);bottom:-.36em;right:.02em}
+.pd-card:last-child .pd-card__motif{width:320px;height:320px;right:-60px;top:-60px}
+.pd-card::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(224,0,24,.20),transparent 62%);
+  opacity:0;transition:opacity .5s ease;
+}
+.pd-card::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:1px;z-index:2;
+  background:linear-gradient(90deg,transparent,var(--pd-red),transparent);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .7s cubic-bezier(.22,1,.36,1);
+}
+.pd-card:hover,.pd-card:focus-within{background:#101010}
+.pd-card:hover::before,.pd-card:focus-within::before{opacity:1}
+.pd-card:hover::after,.pd-card:focus-within::after{transform:scaleX(1)}
+.pd-card__watermark{
+  position:absolute;right:-.06em;bottom:-.3em;z-index:0;
+  font-family:var(--pd-serif);font-style:italic;
+  font-size:clamp(120px,13vw,180px);line-height:1;color:rgba(255,255,255,.028);
+  pointer-events:none;user-select:none;
+  transition:color .6s ease,transform .8s cubic-bezier(.22,1,.36,1);
+}
+.pd-card:hover .pd-card__watermark{color:rgba(224,0,24,.14);transform:translateY(-6px)}
+.pd-card__motif{
+  position:absolute;right:-40px;top:-40px;width:200px;height:200px;z-index:0;
+  border-radius:50%;pointer-events:none;opacity:.5;
+  background:
+    repeating-conic-gradient(from 0deg,rgba(224,0,24,.30) 0deg 1deg,transparent 1deg 12deg);
+  -webkit-mask-image:radial-gradient(circle,transparent 52%,#000 54%,#000 100%);
+  mask-image:radial-gradient(circle,transparent 52%,#000 54%,#000 100%);
+  transition:opacity .6s ease,transform .9s cubic-bezier(.22,1,.36,1);
+  animation:pdSpin 90s linear infinite;
+}
+.pd-card[data-motif="diag"] .pd-card__motif{
+  border-radius:0;right:-70px;
+  background:repeating-linear-gradient(135deg,rgba(224,0,24,.22) 0 1px,transparent 1px 12px);
+  -webkit-mask-image:linear-gradient(225deg,#000,transparent 72%);
+  mask-image:linear-gradient(225deg,#000,transparent 72%);
+  animation:none;
+}
+.pd-card[data-motif="grid"] .pd-card__motif{
+  border-radius:0;inset:auto -30px -30px auto;width:220px;height:180px;
+  background:
+    linear-gradient(rgba(224,0,24,.22) 1px,transparent 1px) 0 0/22px 22px,
+    linear-gradient(90deg,rgba(224,0,24,.22) 1px,transparent 1px) 0 0/22px 22px;
+  -webkit-mask-image:radial-gradient(120% 120% at 100% 100%,#000,transparent 68%);
+  mask-image:radial-gradient(120% 120% at 100% 100%,#000,transparent 68%);
+  animation:none;
+}
+.pd-card[data-motif="bars"] .pd-card__motif{
+  border-radius:0;right:-20px;top:auto;bottom:-30px;width:180px;height:160px;
+  background:repeating-linear-gradient(90deg,rgba(224,0,24,.26) 0 3px,transparent 3px 14px);
+  -webkit-mask-image:linear-gradient(0deg,#000,transparent 80%);
+  mask-image:linear-gradient(0deg,#000,transparent 80%);
+  animation:none;
+}
+.pd-card:hover .pd-card__motif{opacity:.85;transform:scale(1.06) rotate(6deg)}
+
+.pd-card__top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.pd-card__n{
+  font-family:var(--pd-mono);font-size:10px;letter-spacing:.24em;
+  color:var(--pd-red);border:1px solid rgba(224,0,24,.34);
+  padding:5px 9px;background:rgba(224,0,24,.07);
+}
+.pd-card__tag{font-family:var(--pd-mono);font-size:9px;letter-spacing:.26em;color:rgba(255,255,255,.42)}
+.pd-card__icon{
+  position:relative;z-index:1;width:46px;height:46px;margin-top:clamp(18px,2vw,26px);
+  display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);
+  color:var(--pd-red);
+  transition:background .45s,border-color .45s,color .45s,transform .45s;
+}
+.pd-card__icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.pd-card:hover .pd-card__icon{background:var(--pd-red);color:#fff;border-color:var(--pd-red);transform:translateY(-2px)}
+.pd-card h4{
+  position:relative;z-index:1;
+  font-family:var(--pd-serif);font-weight:400;text-transform:uppercase;
+  font-size:clamp(26px,2.9vw,40px);line-height:.94;letter-spacing:-.01em;
+  margin:clamp(16px,1.8vw,22px) 0 0;color:#fff;
+}
+.pd-card p{position:relative;z-index:1;font-family:var(--pd-sans);font-size:13px;line-height:1.72;color:#b6b6b6;margin:14px 0 0;max-width:46ch}
+.pd-card ul{position:relative;z-index:1;list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.pd-card ul li{
+  font-family:var(--pd-mono);font-size:8.5px;letter-spacing:.14em;
+  color:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.13);padding:4px 8px;
+}
+.pd-card__go{
+  position:relative;z-index:1;margin-top:auto;padding-top:18px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;background:none;border:0;border-top:1px solid var(--pd-line);
+  font-family:var(--pd-mono);font-size:9.5px;letter-spacing:.22em;
+  color:rgba(255,255,255,.72);cursor:pointer;text-align:left;
+  transition:color .35s;
+}
+.pd-card__go svg{width:17px;height:17px;fill:none;stroke:var(--pd-red);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s}
+.pd-card:hover .pd-card__go{color:#fff}
+.pd-card:hover .pd-card__go svg{transform:translateX(5px)}
+.pd-card__go:focus-visible{outline:2px solid var(--pd-red);outline-offset:4px}
+
+/* =====================================================================
+   BENEFITS
+   ===================================================================== */
+.pd-benefits{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1px;background:var(--pd-line);border:1px solid var(--pd-line)}
+.pd-benefit{
+  grid-column:span 4;position:relative;overflow:hidden;
+  background:#0a0a0a;padding:clamp(22px,2.6vw,32px);
+  transition:background .4s;
+}
+.pd-benefit:first-child{grid-column:span 6;background:linear-gradient(150deg,rgba(224,0,24,.14),#0b0b0b 58%)}
+.pd-benefit:nth-child(2){grid-column:span 6}
+.pd-benefit:hover{background:#101010}
+.pd-benefit i{
+  font-family:var(--pd-mono);font-size:10px;letter-spacing:.22em;color:var(--pd-red);font-style:normal;
+}
+.pd-benefit h4{
+  font-family:var(--pd-serif);font-weight:400;text-transform:uppercase;
+  font-size:clamp(21px,2.2vw,30px);line-height:1;margin:14px 0 0;color:#fff;
+}
+.pd-benefit:nth-child(6){grid-column:span 12}
+.pd-benefit p{font-family:var(--pd-sans);font-size:12.5px;line-height:1.72;color:#b0b0b0;margin:10px 0 0}
+.pd-honest{
+  margin-top:1px;border:1px solid rgba(224,0,24,.28);border-left-width:2px;
+  background:rgba(224,0,24,.05);padding:18px 22px;
+  display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;
+}
+.pd-honest b{font-family:var(--pd-mono);font-size:9.5px;letter-spacing:.2em;color:var(--pd-red)}
+.pd-honest span{font-family:var(--pd-sans);font-size:12px;line-height:1.7;color:#b8b8b8;flex:1;min-width:240px}
+
+/* =====================================================================
+   PROCESS · connectors
+   ===================================================================== */
+.pd-flow{position:relative}
+.pd-stage{transition:background .45s,transform .45s}
+.pd-stage:hover{background:#121212;transform:translateY(-2px)}
+.pd-stage::after{
+  content:"";position:absolute;right:0;top:50%;width:1px;height:46%;
+  transform:translateY(-50%);
+  background:linear-gradient(180deg,transparent,rgba(224,0,24,.55),transparent);
+}
+.pd-stage:last-child::after{display:none}
+
+/* =====================================================================
+   PORTAL + SUCCESS polish
+   ===================================================================== */
+.pd-picks{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pd-pick span b{font-size:13.5px}
+.pd-success__mark{position:relative}
+.pd-success__mark::after{
+  content:"";position:absolute;inset:-14px;border-radius:50%;
+  border:1px solid rgba(224,0,24,.45);
+  animation:pdRing 2.6s ease-out infinite;
+}
+@keyframes pdRing{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.pd-success h3{font-size:clamp(30px,4vw,52px)}
+
+/* ---------------- reveal ---------------- */
+.pd-reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.pd-reveal.is-in{opacity:1;transform:none}
+.pd-reveal[data-delay="1"]{transition-delay:.07s}
+.pd-reveal[data-delay="2"]{transition-delay:.14s}
+.pd-reveal[data-delay="3"]{transition-delay:.21s}
+.pd-reveal[data-delay="4"]{transition-delay:.28s}
+.pd-reveal[data-delay="5"]{transition-delay:.35s}
+.pd-reveal[data-delay="6"]{transition-delay:.42s}
+
+/* ---------------- responsive ---------------- */
+@media (max-width:1100px){
+  .pd-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pd-card:last-child{grid-column:1/-1}
+  .pd-benefit,.pd-benefit:first-child,.pd-benefit:nth-child(2){grid-column:span 6}
+  .pd-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pd-brief--bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .pd-hero{min-height:0}
+  .pd-core{width:min(620px,120vw);top:42%;opacity:.7}
+  .pd-hero__h1{font-size:clamp(40px,12vw,86px);line-height:.9}
+  .pd-hero__streaks{display:none}
+  .pd-cards{grid-template-columns:1fr}
+  .pd-card{min-height:0}
+  .pd-benefit,.pd-benefit:first-child,.pd-benefit:nth-child(2){grid-column:1/-1}
+  .pd-picks{grid-template-columns:1fr}
+  .pd-card__watermark{font-size:150px}
+  .pd-btn--xl{width:100%;justify-content:center}
+  .pd-hero__cta{width:100%;max-width:420px}
+  .pd-brief--bar{grid-template-columns:1fr}
+  .pd-brief--bar .pd-brief__top{grid-column:auto}
+  .pd-card__go{font-size:9px;letter-spacing:.18em}
+}
+@media (max-width:480px){
+  .pd-meta{grid-template-columns:1fr}
+  .pd-hero__h1{font-size:clamp(34px,13.5vw,54px)}
+  .pd-hero__lead{font-size:13px;line-height:1.72}
+}
+
+/* ---------------- reduced motion ---------------- */
+@media (prefers-reduced-motion:reduce){
+  .pd-core,.pd-core *,.pd-hero__streaks i,.pd-card__motif,.pd-card__watermark,
+  .pd-success__mark::after{animation:none!important}
+  .pd-reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .pd-hero__dust{display:none}
+}
+
+
+/* ---------- 14 · partnership highlight + credits ---------- */
   @keyframes pzSheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
   @keyframes pzHalo{
     0%,100%{box-shadow:0 0 0 1px rgba(225,6,0,.34),0 6px 22px -14px rgba(225,6,0,.5)}
@@ -7308,7 +7699,7 @@ body.auth-gate #castleStage{opacity:0!important;pointer-events:none!important}
     <div class="pd-intro__inner">
       <p class="pd-intro__word">GEN Z GAMER</p>
       <span class="pd-intro__label">PARTNERSHIP DIVISION</span>
-      <h2 class="pd-intro__head">LET'S BUILD SOMETHING<br /><em>UNFORGETTABLE.</em></h2>
+      <h2 class="pd-intro__head">LET'S BUILD SOMETHING<br /><em>LEGENDARY.</em></h2>
       <p class="pd-intro__sub">An exclusive gateway for brands, creators and visionaries looking to build something extraordinary with GEN Z GAMER.</p>
       <p class="pd-intro__status"><i aria-hidden="true"></i>PARTNERSHIP APPLICATIONS &mdash; OPEN</p>
       <div class="pd-intro__cta">
@@ -7370,29 +7761,39 @@ body.auth-gate #castleStage{opacity:0!important;pointer-events:none!important}
           <ellipse cx="804" cy="760" rx="170" ry="52" fill="url(#pdHqGlow)"/>
         </svg>
       </div>
+
+      <div class="pd-core" id="pdCore" aria-hidden="true">
+        <i class="pd-core__halo"></i>
+        <i class="pd-core__ring pd-core__ring--b"></i>
+        <i class="pd-core__orb"></i>
+        <i class="pd-core__ring pd-core__ring--a"></i>
+        <i class="pd-core__scan"></i>
+      </div>
+
+      <canvas class="pd-hero__dust" id="pdDust" aria-hidden="true"></canvas>
+      <div class="pd-hero__streaks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="pd-hero__veil" aria-hidden="true"></div>
+
       <div class="pd-hero__in">
-        <div>
-          <p class="pd-kicker"><b>GEN Z GAMER</b> / PARTNERSHIP DIVISION</p>
+        <div class="pd-hero__stage">
+          <p class="pd-kicker"><b>GEN Z GAMER</b> <span aria-hidden="true">/</span> PARTNERSHIP DIVISION</p>
           <span class="pd-status"><i aria-hidden="true"></i>PARTNERSHIP APPLICATIONS &mdash; OPEN</span>
-          <h2 class="pd-hero__h1" id="pzTitle">LET'S BUILD SOMETHING<br /><em>UNFORGETTABLE.</em></h2>
-          <p class="pd-hero__lead">Your next opportunity starts here. Connect with GEN Z GAMER for brand partnerships, sponsorships, creator collaborations and professional business opportunities.</p>
+          <h2 class="pd-hero__h1" id="pzTitle">
+            <span class="pd-hero__line">LET'S BUILD</span>
+            <span class="pd-hero__line">SOMETHING</span>
+            <span class="pd-hero__line pd-hero__line--red"><em>LEGENDARY.</em></span>
+          </h2>
+          <p class="pd-hero__lead">A creator network built for brands, studios, publishers and creators who want to make something that actually lands. Bring the idea &mdash; the Partnership Division turns it into a collaboration with GEN Z GAMER.</p>
           <div class="pd-hero__cta">
-            <button class="pd-btn" type="button" data-pz-scroll="pdCats">
-              EXPLORE OPPORTUNITIES
+            <button class="pd-btn pd-btn--xl" type="button" data-pz-scroll="pzApply">
+              BECOME A PARTNER
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
             </button>
-            <button class="pd-btn pd-btn--ghost" type="button" data-pz-scroll="pzApply">SUBMIT A PROPOSAL</button>
-            <button class="pd-btn pd-btn--ghost" type="button" data-pz-scroll="pdProcess">VIEW APPLICATION PROCESS</button>
+            <button class="pd-btn pd-btn--xl pd-btn--ghost" type="button" data-pz-scroll="pdCats">EXPLORE OPPORTUNITIES</button>
           </div>
-          <ul class="pd-meta">
-            <li><small>CREATOR</small><b>GEN Z GAMER</b></li>
-            <li><small>DIVISION</small><b>Collaborations</b></li>
-            <li><small>ACCESS</small><b>Application based</b></li>
-            <li><small>LOCATION</small><b>India / Worldwide collaborations</b></li>
-          </ul>
         </div>
-        <aside class="pd-brief" aria-label="Partnership brief">
+
+        <aside class="pd-brief pd-brief--bar" aria-label="Partnership brief">
           <div class="pd-brief__top">
             <span>PARTNERSHIP BRIEF</span>
             <b><i aria-hidden="true"></i>ACCEPTING</b>
@@ -7405,6 +7806,13 @@ body.auth-gate #castleStage{opacity:0!important;pointer-events:none!important}
           </ul>
           <p>Every proposal is reviewed privately by the GEN Z GAMER desk. Nothing you send is published anywhere.</p>
         </aside>
+
+        <ul class="pd-meta">
+          <li><small>CREATOR</small><b>GEN Z GAMER</b></li>
+          <li><small>DIVISION</small><b>Collaborations</b></li>
+          <li><small>ACCESS</small><b>Application based</b></li>
+          <li><small>LOCATION</small><b>India / Worldwide collaborations</b></li>
+        </ul>
       </div>
     </header>
 
@@ -7413,55 +7821,137 @@ body.auth-gate #castleStage{opacity:0!important;pointer-events:none!important}
       <div class="pd-sect__head">
         <div>
           <div class="pd-sep"><i aria-hidden="true"></i><span>01 / OPPORTUNITIES</span></div>
-          <h3>FOUR DOORS, <em>ONE DIVISION</em></h3>
+          <h3>SEVEN DOORS, <em>ONE DIVISION</em></h3>
         </div>
-        <p>Choose the door that fits your proposal. The application pre-selects it for you, and you can refine the details at every step.</p>
+        <p>Every door opens the same application portal with its category pre-selected. Pick the one closest to your idea &mdash; you can refine everything inside.</p>
       </div>
 
-      <div class="pd-cats">
-        <button class="pd-cat" type="button" data-pz-cat="brand" aria-label="Start a brand partnership application">
-          <div class="pd-cat__top">
-            <span class="pd-cat__n">01 / BRAND</span>
-            <span class="pd-cat__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8.5V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2.5a2.5 2.5 0 0 0 0 5V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5.5a2.5 2.5 0 0 0 0-5Z"/><path d="M13 5v14" stroke-dasharray="2 2.6"/></svg></span>
-          </div>
+      <div class="pd-cards">
+        <article class="pd-card pd-reveal" data-motif="rings" data-pd-reveal>
+          <span class="pd-card__motif" aria-hidden="true"></span>
+          <span class="pd-card__watermark" aria-hidden="true">01</span>
+          <div class="pd-card__top"><span class="pd-card__n">01</span><span class="pd-card__tag">BRAND</span></div>
+          <span class="pd-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8.5V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2.5a2.5 2.5 0 0 0 0 5V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5.5a2.5 2.5 0 0 0 0-5Z"/><path d="M13 5v14" stroke-dasharray="2 2.6"/></svg></span>
           <h4>Brand<br />Partnerships</h4>
-          <p>Sponsored videos, product placements, brand promotions, long-term sponsorships, product showcases and campaign collaborations.</p>
-          <ul><li>SPONSORED VIDEOS</li><li>PLACEMENTS</li><li>CAMPAIGNS</li><li>LONG TERM</li></ul>
-          <div class="pd-cat__go"><span>APPLY IN THIS CATEGORY</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></div>
-        </button>
+          <p>Sponsored videos, product placements, campaign integrations and brand moments built around the GEN Z GAMER audience.</p>
+          <ul><li>SPONSORED VIDEOS</li><li>PLACEMENTS</li><li>CAMPAIGNS</li></ul>
+          <button class="pd-card__go" type="button" data-pz-cat="brand" aria-label="Apply for a brand partnership">OPEN APPLICATION <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>
+        </article>
 
-        <button class="pd-cat" type="button" data-pz-cat="creator" aria-label="Start a creator collaboration application">
-          <div class="pd-cat__top">
-            <span class="pd-cat__n">02 / CREATOR</span>
-            <span class="pd-cat__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span>
-          </div>
+        <article class="pd-card pd-reveal" data-motif="diag" data-pd-reveal data-delay="1">
+          <span class="pd-card__motif" aria-hidden="true"></span>
+          <span class="pd-card__watermark" aria-hidden="true">02</span>
+          <div class="pd-card__top"><span class="pd-card__n">02</span><span class="pd-card__tag">CREATOR</span></div>
+          <span class="pd-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span>
           <h4>Creator<br />Collaborations</h4>
-          <p>For YouTubers, streamers, content creators, video editors, creative professionals and other digital creators.</p>
-          <ul><li>CO-STREAMS</li><li>GUESTING</li><li>EDITORS</li><li>EVENTS</li></ul>
-          <div class="pd-cat__go"><span>APPLY IN THIS CATEGORY</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></div>
-        </button>
+          <p>For YouTubers, streamers, editors and digital creators who want to build something together rather than just trade shoutouts.</p>
+          <ul><li>CO-STREAMS</li><li>GUESTING</li><li>EDITORS</li></ul>
+          <button class="pd-card__go" type="button" data-pz-cat="creator" aria-label="Apply for a creator collaboration">OPEN APPLICATION <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>
+        </article>
 
-        <button class="pd-cat" type="button" data-pz-cat="promotion" aria-label="Start a sponsorship proposal application">
-          <div class="pd-cat__top">
-            <span class="pd-cat__n">03 / SPONSORSHIP</span>
-            <span class="pd-cat__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M14 8.5a5 5 0 0 1 0 7M17 5.5a9 9 0 0 1 0 13"/></svg></span>
-          </div>
-          <h4>Sponsorship<br />Proposals</h4>
-          <p>Support content, sponsor livestreams and videos, campaign-based partnerships and long-term creator sponsorships.</p>
-          <ul><li>LIVESTREAMS</li><li>VIDEOS</li><li>CAMPAIGN BASED</li><li>SUPPORT</li></ul>
-          <div class="pd-cat__go"><span>APPLY IN THIS CATEGORY</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></div>
-        </button>
+        <article class="pd-card pd-reveal" data-motif="bars" data-pd-reveal data-delay="2">
+          <span class="pd-card__motif" aria-hidden="true"></span>
+          <span class="pd-card__watermark" aria-hidden="true">03</span>
+          <div class="pd-card__top"><span class="pd-card__n">03</span><span class="pd-card__tag">GAMING</span></div>
+          <span class="pd-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 3.9 3.1l1 5A2.5 2.5 0 0 1 19 19l-3-2H8l-3 2a2.5 2.5 0 0 1-2.9-2.9l1-5A4 4 0 0 1 7 8Z"/><path d="M8 12v2M7 13h2M16 12.5h.01M18 14h.01"/></svg></span>
+          <h4>Gaming<br />Partnerships</h4>
+          <p>Game launches, playthroughs, tournament coverage, in-game promotions and collaborations with studios and publishers.</p>
+          <ul><li>LAUNCHES</li><li>PLAYTHROUGHS</li><li>TOURNAMENTS</li></ul>
+          <button class="pd-card__go" type="button" data-pz-cat="gaming" aria-label="Apply for a gaming partnership">OPEN APPLICATION <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>
+        </article>
 
-        <button class="pd-cat" type="button" data-pz-cat="business" aria-label="Start a business inquiry application">
-          <div class="pd-cat__top">
-            <span class="pd-cat__n">04 / BUSINESS</span>
-            <span class="pd-cat__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V6l7-3 7 3v15"/><path d="M9 10h2M13 10h2M9 14h2M13 14h2M9 18h6"/></svg></span>
-          </div>
-          <h4>Business<br />Inquiries</h4>
-          <p>Professional proposals, media inquiries, business opportunities, strategic collaborations and other relevant professional requests.</p>
-          <ul><li>MEDIA</li><li>STRATEGIC</li><li>PROPOSALS</li><li>OPPORTUNITIES</li></ul>
-          <div class="pd-cat__go"><span>APPLY IN THIS CATEGORY</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></div>
-        </button>
+        <article class="pd-card pd-reveal" data-motif="grid" data-pd-reveal>
+          <span class="pd-card__motif" aria-hidden="true"></span>
+          <span class="pd-card__watermark" aria-hidden="true">04</span>
+          <div class="pd-card__top"><span class="pd-card__n">04</span><span class="pd-card__tag">COMMUNITY</span></div>
+          <span class="pd-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 11a3.2 3.2 0 1 0 0-6.4A3.2 3.2 0 0 0 8 11ZM16.5 11a2.6 2.6 0 1 0 0-5.2"/><path d="M2.5 20c0-3.4 2.5-5.6 5.5-5.6s5.5 2.2 5.5 5.6"/><path d="M15 14.8c3 .3 6.5 2.3 6.5 5.2"/></svg></span>
+          <h4>Community<br />Partnerships</h4>
+          <p>Community events, live segments, giveaways with partners and activations built with the people who watch every stream.</p>
+          <ul><li>EVENTS</li><li>GIVEAWAYS</li><li>ACTIVATIONS</li></ul>
+          <button class="pd-card__go" type="button" data-pz-cat="community" aria-label="Apply for a community partnership">OPEN APPLICATION <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>
+        </article>
+
+        <article class="pd-card pd-reveal" data-motif="rings" data-pd-reveal data-delay="1">
+          <span class="pd-card__motif" aria-hidden="true"></span>
+          <span class="pd-card__watermark" aria-hidden="true">05</span>
+          <div class="pd-card__top"><span class="pd-card__n">05</span><span class="pd-card__tag">SPONSORSHIP</span></div>
+          <span class="pd-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M14 8.5a5 5 0 0 1 0 7M17 5.5a9 9 0 0 1 0 13"/></svg></span>
+          <h4>Sponsorship<br />Opportunities</h4>
+          <p>Stream sponsorships, video series, event support and campaign-based backing with clearly agreed deliverables.</p>
+          <ul><li>LIVESTREAMS</li><li>SERIES</li><li>EVENTS</li></ul>
+          <button class="pd-card__go" type="button" data-pz-cat="sponsorship" aria-label="Apply for a sponsorship">OPEN APPLICATION <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>
+        </article>
+
+        <article class="pd-card pd-reveal" data-motif="diag" data-pd-reveal data-delay="2">
+          <span class="pd-card__motif" aria-hidden="true"></span>
+          <span class="pd-card__watermark" aria-hidden="true">06</span>
+          <div class="pd-card__top"><span class="pd-card__n">06</span><span class="pd-card__tag">MEDIA</span></div>
+          <span class="pd-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H4z"/><path d="M7 9h6M7 12h10M7 15h4"/><path d="M8 21h8"/></svg></span>
+          <h4>Media &amp;<br />Promotional</h4>
+          <p>Interviews, media features, cross-promotion and promotional pushes across channels, handled as a proper collaboration.</p>
+          <ul><li>INTERVIEWS</li><li>FEATURES</li><li>CROSS-PROMO</li></ul>
+          <button class="pd-card__go" type="button" data-pz-cat="media" aria-label="Apply for a media or promotional partnership">OPEN APPLICATION <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>
+        </article>
+
+        <article class="pd-card pd-reveal" data-motif="bars" data-pd-reveal>
+          <span class="pd-card__motif" aria-hidden="true"></span>
+          <span class="pd-card__watermark" aria-hidden="true">07</span>
+          <div class="pd-card__top"><span class="pd-card__n">07</span><span class="pd-card__tag">LONG TERM</span></div>
+          <span class="pd-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 19V9M12 19V5M18 19v-6"/><path d="M3.5 5.5 6 9l3-3.5"/></svg></span>
+          <h4>Long-Term<br />Partnerships</h4>
+          <p>Ongoing ambassador-style collaborations, recurring series and seasonal campaigns for partners who want to stay part of the story.</p>
+          <ul><li>RECURRING SERIES</li><li>SEASONAL</li><li>ONGOING</li></ul>
+          <button class="pd-card__go" type="button" data-pz-cat="longterm" aria-label="Apply for a long-term partnership">OPEN APPLICATION <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>
+        </article>
+      </div>
+    </section>
+
+    <!-- benefits -->
+    <section class="pd-sect" id="pdBenefits" aria-label="Partnership benefits">
+      <div class="pd-sect__head">
+        <div>
+          <div class="pd-sep"><i aria-hidden="true"></i><span>02 / WHAT YOU GET</span></div>
+          <h3>BUILT FOR <em>BOTH SIDES</em></h3>
+        </div>
+        <p>A partnership only works when both sides get something real out of it. This is what the division is set up to deliver.</p>
+      </div>
+
+      <div class="pd-benefits">
+        <article class="pd-benefit pd-reveal" data-pd-reveal>
+          <i>01</i>
+          <h4>Audience Exposure</h4>
+          <p>Your brand, game or channel placed in front of the GEN Z GAMER audience through the format that fits it best.</p>
+        </article>
+        <article class="pd-benefit pd-reveal" data-pd-reveal data-delay="1">
+          <i>02</i>
+          <h4>Creative Promotion</h4>
+          <p>Promotional ideas written for the audience instead of pasted from a template, with the tone and pacing agreed up front.</p>
+        </article>
+        <article class="pd-benefit pd-reveal" data-pd-reveal data-delay="2">
+          <i>03</i>
+          <h4>Content Collaboration</h4>
+          <p>Joint videos, co-streams and creative projects where both sides actually contribute to what gets published.</p>
+        </article>
+        <article class="pd-benefit pd-reveal" data-pd-reveal>
+          <i>04</i>
+          <h4>Brand Visibility</h4>
+          <p>Consistent presence across the content formats a partnership covers, not a single one-off mention.</p>
+        </article>
+        <article class="pd-benefit pd-reveal" data-pd-reveal data-delay="1">
+          <i>05</i>
+          <h4>Community Engagement</h4>
+          <p>Activations that involve the community directly &mdash; events, live moments and partner giveaways.</p>
+        </article>
+        <article class="pd-benefit pd-reveal" data-pd-reveal data-delay="2">
+          <i>06</i>
+          <h4>Long-Term Potential</h4>
+          <p>Collaborations that can grow into recurring series, seasonal campaigns or ongoing partnerships.</p>
+        </article>
+      </div>
+
+      <div class="pd-honest">
+        <b>NO INVENTED NUMBERS</b>
+        <span>This page does not quote audience statistics, past sponsors or guaranteed results, because none are claimed here. Scope, deliverables and any figures are agreed in writing before a collaboration starts.</span>
       </div>
     </section>
 
@@ -7469,7 +7959,7 @@ body.auth-gate #castleStage{opacity:0!important;pointer-events:none!important}
     <section class="pd-sect" id="pdProcess" aria-label="Application process">
       <div class="pd-sect__head">
         <div>
-          <div class="pd-sep"><i aria-hidden="true"></i><span>02 / THE PROCESS</span></div>
+          <div class="pd-sep"><i aria-hidden="true"></i><span>03 / THE PROCESS</span></div>
           <h3>FROM PROPOSAL <em>TO PARTNERSHIP</em></h3>
         </div>
         <p>Four stages, each recorded against your reference ID so you always know where your proposal stands.</p>
@@ -7487,7 +7977,7 @@ body.auth-gate #castleStage{opacity:0!important;pointer-events:none!important}
     <section class="pd-sect" id="pzApply">
       <div class="pd-apply">
         <div class="pd-apply__side">
-          <div class="pd-sep"><i aria-hidden="true"></i><span>03 / APPLICATION</span></div>
+          <div class="pd-sep"><i aria-hidden="true"></i><span>04 / APPLICATION</span></div>
           <h3>MAKE THE<br /><em>FIRST MOVE</em></h3>
           <p>Five short steps, saved as you type on this device. Nothing is sent until you confirm the final review.</p>
 
@@ -7546,8 +8036,11 @@ body.auth-gate #castleStage{opacity:0!important;pointer-events:none!important}
                 <div class="pd-picks" id="pdPicks">
                   <label class="pd-pick"><input type="radio" name="pdCat" value="brand" /><span><b>Brand Partnership</b><small>SPONSORED CONTENT &middot; CAMPAIGNS</small></span></label>
                   <label class="pd-pick"><input type="radio" name="pdCat" value="creator" /><span><b>Creator Collaboration</b><small>CO-STREAMS &middot; CREATOR WORK</small></span></label>
-                  <label class="pd-pick"><input type="radio" name="pdCat" value="promotion" /><span><b>Sponsorship Proposal</b><small>STREAMS &middot; VIDEOS &middot; SUPPORT</small></span></label>
-                  <label class="pd-pick"><input type="radio" name="pdCat" value="business" /><span><b>Business Inquiry</b><small>MEDIA &middot; STRATEGIC &middot; OTHER</small></span></label>
+                  <label class="pd-pick"><input type="radio" name="pdCat" value="gaming" /><span><b>Gaming Partnership</b><small>LAUNCHES &middot; PLAYTHROUGHS</small></span></label>
+                  <label class="pd-pick"><input type="radio" name="pdCat" value="community" /><span><b>Community Partnership</b><small>EVENTS &middot; ACTIVATIONS</small></span></label>
+                  <label class="pd-pick"><input type="radio" name="pdCat" value="sponsorship" /><span><b>Sponsorship Opportunity</b><small>STREAMS &middot; SERIES &middot; EVENTS</small></span></label>
+                  <label class="pd-pick"><input type="radio" name="pdCat" value="media" /><span><b>Media &amp; Promotional</b><small>INTERVIEWS &middot; FEATURES</small></span></label>
+                  <label class="pd-pick"><input type="radio" name="pdCat" value="longterm" /><span><b>Long-Term Partnership</b><small>RECURRING &middot; SEASONAL</small></span></label>
                 </div>
                 <em class="pd-err" id="pdErrCat"></em>
               </div>
@@ -11855,8 +12348,11 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
   var CAT = {
     brand: 'Brand Partnership',
     creator: 'Creator Collaboration',
-    promotion: 'Sponsorship Proposal',
-    business: 'Business Inquiry'
+    gaming: 'Gaming Partnership',
+    community: 'Community Partnership',
+    sponsorship: 'Sponsorship Opportunity',
+    media: 'Media & Promotional',
+    longterm: 'Long-Term Partnership'
   };
   var STATUS = {
     pending: 'PENDING REVIEW',
@@ -12347,7 +12843,8 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
     if (/rate_limited/i.test(m)) return 'Too many attempts from this connection. Please wait a few minutes and try again.';
     if (/email_invalid/i.test(m)) return 'The email address was rejected by the database. Please check it and try again.';
     if (/proposal_invalid/i.test(m)) return 'The proposal description must be between 20 and 4000 characters.';
-    if (/name_invalid|company_invalid|category_invalid/i.test(m)) return 'Some details did not pass the database checks. Review the previous steps and try again.';
+    if (/category_invalid/i.test(m)) return 'This partnership category is not enabled in the database yet. Run migration 0009 in Supabase, then submit again.';
+    if (/name_invalid|company_invalid/i.test(m)) return 'Some details did not pass the database checks. Review the previous steps and try again.';
     if (/relation .* does not exist|schema cache|PGRST205|function .* does not exist/i.test(m)) return 'The partnership database is not fully set up yet. The site owner needs to run migration 0008 in Supabase.';
     if (/row-level security|permission denied|42501/i.test(m)) return 'The database refused this submission. Please try again, or write to genzgamer016@gmail.com.';
     if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'The connection dropped before the proposal was saved. Your answers are still here — try again.';
@@ -12663,6 +13160,167 @@ window.GZG_MUSIC_SRC = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
     trackRef: function () { return state.ref; },
     reset: function () { if (another) another.click(); }
   };
+})();
+
+</script>
+<script>
+/* =====================================================================
+   PARTNERSHIP DIVISION 2.0 · motion layer
+   Reveal-on-scroll, card spotlight, hero particles, core parallax.
+   Purely additive: no form, submission or tracking logic lives here.
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  var root = document.querySelector('.pz');
+  if (!root) return;
+
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var reduced = !!(mq && mq.matches);
+  var hover = window.matchMedia ? window.matchMedia('(hover:hover) and (pointer:fine)').matches : false;
+
+  /* ---------------------------------------------------------- reveals -- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.pd-reveal'));
+  if (reduced || !('IntersectionObserver' in window)) {
+    reveals.forEach(function (n) { n.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      });
+    }, { root: null, rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveals.forEach(function (n) { io.observe(n); });
+  }
+
+  /* -------------------------------------------------------- spotlight -- */
+  if (hover && !reduced) {
+    Array.prototype.forEach.call(document.querySelectorAll('.pd-card'), function (card) {
+      var raf = 0, mx = 0, my = 0;
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        mx = e.clientX - r.left;
+        my = e.clientY - r.top;
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          card.style.setProperty('--mx', mx + 'px');
+          card.style.setProperty('--my', my + 'px');
+        });
+      });
+      card.addEventListener('pointerleave', function () {
+        card.style.removeProperty('--mx');
+        card.style.removeProperty('--my');
+      });
+    });
+  }
+
+  /* ----------------------------------------------------- core parallax -- */
+  var core = document.getElementById('pdCore');
+  var hero = document.querySelector('.pd-hero');
+  if (core && hero && hover && !reduced) {
+    var pr = 0, px = 0, py = 0;
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      px = ((e.clientX - r.left) / r.width - 0.5) * 22;
+      py = ((e.clientY - r.top) / r.height - 0.5) * 16;
+      if (pr) return;
+      pr = requestAnimationFrame(function () {
+        pr = 0;
+        core.style.transform = 'translate(calc(-50% + ' + px.toFixed(1) + 'px),calc(-50% + ' + py.toFixed(1) + 'px))';
+      });
+    });
+    hero.addEventListener('pointerleave', function () {
+      core.style.transform = 'translate(-50%,-50%)';
+    });
+  }
+
+  /* --------------------------------------------------- hero particles -- */
+  var cv = document.getElementById('pdDust');
+  if (!cv || reduced) { if (cv) cv.style.display = 'none'; return; }
+
+  var ctx = cv.getContext('2d');
+  if (!ctx) { cv.style.display = 'none'; return; }
+
+  var dots = [], w = 0, h = 0, dpr = 1, raf = 0, running = false, last = 0;
+
+  function size() {
+    var r = cv.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = r.width; h = r.height;
+    cv.width = Math.round(w * dpr);
+    cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed();
+  }
+
+  function seed() {
+    var count = Math.max(16, Math.min(46, Math.round(w / 34)));
+    dots = [];
+    for (var i = 0; i < count; i++) {
+      dots.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.5 + 0.4,
+        vy: -(Math.random() * 0.22 + 0.05),
+        vx: (Math.random() - 0.5) * 0.11,
+        a: Math.random() * 0.5 + 0.12
+      });
+    }
+  }
+
+  function frame(t) {
+    if (!running) return;
+    if (t - last < 33) { raf = requestAnimationFrame(frame); return; }
+    last = t;
+    ctx.clearRect(0, 0, w, h);
+    for (var i = 0; i < dots.length; i++) {
+      var d = dots[i];
+      d.x += d.vx; d.y += d.vy;
+      if (d.y < -6) { d.y = h + 6; d.x = Math.random() * w; }
+      if (d.x < -6) d.x = w + 6;
+      if (d.x > w + 6) d.x = -6;
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(224,0,24,' + d.a.toFixed(2) + ')';
+      ctx.arc(d.x, d.y, d.r, 0, 6.2832);
+      ctx.fill();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  function start() {
+    if (running || document.hidden) return;
+    if (!w || !h) size();
+    if (!w || !h) return;
+    running = true;
+    last = 0;
+    raf = requestAnimationFrame(frame);
+  }
+  function stop() {
+    running = false;
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+  }
+
+  size();
+  window.addEventListener('resize', function () {
+    clearTimeout(cv._t);
+    cv._t = setTimeout(size, 180);
+  });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) start(); else stop(); });
+    }, { threshold: 0.02 }).observe(cv);
+  } else {
+    start();
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stop(); else start();
+  });
 })();
 
 </script>
