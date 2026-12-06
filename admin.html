@@ -480,6 +480,36 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
 }
+
+/* ---------- partnership analytics + records ---------- */
+.seg--wrap{flex-wrap:wrap;overflow:visible}
+.pzbars{display:flex;align-items:flex-end;gap:10px;height:130px;padding:8px 2px 0}
+.pzbars__col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.pzbars__col b{font-family:var(--mono,ui-monospace);font-size:11px;color:var(--txt,#fff);font-weight:500}
+.pzbars__col i{display:block;width:100%;max-width:34px;background:linear-gradient(180deg,#E00018,#65000B);min-height:4px;transition:height .4s ease}
+.pzbars__col span{font-family:var(--mono,ui-monospace);font-size:9px;letter-spacing:.12em;color:var(--muted,#8a8a8a);text-transform:uppercase}
+.pzcatstats{display:grid;gap:10px;padding-top:6px}
+.pzcatstat{display:grid;grid-template-columns:minmax(0,1fr) 90px 30px;gap:10px;align-items:center;font-size:12px}
+.pzcatstat span{color:var(--txt,#eee);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pzcatstat__bar{height:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.pzcatstat__bar i{display:block;height:100%;background:#E00018}
+.pzcatstat b{text-align:right;font-family:var(--mono,ui-monospace);font-size:11px;color:var(--txt,#fff);font-weight:500}
+.pzmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:2px 0 10px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:12px}
+.pzref{font-family:var(--mono,ui-monospace);font-size:10.5px;letter-spacing:.08em;color:#cfcfcf}
+.pzcopy{padding:2px 7px !important;font-size:10px !important}
+.pzfiles{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pzfiles li{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid rgba(255,255,255,.1);padding:8px 10px;font-size:12px}
+.pzfiles li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl dd.pre{white-space:pre-wrap;line-height:1.65}
+.dl dd.muted{color:#8a8a8a}
+.badge--under-review,.badge--under_review{color:#8fc6ff;border-color:rgba(143,198,255,.45)}
+.badge--archived{color:#9a9a9a;border-color:rgba(154,154,154,.45)}
+.badge--pending{color:#ffc46b;border-color:rgba(255,196,107,.45)}
+.badge--approved{color:#7ee0a6;border-color:rgba(126,224,166,.45)}
+.badge--rejected{color:#ff8a7a;border-color:rgba(255,138,122,.45)}
+.card__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 16px 10px;border-bottom:1px solid rgba(255,255,255,.07)}
+.card__head h3{margin:0;font-size:13.5px;letter-spacing:.02em}
+.card__head span{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.14em;color:#8a8a8a;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -1712,13 +1742,31 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
   }
 
   /* =========================================================================
-     PARTNERSHIPS
+     PARTNERSHIPS · management
+     Five statuses, real analytics, private attachments, full audit trail.
+     Everything reads and writes public.partnership_applications through the
+     signed-in administrator's own permissions — no service key in the browser.
      ====================================================================== */
-  var PZ = { rows: [], filter: 'all', query: '', sort: 'new', page: 1, size: 10 };
+  var PZ = {
+    rows: [], status: 'all', category: 'all', range: 'all', query: '',
+    sort: 'new', page: 1, size: 10, open: null
+  };
+
+  var PZ_STATUS = ['pending', 'under_review', 'approved', 'rejected', 'archived'];
+  var PZ_STATUS_LABEL = {
+    pending: 'Pending', under_review: 'Under review', approved: 'Approved',
+    rejected: 'Rejected', archived: 'Archived'
+  };
+  var PZ_CAT = {
+    brand: 'Brand partnership', creator: 'Creator collaboration',
+    promotion: 'Sponsorship proposal', business: 'Business inquiry'
+  };
 
   function statusBadge(s) {
-    return '<span class="badge badge--' + esc(s) + '">' + esc(s) + '</span>';
+    var k = String(s || '').replace(/_/g, '-');
+    return '<span class="badge badge--' + esc(k) + '">' + esc(PZ_STATUS_LABEL[s] || s) + '</span>';
   }
+  function catLabel(c) { return PZ_CAT[c] || c || '—'; }
 
   G.PAGES.partnerships = {
     label: 'Partnerships',
@@ -1733,38 +1781,130 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
     }
   };
 
+  function pzInRange(r) {
+    if (PZ.range === 'all') return true;
+    var days = Number(PZ.range);
+    return Date.now() - new Date(r.created_at).getTime() <= days * 864e5;
+  }
+
+  function pzRows() {
+    return PZ.rows.filter(function (r) {
+      if (PZ.status !== 'all' && r.status !== PZ.status) return false;
+      if (PZ.category !== 'all' && r.category !== PZ.category) return false;
+      if (!pzInRange(r)) return false;
+      if (!PZ.query) return true;
+      var hay = [r.full_name, r.company_name, r.email, r.proposal, r.proposal_title,
+        r.category, r.profile_link, r.country, r.reference_id].join(' ').toLowerCase();
+      return hay.indexOf(PZ.query) !== -1;
+    }).sort(function (a, b) {
+      if (PZ.sort === 'old') return new Date(a.created_at) - new Date(b.created_at);
+      if (PZ.sort === 'name') return String(a.company_name).localeCompare(String(b.company_name));
+      if (PZ.sort === 'status') return String(a.status).localeCompare(String(b.status)) || (new Date(b.created_at) - new Date(a.created_at));
+      return new Date(b.created_at) - new Date(a.created_at);
+    });
+  }
+
+  function pzMonthSeries() {
+    var out = [];
+    var now = new Date();
+    for (var i = 5; i >= 0; i--) {
+      var d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      var key = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2);
+      out.push({
+        key: key,
+        label: d.toLocaleString('en-GB', { month: 'short' }),
+        count: PZ.rows.filter(function (r) {
+          var t = new Date(r.created_at);
+          return t.getFullYear() === d.getFullYear() && t.getMonth() === d.getMonth();
+        }).length
+      });
+    }
+    return out;
+  }
+
+  function pzAvgReview() {
+    var done = PZ.rows.filter(function (r) { return r.reviewed_at && r.created_at; });
+    if (!done.length) return null;
+    var total = done.reduce(function (sum, r) {
+      return sum + (new Date(r.reviewed_at) - new Date(r.created_at));
+    }, 0);
+    return total / done.length / 36e5;
+  }
+
   function renderPz(v) {
-    var counts = { all: PZ.rows.length, pending: 0, approved: 0, rejected: 0 };
+    var counts = { all: PZ.rows.length };
+    PZ_STATUS.forEach(function (s) { counts[s] = 0; });
     PZ.rows.forEach(function (r) { counts[r.status] = (counts[r.status] || 0) + 1; });
 
+    var decided = (counts.approved || 0) + (counts.rejected || 0) + (counts.archived || 0);
+    var conversion = PZ.rows.length ? Math.round(((counts.approved || 0) / PZ.rows.length) * 100) : 0;
+    var avg = pzAvgReview();
+    var months = pzMonthSeries();
+    var peak = Math.max.apply(null, months.map(function (m) { return m.count; }).concat([1]));
+
+    var catBars = Object.keys(PZ_CAT).map(function (k) {
+      var n = PZ.rows.filter(function (r) { return r.category === k; }).length;
+      var pct = PZ.rows.length ? Math.round((n / PZ.rows.length) * 100) : 0;
+      return '<div class="pzcatstat"><span>' + esc(PZ_CAT[k]) + '</span>' +
+        '<div class="pzcatstat__bar"><i style="width:' + pct + '%"></i></div>' +
+        '<b>' + n + '</b></div>';
+    }).join('');
+
     v.innerHTML =
-      '<div class="page-head"><div><p class="eyebrow">Partnership manager</p><h2>Applications</h2>' +
-        '<p>Every sponsorship, collab and business enquiry. Applicant details are private and never shown on the public site.</p></div>' +
+      '<div class="page-head"><div><p class="eyebrow">Partnership division</p><h2>Applications</h2>' +
+        '<p>Every proposal, its attachments and its audit trail. Applicant data never appears on the public site.</p></div>' +
         '<div class="page-head__actions">' +
           '<button class="btn" type="button" id="pzExport">Export CSV</button>' +
           '<button class="btn" type="button" id="pzRefresh">Refresh</button>' +
         '</div></div>' +
 
-      '<div class="grid grid--4" style="margin-bottom:16px">' +
-        kpiMini('Pending', counts.pending, 'awaiting a decision') +
-        kpiMini('Approved', counts.approved, 'accepted partners') +
-        kpiMini('Rejected', counts.rejected, 'declined enquiries') +
+      '<div class="grid grid--4" style="margin-bottom:12px">' +
         kpiMini('Total', counts.all, 'all time') +
+        kpiMini('Pending', counts.pending || 0, 'awaiting review') +
+        kpiMini('Under review', counts.under_review || 0, 'being assessed') +
+        kpiMini('Approved', counts.approved || 0, 'accepted partners') +
+      '</div>' +
+      '<div class="grid grid--4" style="margin-bottom:16px">' +
+        kpiMini('Rejected', counts.rejected || 0, 'not selected') +
+        kpiMini('Archived', counts.archived || 0, 'put aside') +
+        kpiMini('Approval rate', conversion + '%', decided ? (counts.approved || 0) + ' of ' + decided + ' decided' : 'no decisions yet') +
+        kpiMini('Average review', avg == null ? '—' : (avg < 24 ? avg.toFixed(1) + ' h' : (avg / 24).toFixed(1) + ' d'), avg == null ? 'needs reviewed records' : 'submission to decision') +
+      '</div>' +
+
+      '<div class="grid grid--2" style="margin-bottom:16px">' +
+        '<div class="card"><div class="card__head"><h3>Applications over time</h3><span>last 6 months</span></div>' +
+          '<div class="pzbars">' + months.map(function (m) {
+            return '<div class="pzbars__col"><b>' + (m.count || '') + '</b><i style="height:' + Math.max(4, Math.round((m.count / peak) * 100)) + '%"></i><span>' + esc(m.label) + '</span></div>';
+          }).join('') + '</div></div>' +
+        '<div class="card"><div class="card__head"><h3>By category</h3><span>' + nf(PZ.rows.length) + ' total</span></div>' +
+          '<div class="pzcatstats">' + catBars + '</div></div>' +
       '</div>' +
 
       '<div class="toolbar">' +
-        '<input class="input grow" id="pzSearch" type="search" placeholder="Search name, company, email or proposal…" value="' + esc(PZ.query) + '">' +
-        '<div class="seg" id="pzFilter">' +
-          ['all', 'pending', 'approved', 'rejected'].map(function (f) {
-            return '<button type="button" data-f="' + f + '" class="' + (PZ.filter === f ? 'is-on' : '') + '">' + f.charAt(0).toUpperCase() + f.slice(1) + ' (' + (counts[f] || 0) + ')</button>';
+        '<input class="input grow" id="pzSearch" type="search" placeholder="Search name, brand, email, reference…" value="' + esc(PZ.query) + '">' +
+        '<select class="select" id="pzCat" aria-label="Filter by category">' +
+          '<option value="all">All categories</option>' +
+          Object.keys(PZ_CAT).map(function (k) {
+            return '<option value="' + k + '"' + (PZ.category === k ? ' selected' : '') + '>' + esc(PZ_CAT[k]) + '</option>';
           }).join('') +
-        '</div>' +
-        '<select class="select" id="pzSort" aria-label="Sort applications">' +
-          '<option value="new"' + (PZ.sort === 'new' ? ' selected' : '') + '>Newest first</option>' +
-          '<option value="old"' + (PZ.sort === 'old' ? ' selected' : '') + '>Oldest first</option>' +
-          '<option value="name"' + (PZ.sort === 'name' ? ' selected' : '') + '>Company A–Z</option>' +
-          '<option value="status"' + (PZ.sort === 'status' ? ' selected' : '') + '>Status</option>' +
         '</select>' +
+        '<select class="select" id="pzRange" aria-label="Filter by date">' +
+          [['all', 'All time'], ['7', 'Last 7 days'], ['30', 'Last 30 days'], ['90', 'Last 90 days']].map(function (o) {
+            return '<option value="' + o[0] + '"' + (PZ.range === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+          }).join('') +
+        '</select>' +
+        '<select class="select" id="pzSort" aria-label="Sort applications">' +
+          [['new', 'Newest first'], ['old', 'Oldest first'], ['name', 'Brand A–Z'], ['status', 'Status']].map(function (o) {
+            return '<option value="' + o[0] + '"' + (PZ.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+          }).join('') +
+        '</select>' +
+      '</div>' +
+
+      '<div class="seg seg--wrap" id="pzFilter" style="margin-bottom:16px">' +
+        ['all'].concat(PZ_STATUS).map(function (f) {
+          return '<button type="button" data-f="' + f + '" class="' + (PZ.status === f ? 'is-on' : '') + '">' +
+            esc(f === 'all' ? 'All' : PZ_STATUS_LABEL[f]) + ' (' + (counts[f] || 0) + ')</button>';
+        }).join('') +
       '</div>' +
 
       '<div id="pzTable"></div>';
@@ -1779,89 +1919,88 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
     G.el('pzFilter').addEventListener('click', function (e) {
       var b = e.target.closest('[data-f]');
       if (!b) return;
-      PZ.filter = b.getAttribute('data-f');
+      PZ.status = b.getAttribute('data-f');
       PZ.page = 1;
       G.$$('#pzFilter button').forEach(function (x) { x.classList.toggle('is-on', x === b); });
       drawPzTable();
     });
-    G.el('pzSort').addEventListener('change', function (e) {
-      PZ.sort = e.target.value;
-      drawPzTable();
-    });
+    G.el('pzCat').addEventListener('change', function (e) { PZ.category = e.target.value; PZ.page = 1; drawPzTable(); });
+    G.el('pzRange').addEventListener('change', function (e) { PZ.range = e.target.value; PZ.page = 1; drawPzTable(); });
+    G.el('pzSort').addEventListener('change', function (e) { PZ.sort = e.target.value; drawPzTable(); });
     G.el('pzRefresh').addEventListener('click', function () { G.bustCache(); G.toast('Refreshed'); G.go('partnerships'); });
     G.el('pzExport').addEventListener('click', function () {
-      var rows = [['Full name', 'Company', 'Email', 'Category', 'Profile link', 'Status', 'Created', 'Proposal', 'Admin notes']];
-      filteredPz().forEach(function (r) {
-        rows.push([r.full_name, r.company_name, r.email, r.category, r.profile_link || '', r.status,
-          G.fmtDateTime(r.created_at), (r.proposal || '').replace(/\s+/g, ' '), r.admin_notes || '']);
+      var rows = [['Reference', 'Full name', 'Organization', 'Email', 'Country', 'Category', 'Proposal title',
+        'Proposal', 'Why GEN Z GAMER', 'Duration', 'Budget range', 'Additional information', 'Website', 'YouTube',
+        'Instagram', 'Other profiles', 'Attachments', 'Status', 'Created', 'Reviewed', 'Admin notes']];
+      pzRows().forEach(function (r) {
+        rows.push([
+          r.reference_id || '', r.full_name, r.company_name, r.email, r.country || '',
+          catLabel(r.category), r.proposal_title || '',
+          (r.proposal || '').replace(/\s+/g, ' '), (r.reason_for_collaboration || '').replace(/\s+/g, ' '),
+          r.duration || '', r.budget_range || '', (r.additional_information || '').replace(/\s+/g, ' '),
+          r.website || r.profile_link || '', r.youtube_url || '', r.instagram_url || '',
+          (r.other_social_links && r.other_social_links.other) || '',
+          (r.attachment_paths || []).length + ' file(s)', r.status,
+          G.fmtDateTime(r.created_at), r.reviewed_at ? G.fmtDateTime(r.reviewed_at) : '', r.admin_notes || ''
+        ]);
       });
       G.download('gzg-partnerships-' + new Date().toISOString().slice(0, 10) + '.csv', G.csv(rows));
-      G.logActivity('applications.exported', 'partnership_applications', null, rows.length - 1 + ' rows');
-      G.toast('CSV exported');
+      G.logActivity('applications.exported', 'partnership_applications', null, (rows.length - 1) + ' rows');
+      G.toast('CSV exported', 'ok');
     });
   }
 
   function kpiMini(label, val, sub) {
     return '<div class="card" style="padding:14px 16px"><div class="kpi__label">' + esc(label) + '</div>' +
-      '<div class="kpi__val" style="font-size:29px;margin-top:7px">' + nf(val) + '</div>' +
+      '<div class="kpi__val" style="font-size:29px;margin-top:7px">' + (typeof val === 'number' ? nf(val) : esc(val)) + '</div>' +
       '<div class="kpi__foot">' + esc(sub) + '</div></div>';
   }
 
-  function filteredPz() {
-    var rows = PZ.rows.filter(function (r) {
-      if (PZ.filter !== 'all' && r.status !== PZ.filter) return false;
-      if (!PZ.query) return true;
-      var hay = [r.full_name, r.company_name, r.email, r.proposal, r.category, r.profile_link].join(' ').toLowerCase();
-      return hay.indexOf(PZ.query) !== -1;
-    });
-    var s = PZ.sort;
-    rows.sort(function (a, b) {
-      if (s === 'old') return new Date(a.created_at) - new Date(b.created_at);
-      if (s === 'name') return String(a.company_name).localeCompare(String(b.company_name));
-      if (s === 'status') return String(a.status).localeCompare(String(b.status)) || (new Date(b.created_at) - new Date(a.created_at));
-      return new Date(b.created_at) - new Date(a.created_at);
-    });
-    return rows;
-  }
-
   function drawPzTable() {
-    var rows = filteredPz();
+    var rows = pzRows();
     var pages = Math.max(1, Math.ceil(rows.length / PZ.size));
     if (PZ.page > pages) PZ.page = pages;
     var slice = rows.slice((PZ.page - 1) * PZ.size, PZ.page * PZ.size);
     var box = G.el('pzTable');
+    if (!box) return;
 
     if (!rows.length) {
       box.innerHTML = '<div class="card card--pad0">' + G.emptyState(
-        PZ.query || PZ.filter !== 'all' ? 'No applications match' : 'No applications yet',
-        PZ.query || PZ.filter !== 'all'
-          ? 'Try a different search or switch the status filter back to All.'
-          : 'Applications submitted from the Partnership page arrive here instantly.') + '</div>';
+        PZ.query || PZ.status !== 'all' || PZ.category !== 'all' ? 'No applications match' : 'No applications yet',
+        PZ.query || PZ.status !== 'all' || PZ.category !== 'all'
+          ? 'Try a different search, category or status filter.'
+          : 'Proposals submitted from the Partnership page arrive here instantly.') + '</div>';
       return;
     }
 
     box.innerHTML =
       '<div class="tbl-wrap"><table class="tbl"><thead><tr>' +
-        '<th>Applicant</th><th>Company</th><th>Category</th><th>Status</th><th>Received</th><th style="text-align:right">Actions</th>' +
+        '<th>Applicant</th><th>Organization</th><th>Category</th><th>Status</th><th>Received</th><th style="text-align:right">Actions</th>' +
       '</tr></thead><tbody>' +
       slice.map(function (r) {
         return '<tr data-pz="' + esc(r.id) + '">' +
-          '<td><div class="cell-main">' + esc(r.full_name) + '</div><div class="cell-sub">' + esc(r.email) + '</div></td>' +
+          '<td><div class="cell-main">' + esc(r.full_name) + '</div>' +
+            '<div class="cell-sub">' + esc(r.email) + '</div>' +
+            (r.reference_id ? '<div class="cell-sub pzref">' + esc(r.reference_id) + '</div>' : '') + '</td>' +
           '<td><div class="cell-main">' + esc(r.company_name) + '</div>' +
-            (r.profile_link ? '<div class="cell-sub"><a href="' + esc(r.profile_link) + '" target="_blank" rel="noopener">Profile link ↗</a></div>' : '') + '</td>' +
-          '<td><span class="badge">' + esc(r.category) + '</span></td>' +
+            '<div class="cell-sub">' + esc(r.country || '—') + '</div></td>' +
+          '<td><span class="badge">' + esc(catLabel(r.category)) + '</span></td>' +
           '<td>' + statusBadge(r.status) + '</td>' +
           '<td class="num">' + esc(G.fmtDate(r.created_at)) + '<div class="cell-sub">' + esc(G.fmtTime(r.created_at)) + '</div></td>' +
           '<td><div class="tbl__actions">' +
             '<button class="btn btn--sm" type="button" data-open="' + esc(r.id) + '">View</button>' +
-            (r.status !== 'approved' ? '<button class="btn btn--sm btn--ok" type="button" data-approve="' + esc(r.id) + '">Approve</button>' : '') +
-            (r.status !== 'rejected' ? '<button class="btn btn--sm btn--danger" type="button" data-reject="' + esc(r.id) + '">Reject</button>' : '') +
+            (r.status === 'pending' ? '<button class="btn btn--sm" type="button" data-review="' + esc(r.id) + '">Review</button>' : '') +
+            (r.status !== 'approved' && r.status !== 'archived' ? '<button class="btn btn--sm btn--ok" type="button" data-approve="' + esc(r.id) + '">Approve</button>' : '') +
+            (r.status !== 'rejected' && r.status !== 'archived' ? '<button class="btn btn--sm btn--danger" type="button" data-reject="' + esc(r.id) + '">Reject</button>' : '') +
           '</div></td></tr>';
       }).join('') + '</tbody></table>' +
       pagerHtml(rows.length, PZ.page, pages) + '</div>';
 
     G.$$('#pzTable [data-open]').forEach(function (b) {
       b.addEventListener('click', function () { openApplication(b.getAttribute('data-open')); });
+    });
+    G.$$('#pzTable [data-review]').forEach(function (b) {
+      b.addEventListener('click', function () { setStatus(b.getAttribute('data-review'), 'under_review'); });
     });
     G.$$('#pzTable [data-approve]').forEach(function (b) {
       b.addEventListener('click', function () { setStatus(b.getAttribute('data-approve'), 'approved'); });
@@ -1889,33 +2028,52 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
   function wirePager(root, cb) {
     var prev = root.querySelector('[data-page-prev]');
     var next = root.querySelector('[data-page-next]');
-    if (prev) prev.addEventListener('click', function () { cb(Number(prev.closest('.pager').querySelector('.is-on').textContent) - 1); });
-    if (next) next.addEventListener('click', function () { cb(Number(next.closest('.pager').querySelector('.is-on').textContent) + 1); });
+    if (prev) prev.addEventListener('click', function () {
+      var on = prev.closest('.pager').querySelector('.is-on');
+      cb(Number(on.textContent) - 1);
+    });
+    if (next) next.addEventListener('click', function () {
+      var on = next.closest('.pager').querySelector('.is-on');
+      cb(Number(on.textContent) + 1);
+    });
     G.$$('[data-page-num]', root).forEach(function (b) {
       b.addEventListener('click', function () { cb(Number(b.getAttribute('data-page-num'))); });
     });
   }
 
-  function setStatus(id, status, note) {
+  var PZ_ACTION_TEXT = {
+    under_review: { title: 'Mark under review', verb: 'under review', cls: '' },
+    approved: { title: 'Approve application', verb: 'approved', cls: 'btn--ok', danger: false },
+    rejected: { title: 'Reject application', verb: 'rejected', cls: 'btn--danger', danger: true },
+    archived: { title: 'Archive application', verb: 'archived', cls: 'btn--ghost', danger: false },
+    pending: { title: 'Restore to pending', verb: 'pending', cls: 'btn--ghost', danger: false }
+  };
+
+  function setStatus(id, status, silent) {
     var row = PZ.rows.filter(function (r) { return String(r.id) === String(id); })[0];
     if (!row) return Promise.resolve(false);
-    return G.confirmAction({
-      title: (status === 'approved' ? 'Approve' : 'Reject') + ' application',
+    var meta = PZ_ACTION_TEXT[status] || { title: 'Update status', verb: status, cls: '' };
+
+    var ask = silent ? Promise.resolve(true) : G.confirmAction({
+      title: meta.title,
       sub: row.company_name + ' · ' + row.full_name,
-      message: status === 'approved'
-        ? 'The application is marked approved and the decision is written to the history with a timestamp.'
-        : 'The application is marked rejected. It stays in the database and can be approved later.',
-      confirmLabel: status === 'approved' ? 'Approve' : 'Reject',
-      danger: status === 'rejected'
-    }).then(function (ok) {
+      message: 'The status becomes “' + (PZ_STATUS_LABEL[status] || status) +
+        '”. The change is written to Supabase, the applicant’s tracking page and the application history with your admin id and a timestamp.',
+      confirmLabel: meta.title.split(' ')[0],
+      danger: !!meta.danger
+    });
+
+    return ask.then(function (ok) {
       if (!ok) return false;
       return G.q(G.sb().from('partnership_applications').update({
         status: status,
-        reviewed_at: new Date().toISOString()
+        reviewed_at: status === 'pending' ? null : new Date().toISOString()
       }).eq('id', id)).then(function () {
+        row.status = status;
         G.bustCache();
         G.loadNotifications(true);
-        G.toast('Application ' + status, 'ok');
+        G.toast('Application ' + (PZ_STATUS_LABEL[status] || status).toLowerCase(), 'ok');
+        if (PZ.open && PZ.open.id === row.id) { G.closeModal(false); }
         G.go('partnerships');
         return true;
       }).catch(function (e) {
@@ -1925,62 +2083,141 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
     });
   }
 
+  function copyText(text, label) {
+    function done() { G.toast((label || 'Copied') + ' copied', 'ok'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else fallback();
+    function fallback() {
+      try {
+        var t = document.createElement('textarea');
+        t.value = text;
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand('copy');
+        document.body.removeChild(t);
+        done();
+      } catch (e) { G.toast('Copy failed', 'err'); }
+    }
+  }
+
+  function copyBtn(text, label) {
+    if (!text) return '';
+    return ' <button class="btn btn--sm btn--ghost pzcopy" type="button" data-copy="' + esc(text) + '" data-copy-label="' + esc(label) + '">Copy</button>';
+  }
+
   function openApplication(id) {
     var row = PZ.rows.filter(function (r) { return String(r.id) === String(id); })[0];
     if (!row) return;
+    PZ.open = row;
     G.pushRecent('application', row.id, row.company_name, 'partnerships');
 
+    var other = row.other_social_links && row.other_social_links.other;
+    var files = row.attachment_paths || [];
+
+    var linkRow = function (label, url) {
+      if (!url) return '<dt>' + label + '</dt><dd class="muted">Not provided</dd>';
+      var href = /^https?:\/\//i.test(url) ? url : 'https://' + url.replace(/^@/, '');
+      return '<dt>' + label + '</dt><dd><a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(url) + ' ↗</a></dd>';
+    };
+
     var body =
-      '<div class="dl">' +
-        '<dt>Full name</dt><dd>' + esc(row.full_name) + '</dd>' +
-        '<dt>Company</dt><dd>' + esc(row.company_name) + '</dd>' +
-        '<dt>Email</dt><dd><a href="mailto:' + esc(row.email) + '">' + esc(row.email) + '</a></dd>' +
-        '<dt>Category</dt><dd>' + esc(row.category) + '</dd>' +
-        '<dt>Profile link</dt><dd>' + (row.profile_link ? '<a href="' + esc(row.profile_link) + '" target="_blank" rel="noopener">' + esc(row.profile_link) + '</a>' : 'Not provided') + '</dd>' +
-        '<dt>Status</dt><dd>' + statusBadge(row.status) + '</dd>' +
-        '<dt>Received</dt><dd>' + esc(G.fmtDateTime(row.created_at)) + '</dd>' +
-        (row.reviewed_at ? '<dt>Reviewed</dt><dd>' + esc(G.fmtDateTime(row.reviewed_at)) + '</dd>' : '') +
-        '<dt>Proposal</dt><dd>' + esc(row.proposal) + '</dd>' +
+      '<div class="pzmeta">' +
+        '<span>' + statusBadge(row.status) + '</span>' +
+        (row.reference_id ? '<span class="pzref">' + esc(row.reference_id) + copyBtn(row.reference_id, 'Reference') + '</span>' : '') +
+        '<span class="cell-sub">Received ' + esc(G.fmtDateTime(row.created_at)) + '</span>' +
       '</div>' +
+      '<div class="section-title" style="margin-top:4px"><h3>Applicant</h3></div>' +
+      '<dl class="dl">' +
+        '<dt>Full name</dt><dd>' + esc(row.full_name) + copyBtn(row.full_name, 'Name') + '</dd>' +
+        '<dt>Organization</dt><dd>' + esc(row.company_name) + '</dd>' +
+        '<dt>Email</dt><dd><a href="mailto:' + esc(row.email) + '">' + esc(row.email) + '</a>' + copyBtn(row.email, 'Email') + '</dd>' +
+        '<dt>Country</dt><dd>' + esc(row.country || '—') + '</dd>' +
+        linkRow('Website', row.website || row.profile_link) +
+        linkRow('YouTube', row.youtube_url) +
+        linkRow('Instagram', row.instagram_url) +
+        linkRow('Other profiles', other) +
+      '</dl>' +
+      '<div class="section-title" style="margin-top:6px"><h3>Proposal</h3></div>' +
+      '<dl class="dl">' +
+        '<dt>Category</dt><dd>' + esc(catLabel(row.category)) + '</dd>' +
+        '<dt>Title</dt><dd>' + esc(row.proposal_title || '—') + '</dd>' +
+        '<dt>Description</dt><dd class="pre">' + esc(row.proposal || '—') + '</dd>' +
+        '<dt>Why GEN Z GAMER</dt><dd class="pre">' + esc(row.reason_for_collaboration || '—') + '</dd>' +
+        '<dt>Duration</dt><dd>' + esc(row.duration || '—') + '</dd>' +
+        '<dt>Budget range</dt><dd>' + esc(row.budget_range || 'Not specified') + '</dd>' +
+        '<dt>Additional</dt><dd class="pre">' + esc(row.additional_information || '—') + '</dd>' +
+      '</dl>' +
+      '<div class="section-title" style="margin-top:6px"><h3>Attachments</h3><span>' + files.length + ' file(s)</span></div>' +
+      '<div id="pzFiles">' + (files.length ? '<p class="hint">Generating private links…</p>' : '<p class="hint">No files were attached to this application.</p>') + '</div>' +
       '<div style="margin-top:18px">' +
-        '<label class="field"><span>Private admin notes</span>' +
+        '<label class="field"><span>Internal admin notes</span>' +
         '<textarea class="textarea" id="pzNotes" placeholder="Only visible in this dashboard.">' + esc(row.admin_notes || '') + '</textarea>' +
-        '<p class="hint">Notes never reach the public site and are not part of the applicant’s record.</p></label>' +
+        '<p class="hint">Notes are never returned to the applicant or to the public tracking page.</p></label>' +
       '</div>' +
-      '<div class="section-title" style="margin-top:8px"><h3>Application history</h3><span id="pzHistMeta">loading…</span></div>' +
+      '<div class="section-title" style="margin-top:8px"><h3>Status history</h3><span id="pzHistMeta">loading…</span></div>' +
       '<div id="pzHist">' + G.skeleton(2) + '</div>';
+
+    var actions = [
+      { label: 'Delete', cls: 'btn--danger', onClick: function () { deleteApplication(row); } },
+      {
+        label: 'Save notes', cls: 'btn--ghost', onClick: function () {
+          var val = G.el('pzNotes').value.trim();
+          G.q(G.sb().from('partnership_applications').update({ admin_notes: val || null }).eq('id', row.id))
+            .then(function () {
+              row.admin_notes = val;
+              G.logActivity('application.notes', 'partnership_applications', row.id, 'Admin notes updated');
+              G.toast('Notes saved', 'ok');
+            })
+            .catch(function (e) { G.toast('Could not save notes: ' + G.errText(e), 'err'); });
+        }
+      }
+    ];
+
+    if (row.status === 'archived') {
+      actions.push({ label: 'Restore', cls: 'btn--ghost', onClick: function () { G.closeModal(false); setStatus(row.id, 'pending'); } });
+    } else {
+      if (row.status !== 'under_review') {
+        actions.push({ label: 'Under review', cls: 'btn--ghost', onClick: function () { G.closeModal(false); setStatus(row.id, 'under_review'); } });
+      }
+      actions.push({
+        label: row.status === 'approved' ? 'Reject' : 'Approve',
+        cls: row.status === 'approved' ? 'btn--danger' : 'btn--ok',
+        onClick: function () { G.closeModal(false); setStatus(row.id, row.status === 'approved' ? 'rejected' : 'approved'); }
+      });
+      actions.push({ label: 'Archive', cls: 'btn--ghost', onClick: function () { G.closeModal(false); setStatus(row.id, 'archived'); } });
+    }
 
     G.openModal({
       title: row.company_name,
       sub: 'Application from ' + row.full_name + ' · ' + G.fmtDate(row.created_at),
       wide: true,
       body: body,
-      actions: [
-        {
-          label: 'Delete', cls: 'btn--danger', onClick: function () { deleteApplication(row); }
-        },
-        {
-          label: 'Save notes', cls: 'btn--ghost', onClick: function () {
-            var val = G.el('pzNotes').value.trim();
-            G.q(G.sb().from('partnership_applications').update({ admin_notes: val || null }).eq('id', row.id))
-              .then(function () {
-                row.admin_notes = val;
-                G.logActivity('application.notes', 'partnership_applications', row.id, 'Admin notes updated');
-                G.toast('Notes saved', 'ok');
-              })
-              .catch(function (e) { G.toast('Could not save notes: ' + G.errText(e), 'err'); });
-          }
-        },
-        {
-          label: row.status === 'approved' ? 'Reject' : 'Approve',
-          cls: row.status === 'approved' ? 'btn--danger' : 'btn--ok',
-          onClick: function () {
-            G.closeModal(false);
-            setStatus(row.id, row.status === 'approved' ? 'rejected' : 'approved');
-          }
-        }
-      ]
+      actions: actions
     });
+
+    G.$$('#gzModal [data-copy]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        copyText(b.getAttribute('data-copy'), b.getAttribute('data-copy-label'));
+      });
+    });
+
+    if (files.length) {
+      Promise.all(files.slice(0, 8).map(function (path) {
+        return G.sb().storage.from('partnership-files').createSignedUrl(path, 600)
+          .then(function (res) { return { path: path, url: res && res.data && res.data.signedUrl }; })
+          .catch(function () { return { path: path, url: '' }; });
+      })).then(function (list) {
+        var box = G.el('pzFiles');
+        if (!box) return;
+        box.innerHTML = '<ul class="pzfiles">' + list.map(function (f) {
+          var name = String(f.path).split('/').pop();
+          return '<li><span>' + esc(name) + '</span>' +
+            (f.url ? '<a class="btn btn--sm" href="' + esc(f.url) + '" target="_blank" rel="noopener">Open</a>'
+                   : '<span class="hint">Link unavailable</span>') + '</li>';
+        }).join('') + '</ul>';
+      });
+    }
 
     G.q(G.sb().from('partnership_history').select('*').eq('application_id', row.id).order('created_at', { ascending: false }))
       .then(function (res) {
@@ -1989,12 +2226,13 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
         if (!box) return;
         G.el('pzHistMeta').textContent = h.length + ' entries';
         box.innerHTML = h.length ? '<div class="tbl-wrap"><table class="tbl" style="min-width:0"><tbody>' + h.map(function (x) {
-          return '<tr><td style="width:130px"><span class="badge badge--' + esc(x.to_status) + '">' + esc(x.to_status) + '</span></td>' +
-            '<td><div class="cell-main">' + (x.from_status ? esc(x.from_status) + ' → ' : 'Created as ') + esc(x.to_status) + '</div>' +
-            '<div class="cell-sub">' + esc(x.note || '') + '</div></td>' +
+          return '<tr><td style="width:140px">' + statusBadge(x.to_status) + '</td>' +
+            '<td><div class="cell-main">' + (x.from_status ? esc((PZ_STATUS_LABEL[x.from_status] || x.from_status)) + ' → ' : 'Created as ') +
+              esc(PZ_STATUS_LABEL[x.to_status] || x.to_status) + '</div>' +
+            '<div class="cell-sub">' + esc(x.note || '') + (x.actor ? ' · admin ' + esc(String(x.actor).slice(0, 8)) : '') + '</div></td>' +
             '<td class="num" style="text-align:right">' + esc(G.fmtDateTime(x.created_at)) + '</td></tr>';
         }).join('') + '</tbody></table></div>'
-          : '<p class="hint">No status changes recorded yet. Approving or rejecting this application adds the first entry.</p>';
+          : '<p class="hint">No status changes recorded yet. Reviewing, approving or archiving this application adds the first entry.</p>';
       })
       .catch(function () {
         var box = G.el('pzHist');
@@ -2006,7 +2244,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
     G.openModal({
       title: 'Delete application',
       sub: row.company_name + ' · ' + row.full_name,
-      body: '<div class="errbox" style="margin-bottom:12px"><div>This permanently deletes the application and its history. Export a backup first if you may need it.</div></div>' +
+      body: '<div class="errbox" style="margin-bottom:12px"><div>This permanently deletes the application, its history and its attachment records. Uploaded files remain in the private bucket until removed there. Export a backup first if you may need it.</div></div>' +
         '<label class="field"><span>Type DELETE to confirm</span><input class="input" id="delConfirm" placeholder="DELETE" autocomplete="off"></label>',
       actions: [
         { label: 'Cancel', cls: 'btn--ghost', value: false },
