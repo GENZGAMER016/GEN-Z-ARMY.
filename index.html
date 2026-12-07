@@ -14589,7 +14589,321 @@ html.xmas .mgz-btn:hover{border-color:rgba(232,195,119,.6);background:rgba(232,1
   html.xmas .gzx-tog__p{display:none}
 }
 
+/* =========================================================================
+   CHRISTMAS UNIVERSE 3.0 · the living kingdom backdrop
+   A fixed, layered winter landscape behind the whole page. Transform-only
+   parallax, CSS lights, no extra particle systems, hidden in Normal Mode.
+   ========================================================================= */
+html.xmas body{background:transparent}
+
+.gzx-world{display:none}
+html.xmas .gzx-world{
+  display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:
+    radial-gradient(120% 78% at 50% -10%,rgba(232,195,119,.11),transparent 56%),
+    radial-gradient(88% 58% at 104% 4%,rgba(13,59,42,.6),transparent 62%),
+    radial-gradient(80% 55% at -12% 32%,rgba(94,10,18,.34),transparent 64%),
+    linear-gradient(180deg,#04120c 0%,#061a12 44%,#071d15 70%,#030c08 100%);
+}
+.gzx-world__sky{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(46% 34% at 76% 16%,rgba(255,230,174,.12),transparent 70%),
+    radial-gradient(60% 40% at 18% 88%,rgba(13,94,64,.28),transparent 72%);
+}
+.gzx-world__stars{
+  position:absolute;left:0;right:0;top:0;height:64%;opacity:.55;
+  background-repeat:repeat;
+  animation:gzxStarPulse 11s ease-in-out infinite;
+}
+.gzx-world__stars--a{
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 18%,#fff,transparent),
+    radial-gradient(1px 1px at 34% 9%,#fff,transparent),
+    radial-gradient(1.6px 1.6px at 58% 24%,#fff,transparent),
+    radial-gradient(1px 1px at 81% 12%,#fff,transparent),
+    radial-gradient(1.2px 1.2px at 92% 30%,#fff,transparent),
+    radial-gradient(1px 1px at 46% 38%,#fff,transparent);
+  background-size:420px 300px,360px 260px,480px 340px,320px 240px,400px 320px,380px 300px;
+}
+.gzx-world__stars--b{
+  opacity:.32;animation-delay:-4.5s;animation-duration:15s;
+  background-image:
+    radial-gradient(1px 1px at 22% 44%,#fff,transparent),
+    radial-gradient(1.2px 1.2px at 68% 52%,#fff,transparent),
+    radial-gradient(1px 1px at 8% 66%,#fff,transparent),
+    radial-gradient(1.4px 1.4px at 88% 58%,#fff,transparent);
+  background-size:520px 380px,600px 420px,460px 360px,560px 400px;
+}
+@keyframes gzxStarPulse{0%,100%{opacity:.34}48%{opacity:.68}}
+
+.gzx-world__aurora{
+  position:absolute;left:-14%;right:-14%;top:-8%;height:46%;opacity:.4;
+  background:
+    radial-gradient(38% 60% at 26% 40%,rgba(94,224,168,.18),transparent 70%),
+    radial-gradient(42% 64% at 64% 30%,rgba(232,195,119,.16),transparent 72%),
+    radial-gradient(34% 54% at 86% 44%,rgba(96,180,230,.12),transparent 70%);
+  animation:gzxAurora 34s ease-in-out infinite alternate;
+  will-change:transform,opacity;
+}
+@keyframes gzxAurora{
+  from{transform:translate3d(-2%,0,0) scale(1);opacity:.3}
+  to{transform:translate3d(3%,2%,0) scale(1.08);opacity:.5}
+}
+
+.gzx-world__moon{
+  position:absolute;top:9%;right:11%;width:clamp(46px,5vw,74px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 36% 32%,#fffdf2,#ffe9bd 52%,#e2bf7c 82%,#c39a52);
+  box-shadow:0 0 34px 10px rgba(232,195,119,.22),0 0 90px 34px rgba(232,195,119,.1);
+}
+.gzx-world__moon::after{
+  content:"";position:absolute;inset:-46%;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,238,196,.16),transparent 62%);
+}
+
+.gzx-world__clouds{
+  position:absolute;left:-30%;width:160%;height:26%;opacity:.5;pointer-events:none;
+  background:
+    radial-gradient(28% 60% at 18% 62%,rgba(180,208,214,.16),transparent 72%),
+    radial-gradient(22% 50% at 44% 44%,rgba(196,220,226,.14),transparent 74%),
+    radial-gradient(26% 56% at 72% 58%,rgba(180,208,214,.13),transparent 72%),
+    radial-gradient(18% 44% at 90% 46%,rgba(196,220,226,.1),transparent 74%);
+  animation:gzxCloud 96s linear infinite;
+  will-change:transform;
+}
+.gzx-world__clouds--a{top:6%}
+.gzx-world__clouds--b{top:20%;opacity:.34;animation-duration:148s;animation-direction:reverse}
+@keyframes gzxCloud{from{transform:translate3d(-4%,0,0)}to{transform:translate3d(6%,0,0)}}
+
+.gzx-world__layer{position:absolute;left:0;width:100%;bottom:-140px;display:block;will-change:transform}
+.gzx-world__far{height:clamp(320px,56vh,600px);opacity:.9}
+.gzx-world__mid{height:clamp(250px,44vh,470px);opacity:.96}
+.gzx-world__village{height:clamp(180px,30vh,300px)}
+
+.gzx-win{animation:gzxWin 6s ease-in-out infinite}
+@keyframes gzxWin{0%,100%{opacity:.5}42%{opacity:1}64%{opacity:.66}}
+
+.gzx-world__fog{
+  position:absolute;left:-20%;right:-20%;bottom:-6%;height:34%;pointer-events:none;
+  background:
+    radial-gradient(50% 100% at 20% 100%,rgba(198,220,228,.1),transparent 72%),
+    radial-gradient(46% 100% at 52% 100%,rgba(214,232,238,.13),transparent 74%),
+    radial-gradient(44% 100% at 84% 100%,rgba(198,220,228,.09),transparent 72%);
+  animation:gzxFog 44s ease-in-out infinite alternate;
+  will-change:transform;
+}
+.gzx-world__fog--b{height:22%;opacity:.7;animation-duration:68s;animation-direction:reverse}
+@keyframes gzxFog{from{transform:translate3d(-3%,0,0)}to{transform:translate3d(4%,-3%,0)}}
+
+.gzx-world__vig{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(120% 80% at 50% 40%,transparent 40%,rgba(2,9,6,.55) 100%),
+    linear-gradient(180deg,rgba(3,12,8,.55),transparent 22%);
+}
+
+/* frost line on the injected section glow */
+html.xmas .gzx-sectglow{
+  height:220px;
+  background:
+    radial-gradient(60% 100% at 50% 0,rgba(232,195,119,.1),transparent 70%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 43px,rgba(255,255,255,.26) 43px 44px,rgba(255,255,255,0) 44px 88px);
+  background-size:auto,88px 3px;
+  background-repeat:no-repeat,repeat-x;
+  background-position:center top,center top;
+}
+
+/* ---------- 3.0 gift polish ---------------------------------------------- */
+html.xmas .gzx-gift,html.xmas .gzx-giftbig{transition:transform .4s var(--ease),filter .4s}
+html.xmas .gzx-gift:hover,html.xmas .gzx-gift:focus-visible{transform:translateY(-4px) rotate(-1.2deg)}
+html.xmas .gzx-gift:hover .gzx-gift__box,html.xmas .gzx-gift:focus-visible .gzx-gift__box{
+  filter:brightness(1.08) saturate(1.06);
+  box-shadow:0 22px 44px -26px rgba(232,195,119,.9),0 0 22px -10px rgba(255,230,174,.7);
+}
+
+/* ---------- 3.0 responsive / reduced motion ------------------------------ */
+@media (max-width:960px){
+  .gzx-world__moon{top:7%;right:8%}
+  .gzx-world__far{height:clamp(240px,40vh,420px)}
+  .gzx-world__mid{height:clamp(180px,32vh,320px);opacity:.85}
+  .gzx-world__village{height:clamp(130px,22vh,210px)}
+  .gzx-world__stars{height:52%}
+}
+@media (max-width:720px){
+  .gzx-world__mid{opacity:.7}
+  .gzx-world__clouds{opacity:.34}
+  .gzx-world__fog{opacity:.55}
+}
+@media (prefers-reduced-motion:reduce){
+  .gzx-world__stars,.gzx-world__aurora,.gzx-world__clouds,.gzx-world__fog,.gzx-win{animation:none!important}
+  .gzx-world__layer{transform:none!important}
+}
+
+/* ---------- 3.0 · let the winter kingdom replace the old hall backdrop ---- */
+html.xmas #castle{opacity:0;transition:opacity .6s ease}
+
 </style>
+
+<!-- ===================== LIVING CHRISTMAS WORLD (backdrop) ===================== -->
+<div class="gzx-world" id="gzxWorld" aria-hidden="true">
+  <div class="gzx-world__sky"></div>
+  <div class="gzx-world__stars gzx-world__stars--a"></div>
+  <div class="gzx-world__stars gzx-world__stars--b"></div>
+  <div class="gzx-world__aurora"></div>
+  <div class="gzx-world__moon"></div>
+  <div class="gzx-world__clouds gzx-world__clouds--a"></div>
+  <div class="gzx-world__clouds gzx-world__clouds--b"></div>
+
+  <svg class="gzx-world__layer gzx-world__far" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" focusable="false">
+    <defs>
+      <linearGradient id="gzxWFar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0e3a2a"/>
+        <stop offset=".55" stop-color="#0a2a1e"/>
+        <stop offset="1" stop-color="#061a12"/>
+      </linearGradient>
+      <linearGradient id="gzxWSnowCap" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#eaf3f9" stop-opacity=".5"/>
+        <stop offset="1" stop-color="#cfe0ea" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 470 L90 380 L150 420 L240 300 L330 390 L420 330 L500 250 L580 340 L660 300 L740 220 L820 320 L900 280 L980 360 L1060 290 L1140 370 L1230 300 L1320 380 L1440 330 L1440 560 L0 560 Z" fill="url(#gzxWFar)"/>
+    <g fill="url(#gzxWSnowCap)">
+      <path d="M240 300 L266 334 L240 346 L214 334 Z"/>
+      <path d="M500 250 L528 288 L500 300 L472 288 Z"/>
+      <path d="M740 220 L770 262 L740 276 L710 262 Z"/>
+      <path d="M1060 290 L1084 322 L1060 334 L1036 322 Z"/>
+      <path d="M1230 300 L1252 330 L1230 342 L1208 330 Z"/>
+    </g>
+    <path d="M0 470 L90 380 L150 420 L240 300" fill="none" stroke="#eaf3f9" stroke-opacity=".12" stroke-width="1.2"/>
+    <path d="M500 250 L580 340 L660 300 L740 220" fill="none" stroke="#eaf3f9" stroke-opacity=".1" stroke-width="1.2"/>
+  </svg>
+
+  <svg class="gzx-world__layer gzx-world__mid" viewBox="0 0 1440 440" preserveAspectRatio="xMidYMax slice" focusable="false">
+    <defs>
+      <pattern id="gzxWPines" width="86" height="118" patternUnits="userSpaceOnUse">
+        <path d="M43 10 70 74H16Z" fill="#08251a"/>
+        <path d="M43 10 62 62H24Z" fill="#0c3122" opacity=".85"/>
+        <path d="M43 26 58 70H28Z" fill="#0a2b1d" opacity=".7"/>
+        <rect x="40" y="72" width="6" height="22" fill="#05160e"/>
+        <path d="M43 10 52 34 43 30 34 34Z" fill="#dbe9f2" opacity=".35"/>
+      </pattern>
+      <linearGradient id="gzxWLake" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#123e4a" stop-opacity=".7"/>
+        <stop offset="1" stop-color="#071c1a" stop-opacity=".2"/>
+      </linearGradient>
+      <linearGradient id="gzxWMidFade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#06190f" stop-opacity="0"/>
+        <stop offset="1" stop-color="#04120c" stop-opacity=".9"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="1060" cy="352" rx="300" ry="58" fill="url(#gzxWLake)"/>
+    <path d="M760 350 Q980 318 1360 348" fill="none" stroke="#bfe0e8" stroke-opacity=".1" stroke-width="2"/>
+    <rect x="0" y="196" width="1440" height="184" fill="url(#gzxWPines)" opacity=".95"/>
+    <rect x="0" y="252" width="1440" height="160" fill="url(#gzxWPines)" opacity=".8" transform="translate(-40 0) scale(1.06 1)"/>
+    <path d="M0 396 Q360 356 720 392 T1440 386 L1440 440 L0 440Z" fill="#061a12"/>
+    <rect x="0" y="330" width="1440" height="110" fill="url(#gzxWMidFade)"/>
+  </svg>
+
+  <svg class="gzx-world__layer gzx-world__village" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" focusable="false">
+    <defs>
+      <radialGradient id="gzxWVGlow" cx=".5" cy=".8" r=".6">
+        <stop offset="0" stop-color="#ffd88a" stop-opacity=".3"/>
+        <stop offset="1" stop-color="#ffd88a" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="gzxWHouse" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0c3324"/>
+        <stop offset="1" stop-color="#06180f"/>
+      </linearGradient>
+      <linearGradient id="gzxWRoof" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e6f0f7" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#b9cfdb" stop-opacity=".4"/>
+      </linearGradient>
+      <linearGradient id="gzxWBank" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0a2419"/>
+        <stop offset="1" stop-color="#030c08"/>
+      </linearGradient>
+    </defs>
+
+    <ellipse cx="720" cy="286" rx="760" ry="120" fill="url(#gzxWVGlow)"/>
+
+    <g fill="url(#gzxWHouse)">
+      <rect x="96" y="208" width="62" height="52"/>
+      <rect x="196" y="188" width="54" height="72"/>
+      <rect x="300" y="214" width="74" height="46"/>
+      <rect x="416" y="196" width="58" height="64"/>
+      <rect x="530" y="218" width="66" height="42"/>
+      <rect x="878" y="210" width="70" height="50"/>
+      <rect x="988" y="190" width="52" height="70"/>
+      <rect x="1090" y="216" width="64" height="44"/>
+      <rect x="1196" y="198" width="58" height="62"/>
+      <rect x="1300" y="212" width="72" height="48"/>
+    </g>
+
+    <g fill="url(#gzxWRoof)">
+      <path d="M90 210 L127 184 L164 210Z"/>
+      <path d="M190 190 L223 164 L256 190Z"/>
+      <path d="M294 216 L337 190 L380 216Z"/>
+      <path d="M410 198 L445 172 L480 198Z"/>
+      <path d="M524 220 L563 196 L602 220Z"/>
+      <path d="M872 212 L913 186 L954 212Z"/>
+      <path d="M982 192 L1014 166 L1046 192Z"/>
+      <path d="M1084 218 L1122 193 L1160 218Z"/>
+      <path d="M1190 200 L1225 174 L1260 200Z"/>
+      <path d="M1294 214 L1336 189 L1378 214Z"/>
+    </g>
+
+    <g stroke="#e6f0f7" stroke-opacity=".35" stroke-width="1" fill="none">
+      <path d="M90 210 L127 184 L164 210"/>
+      <path d="M190 190 L223 164 L256 190"/>
+      <path d="M410 198 L445 172 L480 198"/>
+      <path d="M982 192 L1014 166 L1046 192"/>
+      <path d="M1190 200 L1225 174 L1260 200"/>
+    </g>
+
+    <g fill="#ffd88a">
+      <rect class="gzx-win" x="112" y="224" width="9" height="12" rx="1"/>
+      <rect class="gzx-win" x="132" y="224" width="9" height="12" rx="1" style="animation-delay:-2.1s"/>
+      <rect class="gzx-win" x="210" y="204" width="8" height="11" rx="1" style="animation-delay:-3.4s"/>
+      <rect class="gzx-win" x="228" y="204" width="8" height="11" rx="1" style="animation-delay:-1.2s"/>
+      <rect class="gzx-win" x="318" y="228" width="10" height="13" rx="1" style="animation-delay:-4.3s"/>
+      <rect class="gzx-win" x="344" y="228" width="10" height="13" rx="1"/>
+      <rect class="gzx-win" x="432" y="212" width="9" height="12" rx="1" style="animation-delay:-2.8s"/>
+      <rect class="gzx-win" x="452" y="212" width="9" height="12" rx="1" style="animation-delay:-5.1s"/>
+      <rect class="gzx-win" x="548" y="232" width="9" height="11" rx="1" style="animation-delay:-1.7s"/>
+      <rect class="gzx-win" x="894" y="226" width="10" height="12" rx="1" style="animation-delay:-3.9s"/>
+      <rect class="gzx-win" x="920" y="226" width="10" height="12" rx="1"/>
+      <rect class="gzx-win" x="1002" y="208" width="8" height="11" rx="1" style="animation-delay:-2.4s"/>
+      <rect class="gzx-win" x="1018" y="208" width="8" height="11" rx="1" style="animation-delay:-4.8s"/>
+      <rect class="gzx-win" x="1106" y="230" width="10" height="12" rx="1" style="animation-delay:-1.4s"/>
+      <rect class="gzx-win" x="1212" y="214" width="9" height="12" rx="1" style="animation-delay:-3.1s"/>
+      <rect class="gzx-win" x="1232" y="214" width="9" height="12" rx="1"/>
+      <rect class="gzx-win" x="1318" y="226" width="10" height="12" rx="1" style="animation-delay:-5.4s"/>
+    </g>
+
+    <g fill="#06180f">
+      <path d="M694 262 l24-58 24 58z"/>
+      <path d="M666 262 l16-38 16 38z"/>
+      <path d="M728 262 l18-44 18 44z"/>
+      <path d="M790 262 l18-40 18 40z"/>
+      <path d="M620 262 l14-30 14 30z"/>
+    </g>
+
+    <g>
+      <path d="M650 262 V214 h28 v48Z" fill="#0a2419"/>
+      <path d="M646 214 h36 l-18-26Z" fill="url(#gzxWRoof)"/>
+      <path d="M664 176 v-16" stroke="#e6f0f7" stroke-opacity=".5" stroke-width="2"/>
+      <rect class="gzx-win" x="660" y="232" width="8" height="14" rx="1" fill="#ffd88a" style="animation-delay:-2.6s"/>
+    </g>
+
+    <path d="M0 276 Q200 250 400 268 T800 264 T1200 262 T1440 272 L1440 300 L0 300Z" fill="url(#gzxWBank)"/>
+    <path d="M0 281 Q220 258 420 274 T820 270 T1220 268 T1440 276" fill="none" stroke="#e6f0f7" stroke-opacity=".14" stroke-width="1.6"/>
+  </svg>
+
+  <div class="gzx-world__fog gzx-world__fog--a"></div>
+  <div class="gzx-world__fog gzx-world__fog--b"></div>
+  <div class="gzx-world__vig"></div>
+</div>
+
 
 <canvas id="gzxSnowBack" aria-hidden="true"></canvas>
 <canvas id="gzxSnowFront" aria-hidden="true"></canvas>
@@ -15415,6 +15729,60 @@ html.xmas .mgz-btn:hover{border-color:rgba(232,195,119,.6);background:rgba(232,1
     toggle: function () { apply(!theme); },
     say: function (text, mood) { if (w.MINI_GENZ) { try { w.MINI_GENZ.say(text, mood || 'happy'); } catch (e) {} } }
   };
+})(window, document);
+
+/* =========================================================================
+   CHRISTMAS UNIVERSE 3.0 · living world parallax + section reveals
+   Additive module: transform-only scroll parallax, one IntersectionObserver,
+   no new animation loop, fully inactive in Normal Mode.
+   ========================================================================= */
+(function (w, d) {
+  'use strict';
+
+  var docEl = d.documentElement;
+  var world = d.getElementById('gzxWorld');
+  var reduceMQ = w.matchMedia ? w.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var coarseMQ = w.matchMedia ? w.matchMedia('(pointer: coarse)') : null;
+  var layers = world ? Array.prototype.slice.call(world.querySelectorAll('.gzx-world__layer')) : [];
+  var factors = [0.03, 0.075, 0.12];
+  var ticking = false;
+  var active = false;
+
+  function reduced() { return !!(reduceMQ && reduceMQ.matches); }
+
+  function measure() {
+    active = !!world && !reduced() && !(coarseMQ && coarseMQ.matches) &&
+      w.innerWidth > 860 && docEl.classList.contains('xmas');
+  }
+
+  function frame() {
+    ticking = false;
+    if (!active || d.hidden) return;
+    var y = w.pageYOffset || docEl.scrollTop || 0;
+    for (var i = 0; i < layers.length; i++) {
+      var shift = Math.min(240, y * (factors[i] || 0.06));
+      layers[i].style.transform = 'translate3d(0,' + (-shift).toFixed(1) + 'px,0)';
+    }
+  }
+
+  function request() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(frame);
+  }
+
+  if (world) {
+    measure();
+    w.addEventListener('scroll', request, { passive: true });
+    w.addEventListener('resize', function () { measure(); request(); }, { passive: true });
+    d.addEventListener('visibilitychange', function () { if (!d.hidden) { measure(); request(); } });
+    w.addEventListener('gzx:christmas', function () { measure(); request(); });
+    request();
+  }
+
+  /* section reveals are intentionally left to the site's own animation
+     system; layering a second opacity system on .wrap fought it and could
+     leave a section faded. The world layer only adds scenery and motion. */
 })(window, document);
 
 </script>
