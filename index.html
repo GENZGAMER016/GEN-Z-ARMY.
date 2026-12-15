@@ -2233,7 +2233,7 @@ body[data-live="on"] .ldrawer__dot{background:var(--red-hot);animation:lvPulse 1
     </figure>
 
     <ul class="hero__meta">
-      <li><small>Subscribers</small><b>12.6<em>K</em></b></li>
+      <li><small>Subscribers</small><b data-subscriber-count>12.6<em>K</em></b></li>
       <li><small>Age</small><b>5000<em>+</em></b></li>
       <li><small>Fanbase</small><b>GEN Z ARMY</b></li>
       <li><small>Signature</small><b class="red">#WBOSS</b></li>
@@ -2372,7 +2372,7 @@ body[data-live="on"] .ldrawer__dot{background:var(--red-hot);animation:lvPulse 1
     </div>
 
     <ul class="stats">
-      <li><b>12.6<em>K</em></b><span>Subscribers</span></li>
+      <li><b data-subscriber-count>12.6<em>K</em></b><span>Subscribers</span></li>
       <li><b>5000+</b><span>Years of existence</span></li>
       <li><b>05</b><span>Stream nights a week</span></li>
       <li><b>#WBOSS</b><span>The rally cry</span></li>
@@ -12599,11 +12599,125 @@ window.GZG_MUSIC_SRC = "audio/gen-z-theme.mp3";</script>
     });
   }
 
+  /* ---------- global subscriber count: one Supabase value for every page ---------- */
+  var SUB_KEY = 'subscribers';
+  var SUB_CACHE = 'gzg.subscribers.v1';
+  var SUB_MAX = 1000000000;
+
+  function subValid(v) {
+    v = Number(v);
+    return isFinite(v) && Math.floor(v) === v && v >= 0 && v <= SUB_MAX;
+  }
+  function subCompact(n) {
+    n = Math.floor(Number(n));
+    if (n < 1000) return { num: String(n), suffix: '' };
+    var units = [[1000000000, 'B', 2], [1000000, 'M', 2], [1000, 'K', 1]];
+    for (var i = 0; i < units.length; i++) {
+      var u = units[i];
+      if (n >= u[0]) {
+        var s = (n / u[0]).toFixed(u[2]);
+        if (s.indexOf('.') !== -1) s = s.replace(/\.?0+$/, '');
+        if (parseFloat(s) >= 1000 && i > 0) {
+          var up = units[i - 1];
+          var s2 = (n / up[0]).toFixed(up[2]);
+          if (s2.indexOf('.') !== -1) s2 = s2.replace(/\.?0+$/, '');
+          return { num: s2, suffix: up[1] };
+        }
+        return { num: s, suffix: u[1] };
+      }
+    }
+    return { num: String(n), suffix: '' };
+  }
+  function subFull(n) {
+    try { return Number(n).toLocaleString('en-US'); } catch (e) { return String(n); }
+  }
+  function subReadCache() {
+    try {
+      var x = JSON.parse(localStorage.getItem(SUB_CACHE) || 'null');
+      if (x && subValid(x.count)) return { count: Math.floor(Number(x.count)), updated_at: x.updated_at || null };
+    } catch (e) {}
+    return null;
+  }
+  function subWriteCache(v) {
+    try { localStorage.setItem(SUB_CACHE, JSON.stringify(v)); } catch (e) {}
+  }
+  function subPaint(count) {
+    if (!subValid(count)) return;
+    var f = subCompact(count);
+    var html = f.num + (f.suffix ? '<em>' + f.suffix + '</em>' : '');
+    var nodes = document.querySelectorAll('[data-subscriber-count]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].innerHTML = html;
+      nodes[i].setAttribute('title', subFull(count) + ' subscribers');
+      nodes[i].setAttribute('aria-label', subFull(count) + ' subscribers');
+    }
+  }
+  function subAccept(row) {
+    if (!row) return null;
+    var val = row.value != null ? row.value : row;
+    var count = (val && typeof val === 'object') ? val.count : val;
+    if (!subValid(count)) return null;
+    var meta = {
+      count: Math.floor(Number(count)),
+      updated_at: row.updated_at || (val && val.updated_at) || null
+    };
+    subPaint(meta.count);
+    subWriteCache(meta);
+    try { window.dispatchEvent(new CustomEvent('gzg:subscribers', { detail: meta })); } catch (e) {}
+    return meta;
+  }
+  function refreshSubscribers() {
+    return get('site_settings?select=key,value,updated_at&key=eq.' + SUB_KEY).then(function (rows) {
+      return subAccept(rows && rows[0]);
+    }).catch(function () { return null; });
+  }
+  var subChannelStarted = false;
+  function startSubscriberRealtime(tries) {
+    if (subChannelStarted) return;
+    tries = tries || 0;
+    var st = window.GZG_APP && window.GZG_APP.state;
+    var sb = st && st.sb;
+    if (!sb) {
+      if (tries < 40) setTimeout(function () { startSubscriberRealtime(tries + 1); }, 500);
+      return;
+    }
+    if (typeof sb.channel !== 'function') return;
+    subChannelStarted = true;
+    try {
+      sb.channel('gzg-global-subscribers')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'site_settings', filter: 'key=eq.' + SUB_KEY }, function (payload) {
+          if (payload && payload.new) subAccept(payload.new);
+          else refreshSubscribers();
+        })
+        .subscribe(function (status) {
+          if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+            subChannelStarted = false;
+            setTimeout(function () { startSubscriberRealtime(0); }, 5000);
+          }
+        });
+    } catch (e) { subChannelStarted = false; }
+  }
+
+  var subCached = subReadCache();
+  if (subCached) subPaint(subCached.count);
+  try {
+    window.addEventListener('storage', function (e) {
+      if (e.key === SUB_CACHE) {
+        var v = subReadCache();
+        if (v) subPaint(v.count);
+      }
+    });
+  } catch (e) {}
+  startSubscriberRealtime(0);
+  setInterval(function () { if (!document.hidden) refreshSubscribers(); }, 15000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshSubscribers(); });
+  window.addEventListener('online', refreshSubscribers);
+
   function run() {
     track();
-    get('site_settings?select=key,value').then(function (rows) {
-      var cfg = {};
-      (rows || []).forEach(function (r) { cfg[r.key] = r.value || {}; });
+    get('site_settings?select=key,value,updated_at').then(function (rows) {
+      var cfg = {}, byKey = {};
+      (rows || []).forEach(function (r) { cfg[r.key] = r.value || {}; byKey[r.key] = r; });
       try {
         applyMaintenance(cfg.maintenance);
         applyVisibility(cfg.visibility);
@@ -12612,6 +12726,7 @@ window.GZG_MUSIC_SRC = "audio/gen-z-theme.mp3";</script>
         applySocial(cfg.social);
         applyBranding(cfg.branding);
       } catch (e) {}
+      try { subAccept(byKey[SUB_KEY]); } catch (e) {}
       return get('content_items?select=title,body,url&section=eq.announcements&status=eq.published&visible=eq.true&order=position.asc&limit=1');
     }).then(function (rows) {
       try { applyAnnouncements(rows); } catch (e) {}
