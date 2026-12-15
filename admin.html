@@ -510,6 +510,86 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
 .card__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 16px 10px;border-bottom:1px solid rgba(255,255,255,.07)}
 .card__head h3{margin:0;font-size:13.5px;letter-spacing:.02em}
 .card__head span{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.14em;color:#8a8a8a;text-transform:uppercase}
+
+/* ---------- subscriber manager ---------- */
+.subs-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:12px;align-items:start}
+@media (max-width:1080px){.subs-grid{grid-template-columns:1fr}}
+.subs-col{min-width:0}
+.subs-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2)}
+.subs-current{overflow:hidden;background:radial-gradient(520px 220px at 100% 0,rgba(229,180,92,.11),transparent 70%),linear-gradient(180deg,rgba(22,22,27,.95),rgba(14,14,17,.96))}
+.subs-current::after{content:"";position:absolute;right:-44px;top:-54px;width:170px;height:170px;border-radius:50%;border:1px solid rgba(229,180,92,.10);pointer-events:none}
+.subs-current__top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.subs-current__val{font-family:var(--display);font-size:clamp(56px,7vw,88px);line-height:.86;letter-spacing:.02em;color:#f7e6c5;display:flex;align-items:baseline;text-shadow:0 14px 40px rgba(0,0,0,.45)}
+.subs-current__val em{font-style:normal;color:var(--gold);font-size:.42em;letter-spacing:.04em;vertical-align:middle;margin-left:5px}
+.subs-current__exact{display:flex;align-items:baseline;gap:8px;margin-top:9px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8f8b84}
+.subs-current__exact span:first-child{font-size:16px;letter-spacing:.02em;color:#eee9df;font-weight:500}
+.subs-current__meta{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted-2)}
+.subs-current__meta b{font-family:var(--mono);font-size:11px;color:#d8d3c9;font-weight:400}
+.subs-field{display:block}
+.subs-field > span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin-bottom:8px}
+.subs-input{width:100%;background:linear-gradient(180deg,#0c0c0f,#0a0a0d);border:1px solid var(--line-2);border-radius:12px;color:#f7e6c5;font-family:var(--display);font-size:clamp(34px,5vw,48px);letter-spacing:.04em;line-height:1;padding:16px 18px 13px;outline:none;transition:border-color .18s,box-shadow .18s}
+.subs-input::placeholder{color:#47474f}
+.subs-input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(229,180,92,.10)}
+.subs-input.is-bad{border-color:rgba(224,100,79,.6);box-shadow:0 0 0 4px rgba(224,100,79,.08)}
+.subs-error{margin:10px 0 0;padding:9px 11px;border-radius:9px;background:rgba(224,100,79,.08);border:1px solid rgba(224,100,79,.28);color:#f0a396;font-size:11.5px;line-height:1.5}
+.subs-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.subs-publish{padding:12px 18px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;min-height:44px}
+.subs-preview-card{overflow:hidden}
+.subs-preview{position:relative;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:#09090b;padding:22px 20px 18px;overflow:hidden}
+.subs-preview__glow{position:absolute;inset:auto -30% -55% -30%;height:170px;background:radial-gradient(closest-side,rgba(180,20,20,.34),transparent 75%);pointer-events:none}
+.subs-preview__site{position:relative;z-index:1}
+.subs-preview__tag{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:#8c8882;margin-bottom:10px}
+.subs-preview__meta{display:grid;grid-template-columns:1.15fr .85fr;border-top:1px solid rgba(255,255,255,.11);border-bottom:1px solid rgba(255,255,255,.11)}
+.subs-preview__meta > div{padding:14px 12px 14px 0}
+.subs-preview__meta > div + div{padding-left:14px;border-left:1px solid rgba(255,255,255,.11)}
+.subs-preview__meta small{display:block;font-family:var(--sans);font-size:8px;letter-spacing:.22em;color:#8c8882;text-transform:uppercase}
+.subs-preview__meta b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(28px,4vw,38px);line-height:1;letter-spacing:.02em;margin-top:7px;color:#fff}
+.subs-preview__meta b em,.subs-preview__stats b em{font-style:normal;color:#e3352f;font-size:.6em;vertical-align:middle;margin-left:4px}
+.subs-preview__rule{height:16px}
+.subs-preview__stats{display:grid;grid-template-columns:1.15fr .85fr;gap:10px}
+.subs-preview__stats > div{padding:4px 0}
+.subs-preview__stats b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(36px,5.2vw,56px);line-height:.9;color:#fff}
+.subs-preview__stats span{display:block;margin-top:8px;font-family:var(--sans);font-size:7.5px;letter-spacing:.2em;color:#8c8882;text-transform:uppercase}
+.subs-preview__exact{position:relative;z-index:1;margin:16px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:#918d85}
+.subs-preview__exact b{font-family:var(--mono);color:#eee9df;font-weight:500}
+.subs-state{font-family:var(--mono);font-size:9px!important;letter-spacing:.12em;padding:2px 7px;border-radius:99px;border:1px solid rgba(95,191,138,.3);color:#8ed9b0!important;background:rgba(95,191,138,.08)}
+.subs-state--draft{border-color:rgba(229,180,92,.35);color:var(--gold)!important;background:var(--gold-soft)}
+.subs-facts{margin-top:14px}
+.subs-facts > div{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:11px;color:var(--muted-2)}
+.subs-facts > div:last-child{border-bottom:0;padding-bottom:0}
+.subs-facts b{font-family:var(--mono);font-size:10.5px;color:#d8d3c9;font-weight:400;text-align:right}
+.subs-auto__row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.subs-auto__row b{display:block;font-size:12.5px;color:#f2eee6}
+.subs-auto__row .hint{margin-top:4px;max-width:54ch}
+.subs-switch{position:relative;display:inline-flex;flex:0 0 auto;cursor:pointer;margin-top:2px}
+.subs-switch input{position:absolute;opacity:0;width:0;height:0}
+.subs-switch__track{display:block;width:46px;height:26px;border-radius:99px;background:#1c1c22;border:1px solid var(--line-2);position:relative;transition:.18s}
+.subs-switch__track::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#8f8b84;transition:.18s}
+.subs-switch input:checked + .subs-switch__track{background:rgba(229,180,92,.2);border-color:var(--gold-line)}
+.subs-switch input:checked + .subs-switch__track::after{left:23px;background:var(--gold)}
+.subs-switch input:focus-visible + .subs-switch__track{outline:2px solid var(--gold);outline-offset:2px}
+.subs-switch input:disabled + .subs-switch__track{opacity:.45;cursor:not-allowed}
+.subs-auto__status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.subs-auto__status > div{min-width:0}
+.subs-auto__status span{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
+.subs-auto__status b{display:block;margin-top:5px;font-family:var(--mono);font-size:10px;line-height:1.5;color:#d8d3c9;font-weight:400;overflow-wrap:anywhere}
+.subs-auto__err{margin-top:10px;padding:9px 11px;border-radius:9px;background:rgba(224,100,79,.08);border:1px solid rgba(224,100,79,.28);color:#f0a396;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.subs-auto__actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media (max-width:560px){
+  .topbar{gap:6px;padding:0 10px}
+  .crumb{min-width:0;overflow:hidden;flex:0 1 auto}
+  .crumb b{overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .topbar__right{gap:2px;flex:0 0 auto}
+  .tbtn{width:30px;height:32px}
+  .subs-current__meta{align-items:flex-start;flex-direction:column;gap:3px}
+  .subs-actions .btn{flex:1 1 auto}
+  .subs-publish{width:100%}
+  .subs-preview{padding:18px 15px 15px}
+  .subs-preview__meta b{font-size:28px}
+  .subs-preview__stats b{font-size:42px}
+  .subs-auto__row{gap:10px}
+  .subs-auto__status{grid-template-columns:1fr;gap:7px}
+}
 </style>
 </head>
 <body>
@@ -559,6 +639,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
 
       <div class="side__group">Website</div>
       <button class="navi" data-page="content" data-tip="Content manager" type="button"></button>
+      <button class="navi" data-page="subscribers" data-tip="Subscriber Manager" type="button"></button>
       <button class="navi" data-page="youtube" data-tip="YouTube" type="button"></button>
       <button class="navi" data-page="settings" data-tip="Settings" type="button"></button>
 
@@ -1258,6 +1339,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
     analytics: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     content: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9"/>',
     youtube: '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M11 9.5l4 2.5-4 2.5z"/>',
+    subscribers: '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z"/><path d="M5.5 9v6"/>',
     settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
     activity: '<path d="M3 12h4l3 8 4-16 3 8h4"/>',
     backups: '<path d="M4 7c0-2 3.6-3 8-3s8 1 8 3-3.6 3-8 3-8-1-8-3z"/><path d="M4 7v10c0 2 3.6 3 8 3s8-1 8-3V7"/><path d="M4 12c0 2 3.6 3 8 3s8-1 8-3"/>',
@@ -4340,6 +4422,417 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
         '<div style="padding:8px 0 2px 22px"><p style="margin:0;font-size:12px;color:#b3aea6;line-height:1.75">' + h.a + '</p></div></details>';
     }).join('');
   }
+
+  /* =========================================================================
+     SUBSCRIBER MANAGER · one live count for the whole website
+     ====================================================================== */
+  var SM_DEFAULT = 12600;
+  var SM_MAX = 1000000000;
+  var SM_CACHE = 'gzg.subscribers.v1';
+  var SM = { current: SM_DEFAULT, updatedAt: null, busy: false, loadError: '', rowMissing: false, source: 'default',
+             countSource: 'manual', autoSync: false, youtubeCheckedAt: null, youtubeSyncedAt: null, youtubeError: '',
+             toggleBusy: false, syncBusy: false };
+
+  function smValid(n) {
+    n = Number(n);
+    return isFinite(n) && Math.floor(n) === n && n >= 0 && n <= SM_MAX;
+  }
+  function smFull(n) {
+    try { return Number(n).toLocaleString('en-US'); } catch (e) { return String(n); }
+  }
+  function smCompact(n) {
+    n = Math.floor(Number(n));
+    if (n < 1000) return { num: String(n), suffix: '' };
+    var units = [[1000000000, 'B', 2], [1000000, 'M', 2], [1000, 'K', 1]];
+    for (var i = 0; i < units.length; i++) {
+      var u = units[i];
+      if (n >= u[0]) {
+        var s = (n / u[0]).toFixed(u[2]);
+        if (s.indexOf('.') !== -1) s = s.replace(/\.?0+$/, '');
+        if (parseFloat(s) >= 1000 && i > 0) {
+          var up = units[i - 1];
+          var s2 = (n / up[0]).toFixed(up[2]);
+          if (s2.indexOf('.') !== -1) s2 = s2.replace(/\.?0+$/, '');
+          return { num: s2, suffix: up[1] };
+        }
+        return { num: s, suffix: u[1] };
+      }
+    }
+    return { num: String(n), suffix: '' };
+  }
+  function smTag(n) { var f = smCompact(n); return f.num + f.suffix; }
+  function smHtml(n) { var f = smCompact(n); return f.num + (f.suffix ? '<em>' + f.suffix + '</em>' : ''); }
+  function smParse(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (!s) return { ok: false, error: 'Enter a subscriber count.' };
+    if (!/^[0-9][0-9,\s]*$/.test(s)) return { ok: false, error: 'Use whole numbers only, for example 12,600.' };
+    var digits = s.replace(/[,\s]/g, '');
+    if (!digits || digits.length > 12) return { ok: false, error: 'Enter a whole number from 0 to 1,000,000,000.' };
+    var n = Number(digits);
+    if (!isFinite(n) || Math.floor(n) !== n || n < 0 || n > SM_MAX) {
+      return { ok: false, error: 'Enter a whole number from 0 to 1,000,000,000.' };
+    }
+    return { ok: true, count: n };
+  }
+  function smReadCache() {
+    try {
+      var x = JSON.parse(localStorage.getItem(SM_CACHE) || 'null');
+      if (x && smValid(x.count)) {
+        return {
+          count: Math.floor(Number(x.count)), updated_at: x.updated_at || null,
+          autoSync: x.auto_sync === true, countSource: x.source === 'youtube' ? 'youtube' : 'manual',
+          youtubeCheckedAt: x.youtube_checked_at || null,
+          youtubeSyncedAt: x.youtube_synced_at || null,
+          youtubeError: x.youtube_error || ''
+        };
+      }
+    } catch (e) {}
+    return null;
+  }
+  function smWriteCache(v) {
+    try { localStorage.setItem(SM_CACHE, JSON.stringify(v)); } catch (e) {}
+  }
+  function smCacheCurrent() {
+    smWriteCache({
+      count: SM.current, updated_at: SM.updatedAt, auto_sync: SM.autoSync, source: SM.countSource,
+      youtube_checked_at: SM.youtubeCheckedAt, youtube_synced_at: SM.youtubeSyncedAt,
+      youtube_error: SM.youtubeError || null
+    });
+  }
+  function smErr(e, prefix) {
+    var raw = (e && (e.message || e.details || e.hint || e.error_description)) || String(e || 'Unknown error');
+    if (/admin_set_subscriber_auto_sync/i.test(raw)) {
+      return 'Could not change automatic sync. Run supabase/migrations/0013_subscriber_youtube_sync.sql in the Supabase SQL editor, then try again. (' + raw + ')';
+    }
+    if (/admin_set_subscriber_count|schema cache|PGRST202|does not exist/i.test(raw)) {
+      return 'Could not publish. Run supabase/migrations/0012_subscriber_manager.sql in the Supabase SQL editor, then try again. (' + raw + ')';
+    }
+    if (/not authorised|not authorized/i.test(raw)) return 'This account is not allowed to change the subscriber count.';
+    if (/row-level security|permission denied|insufficient privilege/i.test(raw)) {
+      return 'The database refused the update. Only the administrator account can change the subscriber count.';
+    }
+    if (/Failed to fetch|NetworkError|Load failed|timeout|timed out/i.test(raw)) {
+      return 'Could not reach Supabase. The published count did not change. Showing the last successfully loaded count.';
+    }
+    return (prefix || 'Could not publish the subscriber count') + ': ' + raw;
+  }
+  function smLoad() {
+    return G.q(G.sb().from('site_settings').select('key,value,updated_at').eq('key', 'subscribers').maybeSingle())
+      .then(function (res) {
+        var row = res && res.data;
+        var val = row && row.value;
+        var n = (val && typeof val === 'object') ? val.count : val;
+        if (smValid(n)) {
+          var meta = (val && typeof val === 'object') ? val : {};
+          SM.current = Math.floor(Number(n));
+          SM.updatedAt = meta.updated_at || row.updated_at || null;
+          SM.countSource = meta.source === 'youtube' ? 'youtube' : 'manual';
+          SM.autoSync = meta.auto_sync === true;
+          SM.youtubeCheckedAt = meta.youtube_checked_at || null;
+          SM.youtubeSyncedAt = meta.youtube_synced_at || null;
+          SM.youtubeError = meta.youtube_error || '';
+          SM.source = 'live'; SM.loadError = ''; SM.rowMissing = false;
+          smCacheCurrent();
+        } else {
+          var c = smReadCache();
+          SM.current = c ? c.count : SM_DEFAULT;
+          SM.updatedAt = c ? c.updated_at : null;
+          SM.countSource = c ? c.countSource : 'manual';
+          SM.autoSync = c ? c.autoSync : false;
+          SM.youtubeCheckedAt = c ? c.youtubeCheckedAt : null;
+          SM.youtubeSyncedAt = c ? c.youtubeSyncedAt : null;
+          SM.youtubeError = c ? c.youtubeError : '';
+          SM.source = c ? 'cache' : 'default'; SM.loadError = ''; SM.rowMissing = true;
+        }
+        return true;
+      })
+      .catch(function (e) {
+        var c = smReadCache();
+        SM.current = c ? c.count : SM_DEFAULT;
+        SM.updatedAt = c ? c.updated_at : null;
+        SM.countSource = c ? c.countSource : 'manual';
+        SM.autoSync = c ? c.autoSync : false;
+        SM.youtubeCheckedAt = c ? c.youtubeCheckedAt : null;
+        SM.youtubeSyncedAt = c ? c.youtubeSyncedAt : null;
+        SM.youtubeError = c ? c.youtubeError : '';
+        SM.source = c ? 'cache' : 'default';
+        SM.loadError = smErr(e); SM.rowMissing = false;
+        return false;
+      });
+  }
+  function smPaintPreview(count, isDraft) {
+    var hero = G.el('smPrevHero'), stat = G.el('smPrevStat'), exact = G.el('smPrevExact'), state = G.el('smPrevState');
+    if (!hero || !stat || !exact || !state) return;
+    var html = count == null ? '—' : smHtml(count);
+    hero.innerHTML = html;
+    stat.innerHTML = html;
+    exact.textContent = count == null ? '—' : smFull(count);
+    state.textContent = count == null ? 'PREVIEW · INVALID' : (isDraft ? 'PREVIEW · NOT PUBLISHED' : 'LIVE VALUE');
+    state.className = 'subs-state' + (count == null || isDraft ? ' subs-state--draft' : '');
+  }
+  function smEvaluate() {
+    var input = G.el('smInput'), btn = G.el('smPublish'), reset = G.el('smReset'), err = G.el('smError');
+    if (!input || !btn || !reset || !err) return;
+    var raw = input.value;
+    var p = smParse(raw);
+    var same = p.ok && p.count === SM.current;
+    if (p.ok) {
+      smPaintPreview(p.count, !same);
+      err.hidden = true;
+      err.textContent = '';
+      input.classList.remove('is-bad');
+      btn.disabled = SM.busy || same;
+      btn.title = same ? 'This count is already published.' : '';
+      reset.disabled = SM.busy || raw === smFull(SM.current);
+    } else {
+      smPaintPreview(null, true);
+      input.classList.add('is-bad');
+      err.hidden = false;
+      err.textContent = p.error;
+      btn.disabled = true;
+      btn.title = '';
+      reset.disabled = SM.busy || raw === smFull(SM.current);
+    }
+    if (SM.busy) { btn.disabled = true; reset.disabled = true; }
+  }
+  function smPaintBusy() {
+    var btn = G.el('smPublish'), reset = G.el('smReset'), input = G.el('smInput');
+    if (btn) { btn.disabled = SM.busy; btn.textContent = SM.busy ? 'PUBLISHING…' : 'UPDATE SUBSCRIBERS'; }
+    if (reset) reset.disabled = SM.busy;
+    if (input) input.disabled = SM.busy;
+    if (!SM.busy) smEvaluate();
+  }
+  function smRunYoutubeSync() {
+    if (SM.syncBusy || SM.loadError) return;
+    SM.syncBusy = true;
+    var btn = G.el('smSyncNow');
+    if (btn) { btn.disabled = true; btn.textContent = 'Checking YouTube…'; }
+    var sw = G.el('smAutoToggle');
+    if (sw) sw.disabled = true;
+    G.q(G.sb().functions.invoke('youtube-stats', { body: { action: 'sync-subscribers', force: true } })).then(function (res) {
+      var d = (res && res.data) || {};
+      if (d.ok !== true) throw new Error(d.error || d.reason || 'YouTube sync did not complete.');
+      SM.syncBusy = false;
+      var msg = d.updated === false
+        ? 'YouTube checked: the count is already ' + smFull(d.count) + ' (' + smTag(d.count) + ').'
+        : 'Synced from YouTube: ' + smFull(d.count) + ' (' + smTag(d.count) + ').';
+      G.toast(msg, 'ok');
+      if (S.page === 'subscribers') G.go('subscribers');
+    }).catch(function (err) {
+      SM.syncBusy = false;
+      var msg = (err && (err.message || err.error_description)) || String(err || 'Unknown error');
+      if (/YOUTUBE_API_KEY|not set/i.test(msg)) {
+        msg = 'YouTube API key is not set on the youtube-stats function. Set YOUTUBE_API_KEY, redeploy the function, then press Sync now. (' + msg + ')';
+      } else if (/Failed to send|FunctionsFetchError|non-2xx|404|not found/i.test(msg)) {
+        msg = 'The youtube-stats function could not be reached. Deploy it from supabase/functions/youtube-stats and try again. (' + msg + ')';
+      }
+      G.toast('YouTube sync failed: ' + msg, 'err');
+      if (S.page === 'subscribers') G.go('subscribers');
+    });
+  }
+
+  G.PAGES.subscribers = {
+    label: 'Subscriber Manager',
+    render: function () {
+      var v = G.el('view');
+      return smLoad().then(function () {
+        var cur = SM.current;
+        var liveBadge = SM.loadError
+          ? '<span class="badge badge--rejected">OFFLINE</span>'
+          : (SM.rowMissing ? '<span class="badge badge--draft">FALLBACK</span>' : '<span class="badge badge--approved">LIVE</span>');
+        var notice = '';
+        if (SM.loadError) {
+          notice = '<div class="errbox" style="margin-bottom:14px"><div><b>Supabase is unavailable.</b> Showing the last successfully loaded count (' +
+            esc(smFull(cur)) + ' · ' + esc(smTag(cur)) + '). ' + esc(SM.loadError) +
+            '</div><button class="btn btn--sm" type="button" id="smRetry">Try again</button></div>';
+        } else if (SM.rowMissing) {
+          notice = '<div class="notice" style="margin-bottom:14px"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>' +
+            '<div><b>No published subscriber count was found.</b> The website is showing its built-in fallback (' + esc(smFull(cur)) +
+            ') until you publish a count here. If you have not run <code>supabase/migrations/0012_subscriber_manager.sql</code> yet, run it once in the Supabase SQL editor.</div></div>';
+        }
+        var offline = !!SM.loadError;
+        var autoCard =
+          '<section class="card subs-auto" style="margin-top:12px">' +
+            '<div class="section-title" style="margin-top:0"><h3>Automatic YouTube sync</h3><span>' +
+              (SM.autoSync ? '<span class="badge badge--approved">ON</span>' : '<span class="badge badge--draft">OFF</span>') + '</span></div>' +
+            '<div class="subs-auto__row">' +
+              '<div><b>Sync from @GEN-ZGAMER_016</b>' +
+                '<p class="hint">When on, a scheduled server check reads your public YouTube subscriber count and updates the website. Manual publishing still works.</p></div>' +
+              '<label class="subs-switch" title="Turn automatic YouTube sync on or off">' +
+                '<input type="checkbox" id="smAutoToggle" role="switch" aria-label="Automatic YouTube sync"' + (SM.autoSync ? ' checked' : '') + ((offline || SM.toggleBusy || SM.syncBusy) ? ' disabled' : '') + '>' +
+                '<span class="subs-switch__track" aria-hidden="true"></span>' +
+              '</label>' +
+            '</div>' +
+            '<div class="subs-auto__status">' +
+              '<div><span>Count source</span><b id="smCountSource">' + (SM.countSource === 'youtube' ? 'YouTube' : 'Manual') + '</b></div>' +
+              '<div><span>Last YouTube check</span><b id="smYtChecked">' + (SM.youtubeCheckedAt ? esc(G.fmtDateTime(SM.youtubeCheckedAt)) : 'Not checked yet') + '</b></div>' +
+              '<div><span>Last YouTube update</span><b id="smYtSynced">' + (SM.youtubeSyncedAt ? esc(G.fmtDateTime(SM.youtubeSyncedAt)) : 'Not yet') + '</b></div>' +
+            '</div>' +
+            (SM.youtubeError ? '<div class="subs-auto__err" id="smYtError"><b>Last YouTube check failed.</b> ' + esc(SM.youtubeError) + '</div>' : '') +
+            '<div class="subs-auto__actions">' +
+              '<button class="btn btn--sm" id="smSyncNow" type="button"' + (!SM.autoSync || offline || SM.syncBusy ? ' disabled' : '') + '>' + (SM.syncBusy ? 'Checking YouTube…' : 'Sync now') + '</button>' +
+              '<span class="hint" style="margin:0">' + (SM.autoSync ? 'Scheduled checks run every 30 minutes. Sync now checks immediately.' : (offline ? 'Connect to Supabase to change automatic sync.' : 'Turn on to start automatic checks. Needs the youtube-stats function and a YouTube API key.')) + '</span>' +
+            '</div>' +
+          '</section>';
+
+        v.innerHTML =
+          '<div class="page-head"><div><p class="eyebrow">Global audience control</p><h2>Subscriber Manager</h2>' +
+            '<p>One count for the whole GEN Z GAMER website. Publish it here and every visitor sees it without a new deployment.</p></div>' +
+            '<div class="page-head__actions"><button class="btn" type="button" id="smReload">Reload live value</button></div></div>' +
+          notice +
+          '<div class="subs-grid">' +
+            '<div class="subs-col">' +
+              '<section class="card subs-current">' +
+                '<div class="subs-current__top"><span class="subs-label">Current website count</span>' + liveBadge + '</div>' +
+                '<div class="subs-current__val" id="smCurrent">' + smHtml(cur) + '</div>' +
+                '<div class="subs-current__exact"><span id="smCurrentExact">' + esc(smFull(cur)) + '</span><span>subscribers</span></div>' +
+                '<div class="subs-current__meta"><span>Last updated</span><b id="smUpdated">' +
+                  (SM.updatedAt ? esc(G.fmtDateTime(SM.updatedAt)) : 'Not published from the dashboard yet') + '</b></div>' +
+              '</section>' +
+              autoCard +
+              '<section class="card" style="margin-top:12px">' +
+                '<div class="section-title" style="margin-top:0"><h3>Publish a new count</h3><span>Admin only</span></div>' +
+                '<label class="subs-field" for="smInput"><span>New subscriber count</span>' +
+                  '<input class="subs-input" id="smInput" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="12,600" value="' + esc(smFull(cur)) + '" aria-describedby="smHelp smError">' +
+                '</label>' +
+                '<p class="hint" id="smHelp">Enter a whole number, with or without commas. Examples: 12,600 → 12.6K · 15,000 → 15K · 25,500 → 25.5K · 100,000 → 100K.</p>' +
+                '<p class="subs-error" id="smError" role="alert" hidden></p>' +
+                '<div class="subs-actions">' +
+                  '<button class="btn btn--gold subs-publish" id="smPublish" type="button">UPDATE SUBSCRIBERS</button>' +
+                  '<button class="btn btn--ghost" id="smReset" type="button">Reset</button>' +
+                '</div>' +
+                '<p class="hint">Reset puts the input back to the current published value. Nothing changes until you confirm.</p>' +
+              '</section>' +
+            '</div>' +
+            '<section class="card subs-preview-card">' +
+              '<div class="section-title" style="margin-top:0"><h3>Website preview</h3><span class="subs-state" id="smPrevState">LIVE VALUE</span></div>' +
+              '<div class="subs-preview" aria-live="polite">' +
+                '<span class="subs-preview__glow" aria-hidden="true"></span>' +
+                '<div class="subs-preview__site">' +
+                  '<div class="subs-preview__tag">HERO META</div>' +
+                  '<div class="subs-preview__meta">' +
+                    '<div><small>SUBSCRIBERS</small><b id="smPrevHero">' + smHtml(cur) + '</b></div>' +
+                    '<div><small>AGE</small><b>5000<em>+</em></b></div>' +
+                  '</div>' +
+                  '<div class="subs-preview__rule"></div>' +
+                  '<div class="subs-preview__tag">ABOUT · STATS</div>' +
+                  '<div class="subs-preview__stats">' +
+                    '<div><b id="smPrevStat">' + smHtml(cur) + '</b><span>SUBSCRIBERS</span></div>' +
+                    '<div><b>5000+</b><span>YEARS OF EXISTENCE</span></div>' +
+                  '</div>' +
+                '</div>' +
+                '<p class="subs-preview__exact">Full number on the site: <b id="smPrevExact">' + esc(smFull(cur)) + '</b></p>' +
+              '</div>' +
+              '<div class="subs-facts">' +
+                '<div><span>Reads from</span><b>Supabase · site_settings</b></div>' +
+                '<div><span>Live sync</span><b>Realtime + 15s refresh</b></div>' +
+                '<div><span>Deployment needed</span><b>None</b></div>' +
+              '</div>' +
+            '</section>' +
+          '</div>';
+
+        var input = G.el('smInput');
+        input.addEventListener('input', smEvaluate);
+        input.addEventListener('blur', function () {
+          var p = smParse(input.value);
+          if (p.ok) { input.value = smFull(p.count); smEvaluate(); }
+        });
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') { e.preventDefault(); G.el('smPublish').click(); }
+        });
+
+        G.el('smReset').addEventListener('click', function () {
+          if (SM.busy) return;
+          input.value = smFull(SM.current);
+          smEvaluate();
+          input.focus();
+        });
+
+        var reload = function () { G.go('subscribers'); };
+        G.el('smReload').addEventListener('click', reload);
+        if (G.el('smRetry')) G.el('smRetry').addEventListener('click', reload);
+
+        G.el('smAutoToggle').addEventListener('change', function (e) {
+          var box = e.target;
+          if (SM.toggleBusy || SM.syncBusy || SM.loadError) { box.checked = SM.autoSync; return; }
+          var want = box.checked;
+          G.confirmAction({
+            title: want ? 'Turn on automatic YouTube sync?' : 'Turn off automatic YouTube sync?',
+            sub: want ? 'The website count will follow @GEN-ZGAMER_016.' : 'The current count will stay as it is.',
+            message: want
+              ? 'A scheduled server check will read your public YouTube subscriber count every 30 minutes and update the website.<br><br>Manual publishing still works. A later automatic check will replace the count with YouTube’s number. You can turn automatic sync off at any time.'
+              : 'Automatic checks will stop. The current subscriber count stays live, and you can still publish a new count manually.',
+            confirmLabel: want ? 'Turn on sync' : 'Turn off sync'
+          }).then(function (ok) {
+            if (!ok) { box.checked = SM.autoSync; return; }
+            SM.toggleBusy = true;
+            box.disabled = true;
+            G.q(G.sb().rpc('admin_set_subscriber_auto_sync', { p_enabled: want })).then(function (res) {
+              var d = (res && res.data) || {};
+              SM.autoSync = d.auto_sync === true;
+              SM.toggleBusy = false;
+              if (want) {
+                G.toast('Automatic YouTube sync is on. Checking YouTube now…', 'ok');
+                smRunYoutubeSync();
+              } else {
+                G.toast('Automatic YouTube sync is off. Manual updates still work.', 'ok');
+                if (S.page === 'subscribers') G.go('subscribers');
+              }
+            }).catch(function (err) {
+              SM.toggleBusy = false;
+              box.checked = SM.autoSync;
+              box.disabled = false;
+              G.toast(smErr(err, 'Could not change automatic sync'), 'err');
+            });
+          });
+        });
+        G.el('smSyncNow').addEventListener('click', smRunYoutubeSync);
+
+        G.el('smPublish').addEventListener('click', function () {
+          if (SM.busy) return;
+          var parsed = smParse(input.value);
+          if (!parsed.ok) { smEvaluate(); return; }
+          var next = parsed.count;
+          if (next === SM.current) return;
+          var prev = SM.current;
+          G.confirmAction({
+            title: 'Publish new subscriber count?',
+            sub: 'This updates the live website for every visitor.',
+            message: 'The subscriber count on the entire website will change from <b>' + esc(smFull(prev)) + ' (' + esc(smTag(prev)) + ')</b> to <b>' +
+              esc(smFull(next)) + ' (' + esc(smTag(next)) + ')</b>.<br><br>This goes live immediately. No deployment or code change is needed.',
+            confirmLabel: 'Publish ' + smTag(next)
+          }).then(function (ok) {
+            if (!ok || SM.busy) return;
+            SM.busy = true;
+            smPaintBusy();
+            G.q(G.sb().rpc('admin_set_subscriber_count', { p_count: next })).then(function (res) {
+              var d = (res && res.data) || {};
+              var saved = d.count != null ? Number(d.count) : next;
+              if (!smValid(saved)) throw new Error('The database returned an invalid subscriber count.');
+              SM.current = Math.floor(saved);
+              SM.updatedAt = d.updated_at || new Date().toISOString();
+              SM.source = 'live'; SM.loadError = ''; SM.rowMissing = false;
+              SM.countSource = d.source === 'youtube' ? 'youtube' : 'manual';
+              smCacheCurrent();
+              SM.busy = false;
+              G.toast('Subscriber count published: ' + smFull(SM.current) + ' (' + smTag(SM.current) + '). The website updates automatically.', 'ok');
+              if (S.page === 'subscribers') G.go('subscribers');
+            }).catch(function (e) {
+              SM.busy = false;
+              if (G.el('smPublish')) {
+                G.el('smInput').disabled = false;
+                G.el('smPublish').textContent = 'UPDATE SUBSCRIBERS';
+                smEvaluate();
+              }
+              G.toast(smErr(e), 'err');
+            });
+          });
+        });
+
+        smEvaluate();
+      });
+    }
+  };
 
   /* =========================================================================
      GLOBAL SEARCH
