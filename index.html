@@ -4040,7 +4040,8 @@ body[data-live="on"] .ldrawer__dot{background:var(--red-hot);animation:lvPulse 1
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   window.addEventListener('load', function () {
-    if (introDone) document.body.classList.remove('is-locked');
+    var api = window.GZG_INTRO || window.__GZG_INTRO__ || null;
+    if (api && api.done) document.body.classList.remove('is-locked');
   });
 })();
 </script>
@@ -6314,6 +6315,8 @@ html.castle-off body{
               if (running) return;
               /* the cinematic intro owns the camera until its handoff */
               if (window.__GZG_FILM__) return;
+              /* Christmas mode hides the hall; do not spend frames on it */
+              if (docEl.classList.contains('xmas')) return;
               running = true;
               last = performance.now();
               rafId = raf(draw);
@@ -6342,6 +6345,20 @@ html.castle-off body{
             });
 
             window.addEventListener('scroll', readScroll, { passive: true });
+
+            /* hand the loop over when the visitor switches themes */
+            window.addEventListener('gzx:christmas', function () {
+              if (document.body.classList.contains('intro-on') || window.__GZG_FILM__) return;
+              if (docEl.classList.contains('xmas')) {
+                stop();
+                return;
+              }
+              readScroll();
+              u = targetU;
+              placeCamera(u, elapsed);
+              renderer.render(scene, camera);
+              start();
+            });
 
             /* ---------------- 12 · first frame ---------------- */
             placeCamera(u, 0);
@@ -6441,6 +6458,25 @@ html.castle-off body{
   var posCurve = null, lookCurve = null, param = null, tmpP = null, tmpL = null;
   var lastDoors = -1, lastLine = -1;
   var LINES = ['THE BLOODLINE STIRS', 'THE GATES REMEMBER YOU', 'THE CRYPT IS OPEN', 'THE THRONE AWAITS'];
+
+  /* the film plays on every visit: remove completion flags left by older builds */
+  function clearSkipMemory() {
+    try {
+      var keys = ['gzg_intro_seen', 'gzg_intro_seen_v3', 'gzg-intro-seen', 'gzgIntroSeen', 'introSeen'];
+      for (var i = 0; i < keys.length; i++) {
+        try { window.localStorage.removeItem(keys[i]); } catch (e) {}
+        try { window.sessionStorage.removeItem(keys[i]); } catch (e) {}
+      }
+    } catch (e) {}
+    try {
+      var parts = document.cookie ? document.cookie.split(';') : [];
+      for (var c = 0; c < parts.length; c++) {
+        var name = parts[c].split('=')[0].replace(/^\s+/, '');
+        if (/^gzg[_-]?intro/i.test(name)) document.cookie = name + '=; Max-Age=0; path=/';
+      }
+    } catch (e) {}
+  }
+  clearSkipMemory();
 
   try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
 
@@ -6638,7 +6674,8 @@ html.castle-off body{
     document.body.classList.add('intro-on');
     el.style.display = 'block';
     el.classList.remove('is-out');
-    try { window.scrollTo(0, 0); } catch (e) {}
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+    catch (e) { try { window.scrollTo(0, 0); } catch (err) {} }
   }
 
   function stopCastle() {
@@ -6921,6 +6958,19 @@ html.castle-off body{
     }
   };
   window.GZG_INTRO = window.__GZG_INTRO__;
+
+  /* returning through browser back/forward cache must replay the film too */
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    clearSkipMemory();
+    if (phase === 'playing') return;
+    phase = 'idle';
+    el.style.display = 'block';
+    el.classList.remove('is-out');
+    window.setTimeout(function () {
+      if (phase === 'idle') play();
+    }, 60);
+  });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', poll);
@@ -15850,9 +15900,9 @@ html.xmas body.intro-on #castle{opacity:1}
 })(window, document);
 
 /* =========================================================================
-   CHRISTMAS UNIVERSE 3.0 · living world parallax + section reveals
-   Additive module: transform-only scroll parallax, one IntersectionObserver,
-   no new animation loop, fully inactive in Normal Mode.
+   CHRISTMAS UNIVERSE 3.0 · living world parallax
+   Transform-only scroll movement for the mountain layers. Works on mouse,
+   touch and every viewport, and is inactive in Normal Mode or reduced motion.
    ========================================================================= */
 (function (w, d) {
   'use strict';
@@ -15860,26 +15910,33 @@ html.xmas body.intro-on #castle{opacity:1}
   var docEl = d.documentElement;
   var world = d.getElementById('gzxWorld');
   var reduceMQ = w.matchMedia ? w.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  var coarseMQ = w.matchMedia ? w.matchMedia('(pointer: coarse)') : null;
   var layers = world ? Array.prototype.slice.call(world.querySelectorAll('.gzx-world__layer')) : [];
   var factors = [0.03, 0.075, 0.12];
+  var caps = [240, 240, 240];
+  var drift = [46, 82, 126];
   var ticking = false;
   var active = false;
 
   function reduced() { return !!(reduceMQ && reduceMQ.matches); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
   function measure() {
-    active = !!world && !reduced() && !(coarseMQ && coarseMQ.matches) &&
-      w.innerWidth > 860 && docEl.classList.contains('xmas');
+    active = !!world && !reduced() && docEl.classList.contains('xmas');
+    var small = w.innerWidth <= 860;
+    caps = small ? [140, 150, 160] : [240, 240, 240];
+    drift = small ? [28, 48, 76] : [46, 82, 126];
   }
 
   function frame() {
     ticking = false;
     if (!active || d.hidden) return;
     var y = w.pageYOffset || docEl.scrollTop || 0;
+    var max = Math.max(1, docEl.scrollHeight - w.innerHeight);
+    var progress = clamp(y / max, 0, 1);
     for (var i = 0; i < layers.length; i++) {
-      var shift = Math.min(240, y * (factors[i] || 0.06));
-      layers[i].style.transform = 'translate3d(0,' + (-shift).toFixed(1) + 'px,0)';
+      var near = Math.min(caps[i] || 240, y * (factors[i] || 0.06));
+      var far = progress * (drift[i] || 0);
+      layers[i].style.transform = 'translate3d(0,' + (-(near + far)).toFixed(1) + 'px,0)';
     }
   }
 
@@ -15893,8 +15950,11 @@ html.xmas body.intro-on #castle{opacity:1}
     measure();
     w.addEventListener('scroll', request, { passive: true });
     w.addEventListener('resize', function () { measure(); request(); }, { passive: true });
+    w.addEventListener('orientationchange', function () { measure(); request(); }, { passive: true });
+    w.addEventListener('load', function () { measure(); request(); });
     d.addEventListener('visibilitychange', function () { if (!d.hidden) { measure(); request(); } });
     w.addEventListener('gzx:christmas', function () { measure(); request(); });
+    if (reduceMQ && reduceMQ.addEventListener) reduceMQ.addEventListener('change', function () { measure(); request(); });
     request();
   }
 
