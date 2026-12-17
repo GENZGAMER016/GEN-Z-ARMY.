@@ -4199,7 +4199,9 @@ html.castle-off body{
   }
 
   if (!host) { dropLoader(); return; }
-  if (reduceQuery.matches) { fallback('reduced-motion'); return; }
+  /* Every visitor gets the castle animation. A reduced-motion preference only
+     removes the idle camera sway and particles, never the scroll film itself. */
+  var calmMotion = !!(reduceQuery && reduceQuery.matches);
 
   var testGL = null;
   try {
@@ -6179,8 +6181,8 @@ html.castle-off body{
 
             function placeCamera(progress, time) {
               path.getPointAt(clamp(progress, 0, 1), camPos);
-              camPos.x += Math.sin(time * 0.55) * 0.16;
-              camPos.y += Math.sin(time * 0.83 + 1.2) * 0.1;
+              camPos.x += Math.sin(time * 0.55) * (calmMotion ? 0 : 0.16);
+              camPos.y += Math.sin(time * 0.83 + 1.2) * (calmMotion ? 0 : 0.1);
               camera.position.copy(camPos);
 
               path.getPointAt(clamp(progress + 0.045, 0, 1), ahead);
@@ -6194,7 +6196,7 @@ html.castle-off body{
               if (progress > 0.42 && progress < 0.55) lookAt.y -= 0.8;
 
               camera.lookAt(lookAt);
-              camera.rotateZ(Math.sin(time * 0.4) * 0.0045);
+              camera.rotateZ(Math.sin(time * 0.4) * (calmMotion ? 0 : 0.0045));
 
               var doorAmt = smoothstep(0.17, 0.27, progress);
               if (Math.abs(doorAmt - prevDoor) > 0.001) {
@@ -6253,7 +6255,7 @@ html.castle-off body{
                 var adt = atmosT;
                 atmosT = 0;
 
-                if (dust) {
+                if (dust && !calmMotion) {
                   var pos = dust.geometry.attributes.position;
                   var arr = pos.array;
                   for (var i = 0; i < arr.length; i += 3) {
@@ -6264,7 +6266,7 @@ html.castle-off body{
                   pos.needsUpdate = true;
                 }
 
-                if (world.bats) {
+                if (world.bats && !calmMotion) {
                   for (var b = 0; b < BAT_COUNT; b++) {
                     var t = elapsed * (0.5 + b * 0.03) + b;
                     var rad = 34 + (b % 5) * 9;
@@ -6450,7 +6452,7 @@ html.castle-off body{
   var reduce = false;
   try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
-  var DUR = reduce ? 3.4 : 13.8;
+  var DUR = 13.8;
   var ctx = null, rafId = 0, t0 = 0, filmT = 0, waited = 0;
   var phase = 'idle'; /* idle | playing | done */
   var built = false, dustBuilt = false;
@@ -6542,10 +6544,8 @@ html.castle-off body{
         look = window.__GZG_CASTLE__.look();
       }
     } catch (e) {}
-    if (!reduce) {
-      if (pos && look) keys.push([DUR, pos[0], pos[1], pos[2], look[0], look[1], look[2]]);
-      else keys.push([DUR, 0, 31, 158, 0, 34, -14]);
-    }
+    if (pos && look) keys.push([DUR, pos[0], pos[1], pos[2], look[0], look[1], look[2]]);
+    else keys.push([DUR, 0, 31, 158, 0, 34, -14]);
 
     var pp = [], lp = [], ts = [], ps = [];
     for (var i = 0; i < keys.length; i++) {
@@ -6565,13 +6565,13 @@ html.castle-off body{
 
   function renderAt(t) {
     if (!ctx) return;
-    if (!reduce && posCurve) {
+    if (posCurve) {
       var s = clamp01(param(t));
       posCurve.getPoint(s, tmpP);
       lookCurve.getPoint(s, tmpL);
       ctx.camera.position.copy(tmpP);
       ctx.camera.lookAt(tmpL);
-      ctx.camera.rotateZ(Math.sin(t * 0.45) * 0.004);
+      ctx.camera.rotateZ(Math.sin(t * 0.45) * (reduce ? 0 : 0.004));
 
       var inside = smooth(4.8, 6.8, t) * (1 - smooth(9.4, 10.9, t));
       if (ctx.scene.fog) ctx.scene.fog.density = 0.0022 + 0.0016 * inside;
@@ -6731,14 +6731,14 @@ html.castle-off body{
     lockPage();
     window.__GZG_FILM__ = true;
     stopCastle();
-    DUR = reduce ? 3.4 : 13.8;
+    DUR = 13.8;
     filmT = 0;
     t0 = 0;
     phase = 'playing';
     resetFilm();
     el.classList.add('is-live');
     rafId = requestAnimationFrame(frame);
-    log('playback started, ' + (reduce ? 'reduced-motion variant' : DUR.toFixed(1) + 's'));
+    log('playback started, ' + DUR.toFixed(1) + 's');
     return true;
   }
 
@@ -14902,7 +14902,7 @@ html.xmas .gzx-gift:hover .gzx-gift__box,html.xmas .gzx-gift:focus-visible .gzx-
 }
 @media (prefers-reduced-motion:reduce){
   .gzx-world__stars,.gzx-world__aurora,.gzx-world__clouds,.gzx-world__fog,.gzx-win{animation:none!important}
-  .gzx-world__layer{transform:none!important}
+  /* the mountain scroll transform is the main experience, so it stays active */
 }
 
 /* ---------- 3.0 · let the winter kingdom replace the old hall backdrop ---- */
@@ -15921,7 +15921,7 @@ html.xmas body.intro-on #castle{opacity:1}
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
   function measure() {
-    active = !!world && !reduced() && docEl.classList.contains('xmas');
+    active = !!world && docEl.classList.contains('xmas');
     var small = w.innerWidth <= 860;
     caps = small ? [140, 150, 160] : [240, 240, 240];
     drift = small ? [28, 48, 76] : [46, 82, 126];
